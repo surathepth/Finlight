@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>ICE Finlight — ชุดนำเสนอทางเดินเอกสาร 9 ชนิด (14 สไลด์ตัวอักษรใหญ่พิเศษ)</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="ICE Finlight — ชุดนำเสนอทางเดินเอกสาร 9 ชนิด (14 สไลด์)">
+<meta property="og:description" content="ผังการทำงานและทางเดินเอกสารครบ 9 ชนิด (JOB ➔ เบิก-จัด-ขนส่ง-หน้างาน ➔ รับคืน-โอนย้าย-ซ่อม-ตัดซาก) ระบบบริหารคลัง ICE Finlight &amp; ICE Prosound">
+<meta property="og:image" content="https://surathepth.github.io/Finlight/img/1000.PNG">
+<meta property="og:url" content="https://surathepth.github.io/Finlight/workflow.html">
+<link rel="icon" type="image/png" href="img/1000.PNG">
+<style>
+  :root {
+    --eco-bg: linear-gradient(135deg, #e6f6eb 0%, #f4fae9 50%, #fbfbe6 100%);
+    --ink: #0f172a;
+    --ink-soft: #1e293b;
+    --ink-muted: #334155;
+    --mint: #dcfce7;   --mint-bd: #4ade80;  --mint-dk: #14532d;
+    --yellow: #fef9c3; --yellow-bd: #eab308; --yellow-dk: #713f12;
+    --pink: #fce7f3;   --pink-bd: #f472b6;  --pink-dk: #831843;
+    --sky: #e0f2fe;    --sky-bd: #38bdf8;   --sky-dk: #0c4a6e;
+    --white: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    font-family: 'Leelawadee UI', 'Tahoma', 'Segoe UI', sans-serif;
+    background: #0f172a; color: var(--ink); overflow: hidden;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+
+  /* Compact Single-Row Top Bar (Fits 100% on 1366px with 0 overflow + Fullscreen Button!) */
+  .ctrl-bar {
+    height: 48px; width: 100%;
+    background: linear-gradient(90deg, #0f172a 0%, #1e293b 100%);
+    border-bottom: 1.5px solid #334155; color: #f8fafc;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 10px; gap: 6px;
+    position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+    transition: transform 0.22s ease, opacity 0.22s ease;
+  }
+  .ctrl-left { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 800; flex-shrink: 0; white-space: nowrap; }
+  .ctrl-status { background: #dcfce7; color: #14532d; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 900; white-space: nowrap; }
+  .ctrl-btns { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; overflow-x: auto; }
+  .cbtn {
+    border: 1px solid rgba(255,255,255,0.22); border-radius: 7px;
+    padding: 5px 7px; font-size: 11.8px; font-weight: 800;
+    cursor: pointer; font-family: inherit; transition: 0.14s;
+    display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; flex-shrink: 0;
+  }
+  .cbtn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+  .cbtn-nav { background: #334155; color: #fff; }
+  .cbtn-next { background: #22c55e; color: #052e16; border-color: #86efac; }
+  .cbtn-fs { background: #0284c7; color: #ffffff; border-color: #7dd3fc; }
+  .cbtn-fs.active { background: #ef4444; color: #ffffff; border-color: #fca5a5; }
+  .cbtn-share { background: #7c3aed; color: #ffffff; border-color: #c4b5fd; }
+  .cbtn-viewmode { background: #0f766e; color: #ffffff; border-color: #5eead4; }
+  .cbtn-mode { background: #e0f2fe; color: #075985; }
+  .cbtn-edit { background: #fef08a; color: #713f12; }
+  .cbtn-edit.on { background: #22c55e; color: #fff; }
+  .cbtn-add { background: #fce7f3; color: #9d174d; }
+  .cbtn-save { background: #dcfce7; color: #166534; }
+  .cbtn-print { background: #ffffff; color: #0f172a; }
+  .share-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: #0f172a; color: #fef08a; border: 2px solid #4ade80;
+    padding: 10px 20px; border-radius: 999px; font-size: 14px; font-weight: 800;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45); z-index: 10000;
+    opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s;
+    max-width: 92vw; text-align: center;
+  }
+  .share-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Fullscreen Auto-Hide Toolbar + Hover Reveal Zone + Floating Exit Pill */
+  .fs-hover-zone {
+    display: none; position: fixed; top: 0; left: 0; right: 0; height: 18px; z-index: 9998;
+  }
+  .fs-float-btn {
+    display: none; position: fixed; top: 8px; right: 12px; z-index: 9997;
+    background: rgba(15, 23, 42, 0.72); color: #fef08a;
+    border: 1.5px solid rgba(255,255,255,0.35); border-radius: 999px;
+    padding: 5px 13px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    font-family: inherit; backdrop-filter: blur(6px); opacity: 0.45; transition: opacity 0.2s;
+  }
+  .fs-float-btn:hover { opacity: 1; background: #0f172a; }
+
+  body.is-fullscreen .ctrl-bar { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+  body.is-fullscreen .ctrl-bar:hover,
+  body.is-fullscreen .ctrl-bar.bar-peek { transform: translateY(0); opacity: 1; pointer-events: auto; }
+  body.is-fullscreen .fs-hover-zone { display: block; }
+  body.is-fullscreen .fs-float-btn { display: inline-flex; align-items: center; gap: 5px; }
+  body.is-fullscreen .stage-viewport { top: 0 !important; padding: 2px !important; }
+
+  /* Tap-to-start hint shown only when curStep === 0 */
+  .tap-start-hint {
+    position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%);
+    background: rgba(15, 23, 42, 0.9); color: #fef08a; border: 2px solid #4ade80;
+    border-radius: 16px; padding: 14px 22px; text-align: center;
+    font-size: 20px; font-weight: 800; box-shadow: 0 14px 36px rgba(0,0,0,0.35);
+    z-index: 5; pointer-events: none; max-width: 90%;
+  }
+  .tap-start-hint small { display: block; margin-top: 4px; font-size: 14px; color: #bbf7d0; font-weight: 700; }
+  body.step-started .tap-start-hint,
+  body.show-all .tap-start-hint,
+  body.overview-mode .tap-start-hint,
+  body.edit-mode .tap-start-hint { display: none !important; }
+
+  /* Mobile Bottom Thumb Dock (Hidden on Desktop, Visible on Mobile/Tablet <= 960px) */
+  .mob-bottom-dock {
+    display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 9998;
+    background: linear-gradient(90deg, #0f172a 0%, #1e293b 100%);
+    border-top: 1.5px solid #334155;
+    padding: 7px 8px calc(7px + env(safe-area-inset-bottom, 0px));
+    gap: 6px; align-items: center; justify-content: space-between;
+    box-shadow: 0 -8px 24px rgba(0,0,0,0.45);
+  }
+  .mob-bottom-dock .cbtn { flex: 1; justify-content: center; padding: 9px 6px; font-size: 13px; border-radius: 10px; }
+  .mob-bottom-dock .cbtn-next { flex: 1.45; font-size: 14px; }
+  .mob-table-hint { display: none; font-size: 12px; font-weight: 800; color: #0c4a6e; background: #e0f2fe; border: 1px solid #38bdf8; border-radius: 8px; padding: 4px 10px; text-align: center; margin-bottom: 6px; }
+  .rbac-scroll-wrap { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+  /* Viewport & Auto-Fit 1600x900 Stage */
+  .stage-viewport {
+    position: fixed; top: 48px; left: 0; right: 0; bottom: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: #0f172a; overflow: hidden; padding: 4px;
+  }
+  body.is-fullscreen .stage-viewport { top: 0 !important; padding: 2px !important; }
+  body.overview-mode .stage-viewport {
+    overflow-y: auto; align-items: flex-start; padding: 16px 12px 40px;
+  }
+  .slide-scaler {
+    width: 1600px; height: 900px; flex-shrink: 0;
+    transform-origin: center center; transition: transform 0.14s ease-out;
+  }
+  body.overview-mode .slide-scaler {
+    height: auto; display: flex; flex-direction: column; gap: 22px; transform-origin: top center;
+  }
+
+  /* Individual Slide (16:9 1600x900) */
+  .slide {
+    width: 1600px; height: 900px;
+    background: var(--eco-bg); border-radius: 16px;
+    border: 2.5px solid #96d9b1;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.48);
+    padding: 16px 26px 12px;
+    display: none; flex-direction: column; justify-content: space-between;
+    position: relative; overflow: hidden;
+  }
+  .slide.current { display: flex; }
+  body.overview-mode .slide { display: flex; }
+
+  /* Smooth Click-by-Click Entrance Animations */
+  .anim-step {
+    opacity: 0; transform: translateX(-30px) scale(0.975);
+    transition: opacity 0.34s cubic-bezier(.22,1,.36,1), transform 0.36s cubic-bezier(.22,1,.36,1);
+    pointer-events: none;
+  }
+  .anim-step.revealed,
+  body.show-all .anim-step,
+  body.overview-mode .anim-step,
+  body.edit-mode .anim-step {
+    opacity: 1; transform: translateX(0) scale(1); pointer-events: auto;
+  }
+
+  /* Shared Header / Footer */
+  .slide-topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 7px; border-bottom: 2px solid #9bd8b3; flex-shrink: 0;
+  }
+  .tb-brand { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 800; color: var(--ink-soft); }
+  .brand-chip { background: #1e293b; color: #fef08a; padding: 3px 13px; border-radius: 8px; font-size: 15.5px; font-weight: 900; letter-spacing: 0.4px; }
+  .progress-track { display: flex; align-items: center; gap: 6px; }
+  .p-dot {
+    min-width: 40px; height: 32px; padding: 0 7px; border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 15.5px; font-weight: 900; background: #fff; color: #475569; border: 1.5px solid #cbd5e1;
+  }
+  .p-dot.done { background: #dcfce7; color: #14532d; border-color: #4ade80; }
+  .p-dot.active { background: #1e293b; color: #fef08a; border-color: #1e293b; transform: scale(1.08); }
+  .slide-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 6px; border-top: 1.8px solid #9bd8b3;
+    font-size: 16px; font-weight: 800; color: var(--ink-muted); flex-shrink: 0;
+  }
+
+  /* Edit & Delete Helpers */
+  body.edit-mode [contenteditable="true"] { outline: 2px dashed #38bdf8; border-radius: 5px; background: rgba(255,255,255,0.68); }
+  .del-box-btn {
+    display: none; position: absolute; top: 8px; right: 8px;
+    width: 28px; height: 28px; border-radius: 50%; border: none;
+    background: #ef4444; color: #fff; font-weight: 900; cursor: pointer; z-index: 10;
+  }
+  body.edit-mode .del-box-btn { display: block; }
+
+  /* ============ SLIDE 1: 2x2 EXTRA-LARGE COVER CARDS (2x BIGGER BOLD FONT + 5 CLICKS!) ============ */
+  .cover-wrap { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; padding: 12px 0 8px; }
+  .cover-hero {
+    display: flex; align-items: center; gap: 24px;
+    background: linear-gradient(90deg, #dcfce7 0%, #fef9c3 55%, #e0f2fe 100%);
+    border: 2.5px solid #4ade80; border-radius: 20px; padding: 16px 26px;
+    box-shadow: 0 8px 20px rgba(15,23,42,0.08); flex-shrink: 0;
+  }
+  .cover-logo {
+    width: 108px; height: 108px; border-radius: 22px;
+    background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+    border: 4px solid #4ade80; color: #fef08a;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 38px; font-weight: 900; flex-shrink: 0; overflow: hidden; line-height: 1.02;
+  }
+  .cover-logo img { width: 100%; height: 100%; object-fit: cover; }
+  .cover-logo small { font-size: 14px; color: #bbf7d0; letter-spacing: 2px; margin-top: 2px; }
+  .cover-h1 { font-size: 46px; font-weight: 900; color: var(--ink); line-height: 1.15; }
+  .cover-sub { font-size: 22px; font-weight: 700; color: var(--ink-soft); margin-top: 6px; line-height: 1.35; }
+
+  /* 2x2 Wide & Tall Cards so EVERY Department Card is 2x Wider and Font is HUGE! */
+  .cover-depts {
+    flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 16px;
+  }
+  .cd-box {
+    border-radius: 20px; padding: 18px 26px; border: 2.8px solid;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+    box-shadow: 0 8px 20px rgba(15,23,42,0.07); overflow: hidden;
+  }
+  .cd-sky { background: var(--sky); border-color: var(--sky-bd); }
+  .cd-mint { background: var(--mint); border-color: var(--mint-bd); }
+  .cd-yellow { background: var(--yellow); border-color: var(--yellow-bd); }
+  .cd-pink { background: var(--pink); border-color: var(--pink-bd); }
+  .cd-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .cd-badge {
+    display: inline-block; background: #0f172a; color: #fef08a;
+    padding: 5px 18px; border-radius: 999px; font-size: 20px; font-weight: 900; white-space: nowrap;
+  }
+  .cd-docs {
+    background: rgba(255,255,255,0.95); border-radius: 999px; padding: 5px 16px;
+    font-size: 19.5px; font-weight: 900; color: var(--ink); border: 2px solid rgba(15,23,42,0.18); white-space: nowrap;
+  }
+  .cd-title { font-size: 36px; font-weight: 900; color: var(--ink); line-height: 1.18; white-space: nowrap; }
+  .cd-desc { font-size: 24px; font-weight: 700; color: var(--ink-soft); line-height: 1.4; }
+
+  /* ============ SLIDE 2: EXTRA-LARGE 9-DOC OVERVIEW (20 CLICKS, 2.1 -> 2.2, 0 WRAP!) ============ */
+  .ov-heading { font-size: 33px; font-weight: 900; color: var(--ink); margin-top: 4px; line-height: 1.15; }
+  .ov-cols { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 8px 0 6px; }
+  .ov-col { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+  .ov-row { flex: 1; display: flex; align-items: stretch; gap: 12px; }
+  .ov-num {
+    width: 106px; flex-shrink: 0; border-radius: 16px; border: 2.8px solid;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 42px; font-weight: 900; box-shadow: 0 5px 12px rgba(15,23,42,0.08);
+  }
+  .ov-num.theme-sky { background: var(--sky); border-color: var(--sky-bd); color: var(--sky-dk); }
+  .ov-num.theme-mint { background: var(--mint); border-color: var(--mint-bd); color: var(--mint-dk); }
+  .ov-num.theme-yellow { background: var(--yellow); border-color: var(--yellow-bd); color: var(--yellow-dk); }
+  .ov-num.theme-pink { background: var(--pink); border-color: var(--pink-bd); color: var(--pink-dk); }
+  .ov-card {
+    flex: 1; border-radius: 16px; border: 2.4px solid; background: var(--white);
+    padding: 8px 18px; display: flex; flex-direction: column; justify-content: center; gap: 4px;
+    box-shadow: 0 5px 14px rgba(15,23,42,0.06); overflow: hidden;
+  }
+  .ov-card.theme-sky { border-color: var(--sky-bd); }
+  .ov-card.theme-mint { border-color: var(--mint-bd); }
+  .ov-card.theme-yellow { border-color: var(--yellow-bd); }
+  .ov-card.theme-pink { border-color: var(--pink-bd); }
+  .ov-title { font-size: 26px; font-weight: 900; color: var(--ink); white-space: nowrap; line-height: 1.18; }
+  .ov-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .ov-dept { font-size: 18.5px; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
+  .ov-tag { font-size: 16.5px; font-weight: 800; padding: 3px 11px; border-radius: 999px; background: #f1f5f9; color: #0f172a; white-space: nowrap; }
+
+  /* ============ SLIDES 3-12: EXTRA-LARGE BOLD 1 SLIDE = 1 DOC (6 CLICKS!) ============ */
+  .doc-hero { display: flex; align-items: stretch; gap: 14px; margin-top: 8px; height: 118px; flex-shrink: 0; }
+  .hero-num {
+    width: 142px; flex-shrink: 0; border-radius: 20px;
+    background: #0f172a; color: #fef08a; border: 3.5px solid;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 60px; font-weight: 900;
+  }
+  .hero-num.theme-sky { border-color: var(--sky-bd); }
+  .hero-num.theme-mint { border-color: var(--mint-bd); }
+  .hero-num.theme-yellow { border-color: var(--yellow-bd); }
+  .hero-num.theme-pink { border-color: var(--pink-bd); }
+  .hero-title-wrap {
+    flex: 1; border-radius: 20px; border: 2.8px solid;
+    padding: 10px 24px; display: flex; flex-direction: column; justify-content: center; gap: 4px; overflow: hidden;
+  }
+  .hero-title-wrap.theme-sky { background: var(--sky); border-color: var(--sky-bd); }
+  .hero-title-wrap.theme-mint { background: var(--mint); border-color: var(--mint-bd); }
+  .hero-title-wrap.theme-yellow { background: var(--yellow); border-color: var(--yellow-bd); }
+  .hero-title-wrap.theme-pink { background: var(--pink); border-color: var(--pink-bd); }
+  .hero-title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .hero-title-wrap h2 { font-size: 38px; font-weight: 900; color: var(--ink); line-height: 1.12; white-space: nowrap; }
+  .hero-badge { background: #fff; color: #0f172a; border: 2px solid rgba(15,23,42,0.22); padding: 5px 16px; border-radius: 999px; font-size: 19px; font-weight: 900; white-space: nowrap; }
+  .hero-en { font-size: 19.5px; font-weight: 700; color: var(--ink-soft); line-height: 1.15; }
+
+  .doc-grid-4 { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; margin: 12px 0 8px; }
+  .info-card {
+    border-radius: 18px; border: 2.5px solid #cbd5e1; background: var(--white);
+    padding: 14px 22px; display: flex; flex-direction: column; gap: 8px;
+    box-shadow: 0 7px 18px rgba(15,23,42,0.06); position: relative; overflow: hidden;
+  }
+  .info-card.theme-sky { background: #f0f9ff; border-color: var(--sky-bd); }
+  .info-card.theme-mint { background: #f0fdf4; border-color: var(--mint-bd); }
+  .info-card.theme-yellow { background: #fefce8; border-color: var(--yellow-bd); }
+  .info-card.theme-pink { background: #fdf2f8; border-color: var(--pink-bd); }
+  .info-card.theme-white { background: #ffffff; border-color: #4ade80; }
+  .ic-head { display: flex; align-items: center; gap: 10px; border-bottom: 2px solid rgba(15,23,42,0.12); padding-bottom: 6px; flex-shrink: 0; }
+  .ic-num { background: #0f172a; color: #fef08a; padding: 3px 11px; border-radius: 8px; font-size: 18px; font-weight: 900; }
+  .ic-lbl { font-size: 22.5px; font-weight: 900; color: var(--ink); white-space: nowrap; line-height: 1.15; }
+  .ic-body { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; gap: 6px; color: var(--ink); }
+  .ic-big { font-size: 31px; font-weight: 900; color: #14532d; line-height: 1.18; }
+  .ic-row { font-size: 22px; font-weight: 700; color: var(--ink-soft); line-height: 1.32; }
+  .ic-pill-box { background: #ffffff; border: 2px solid rgba(15,23,42,0.18); border-radius: 11px; padding: 7px 14px; font-size: 21.5px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+  .ic-path { background: #e0f2fe; border: 2px solid #38bdf8; border-radius: 11px; padding: 7px 14px; font-size: 21px; font-weight: 900; color: #0c4a6e; line-height: 1.25; }
+  .ic-steps { font-size: 22px; line-height: 1.38; color: var(--ink); font-weight: 700; }
+  .ic-sign-list { font-size: 25px; font-weight: 900; color: #0f172a; line-height: 1.36; }
+  .ic-store { background: #ffffff; border: 2px solid #eab308; border-radius: 11px; padding: 7px 14px; font-size: 20.5px; font-weight: 700; color: var(--ink-soft); line-height: 1.28; }
+  .ic-rep-text { font-size: 24px; font-weight: 900; color: #0c4a6e; line-height: 1.42; }
+  .ic-audit-note { background: #ffffff; border: 2px solid #38bdf8; border-radius: 11px; padding: 7px 14px; font-size: 19.5px; font-weight: 700; color: var(--ink-soft); line-height: 1.28; }
+
+  /* ============ SLIDE 13: EXTRA-LARGE RBAC 7 ROLES ============ */
+  .s13-title { font-size: 33px; font-weight: 900; color: var(--ink); margin-top: 4px; line-height: 1.15; }
+  .s13-sub { font-size: 19px; font-weight: 700; color: var(--ink-muted); margin-bottom: 6px; }
+  table.rbac-big { width: 100%; border-collapse: separate; border-spacing: 0; border: 2.2px solid #4ade80; border-radius: 16px; overflow: hidden; background: #fff; font-size: 19px; flex: 1; }
+  table.rbac-big thead th { background: #0f172a; color: #fef08a; padding: 10px 7px; font-size: 18px; font-weight: 900; text-align: center; border-right: 1px solid #334155; white-space: nowrap; }
+  table.rbac-big thead th:first-child, table.rbac-big thead th:last-child { text-align: left; padding-left: 14px; }
+  table.rbac-big tbody td { padding: 6px 9px; border-bottom: 1.5px solid #d9efe0; border-right: 1px solid #e9f6ed; vertical-align: middle; line-height: 1.24; }
+  table.rbac-big tbody tr:nth-child(odd) td { background: #f5fcf7; }
+  table.rbac-big tbody tr:nth-child(even) td { background: #fefef3; }
+  .r-col { width: 20.5%; font-size: 19.5px; }
+  .r-sub { font-size: 16px; color: var(--ink-muted); font-weight: 700; }
+  .m-cell { width: 5.5%; text-align: center; font-size: 24px; font-weight: 900; }
+  .m-ok { color: #15803d; background: #dcfce7 !important; }
+  .m-no { color: #94a3b8; }
+  .s-col { width: 35.5%; font-weight: 700; color: var(--ink); font-size: 18.5px; }
+
+  /* ============ SLIDE 14: EXTRA-LARGE DAILY / MONTHLY / YEARLY AUDIT ============ */
+  .audit-cols { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 10px 0 8px; }
+  .a-col { border-radius: 20px; border: 2.8px solid; padding: 22px 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; box-shadow: 0 8px 22px rgba(15,23,42,0.07); overflow: hidden; }
+  .a-col-1 { background: var(--mint); border-color: var(--mint-bd); }
+  .a-col-2 { background: var(--yellow); border-color: var(--yellow-bd); }
+  .a-col-3 { background: var(--pink); border-color: var(--pink-bd); }
+  .a-badge { display: inline-block; width: fit-content; background: #0f172a; color: #fef08a; padding: 5px 18px; border-radius: 999px; font-size: 19.5px; font-weight: 900; }
+  .a-h { font-size: 30px; font-weight: 900; color: var(--ink); line-height: 1.18; }
+  .a-list { font-size: 22px; line-height: 1.5; color: var(--ink-soft); font-weight: 700; }
+  .a-who { background: rgba(255,255,255,0.95); border-radius: 14px; padding: 11px 14px; font-size: 20.5px; font-weight: 900; color: var(--ink); border: 2px solid rgba(15,23,42,0.14); text-align: center; }
+
+  @media (max-width: 960px) {
+    .ctrl-bar {
+      height: auto; flex-direction: column; align-items: stretch;
+      padding: 5px 6px; gap: 4px;
+    }
+    .ctrl-left { width: 100%; justify-content: space-between; font-size: 12px; }
+    .ctrl-btns {
+      width: 100%; flex-wrap: wrap; justify-content: center;
+      overflow-x: visible; gap: 3px;
+    }
+    .mob-hide-top { display: none !important; }
+    .cbtn { padding: 4px 6px; font-size: 11px; border-radius: 6px; }
+    .mob-bottom-dock { display: flex; }
+    .stage-viewport { bottom: 56px; }
+    body.is-fullscreen .mob-bottom-dock { background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(8px); }
+    body.is-fullscreen .stage-viewport { bottom: 56px !important; }
+    .tap-start-hint { font-size: 15px; padding: 12px 14px; }
+  }
+
+  /* MOBILE VERTICAL CARD MODE: Big Readable Cards, Zero Tiny Zoom! */
+  body.mobile-card-mode .stage-viewport {
+    display: block; overflow-y: auto; overflow-x: hidden;
+    -webkit-overflow-scrolling: touch; padding: 8px 8px 18px;
+  }
+  body.mobile-card-mode .slide-scaler {
+    width: 100% !important; height: auto !important;
+    transform: none !important; margin: 0 auto;
+  }
+  body.mobile-card-mode .slide {
+    width: 100% !important; height: auto !important; min-height: 70dvh;
+    padding: 12px 12px 14px; border-radius: 14px; gap: 10px;
+  }
+  body.mobile-card-mode .anim-step { transform: translateY(14px) scale(0.985); }
+  body.mobile-card-mode .anim-step.revealed { transform: translateY(0) scale(1); }
+  body.mobile-card-mode .slide-topbar { flex-wrap: wrap; gap: 6px; padding-bottom: 6px; }
+  body.mobile-card-mode .tb-brand { font-size: 13px; flex-wrap: wrap; gap: 6px; }
+  body.mobile-card-mode .brand-chip { font-size: 12px; padding: 2px 9px; }
+  body.mobile-card-mode .progress-track { flex-wrap: wrap; gap: 4px; }
+  body.mobile-card-mode .p-dot { min-width: 30px; height: 24px; font-size: 12px; padding: 0 5px; }
+  body.mobile-card-mode .slide-foot { flex-direction: column; align-items: flex-start; gap: 3px; font-size: 12px; }
+
+  /* Mobile Slide 1 Cover */
+  body.mobile-card-mode .cover-wrap { gap: 10px; padding: 4px 0; }
+  body.mobile-card-mode .cover-hero { flex-direction: column; text-align: center; padding: 14px 12px; gap: 10px; border-radius: 14px; }
+  body.mobile-card-mode .cover-logo { width: 72px; height: 72px; border-radius: 16px; font-size: 26px; }
+  body.mobile-card-mode .cover-logo small { font-size: 11px; }
+  body.mobile-card-mode .cover-h1 { font-size: 21px; line-height: 1.25; }
+  body.mobile-card-mode .cover-sub { font-size: 14px; line-height: 1.45; }
+  body.mobile-card-mode .cover-depts { grid-template-columns: 1fr; grid-template-rows: auto; gap: 10px; }
+  body.mobile-card-mode .cd-box { padding: 12px 14px; border-radius: 14px; gap: 6px; }
+  body.mobile-card-mode .cd-top { flex-wrap: wrap; gap: 6px; }
+  body.mobile-card-mode .cd-badge { font-size: 13.5px; padding: 3px 12px; }
+  body.mobile-card-mode .cd-docs { font-size: 13.5px; padding: 3px 11px; white-space: normal; }
+  body.mobile-card-mode .cd-title { font-size: 19px; white-space: normal; line-height: 1.25; }
+  body.mobile-card-mode .cd-desc { font-size: 14.5px; line-height: 1.45; }
+
+  /* Mobile Slide 2 Overview */
+  body.mobile-card-mode .ov-heading { font-size: 19px; line-height: 1.28; }
+  body.mobile-card-mode .ov-cols { grid-template-columns: 1fr; gap: 8px; margin: 4px 0; }
+  body.mobile-card-mode .ov-col { gap: 8px; }
+  body.mobile-card-mode .ov-row { gap: 8px; align-items: stretch; }
+  body.mobile-card-mode .ov-num { width: 52px; font-size: 22px; border-radius: 12px; }
+  body.mobile-card-mode .ov-card { padding: 9px 12px; border-radius: 12px; }
+  body.mobile-card-mode .ov-title { font-size: 16.5px; white-space: normal; line-height: 1.25; }
+  body.mobile-card-mode .ov-meta { flex-wrap: wrap; gap: 4px; }
+  body.mobile-card-mode .ov-dept { font-size: 13.5px; white-space: normal; }
+  body.mobile-card-mode .ov-tag { font-size: 12.5px; white-space: normal; }
+
+  /* Mobile Slides 3-12 Doc Detail */
+  body.mobile-card-mode .doc-hero { flex-direction: column; height: auto; gap: 8px; margin-top: 2px; }
+  body.mobile-card-mode .hero-num { width: 100%; padding: 6px 12px; font-size: 28px; border-radius: 12px; }
+  body.mobile-card-mode .hero-title-wrap { padding: 10px 14px; border-radius: 14px; }
+  body.mobile-card-mode .hero-title-row { flex-direction: column; align-items: flex-start; gap: 6px; }
+  body.mobile-card-mode .hero-title-wrap h2 { font-size: 20px; white-space: normal; line-height: 1.25; }
+  body.mobile-card-mode .hero-badge { font-size: 13.5px; white-space: normal; padding: 3px 12px; }
+  body.mobile-card-mode .hero-en { font-size: 13.5px; }
+  body.mobile-card-mode .doc-grid-4 { grid-template-columns: 1fr; grid-template-rows: auto; gap: 10px; margin: 6px 0; }
+  body.mobile-card-mode .info-card { padding: 12px 14px; border-radius: 14px; }
+  body.mobile-card-mode .ic-num { font-size: 13px; padding: 2px 8px; }
+  body.mobile-card-mode .ic-lbl { font-size: 16px; white-space: normal; line-height: 1.25; }
+  body.mobile-card-mode .ic-big { font-size: 18px; }
+  body.mobile-card-mode .ic-row,
+  body.mobile-card-mode .ic-pill-box,
+  body.mobile-card-mode .ic-path,
+  body.mobile-card-mode .ic-steps,
+  body.mobile-card-mode .ic-store,
+  body.mobile-card-mode .ic-rep-text,
+  body.mobile-card-mode .ic-audit-note { font-size: 14.5px; line-height: 1.42; }
+  body.mobile-card-mode .ic-sign-list { font-size: 15.5px; line-height: 1.45; }
+
+  /* Mobile Slide 13 RBAC & Slide 14 Audit */
+  body.mobile-card-mode .s13-title { font-size: 19px; line-height: 1.28; }
+  body.mobile-card-mode .s13-sub { font-size: 13.5px; }
+  body.mobile-card-mode .mob-table-hint { display: block; }
+  body.mobile-card-mode .rbac-scroll-wrap { overflow-x: auto; width: 100%; -webkit-overflow-scrolling: touch; border-radius: 12px; }
+  body.mobile-card-mode table.rbac-big { min-width: 780px; font-size: 14px; }
+  body.mobile-card-mode table.rbac-big thead th { font-size: 13.5px; padding: 7px 6px; }
+  body.mobile-card-mode .r-col { font-size: 14.5px; }
+  body.mobile-card-mode .r-sub { font-size: 12.5px; }
+  body.mobile-card-mode .m-cell { font-size: 17px; }
+  body.mobile-card-mode .s-col { font-size: 13.5px; }
+  body.mobile-card-mode .audit-cols { grid-template-columns: 1fr; gap: 10px; margin: 6px 0; }
+  body.mobile-card-mode .a-col { padding: 14px; border-radius: 14px; gap: 8px; }
+  body.mobile-card-mode .a-badge { font-size: 13.5px; padding: 3px 12px; }
+  body.mobile-card-mode .a-h { font-size: 19px; }
+  body.mobile-card-mode .a-list { font-size: 15px; line-height: 1.48; }
+  body.mobile-card-mode .a-who { font-size: 14.5px; padding: 8px 10px; }
+
+  @media print {
+    @page { size: 420mm 236.25mm; margin: 0; }
+    html, body { background: #ffffff !important; overflow: visible !important; height: auto !important; }
+    .no-print, .ctrl-bar, .mob-bottom-dock, .del-box-btn, .fs-hover-zone, .fs-float-btn, .share-toast, .tap-start-hint, .mob-table-hint { display: none !important; }
+    .stage-viewport { position: static !important; display: block !important; background: #fff !important; overflow: visible !important; padding: 0 !important; }
+    .slide-scaler { transform: none !important; width: auto !important; height: auto !important; }
+    .slide { display: flex !important; border: none !important; border-radius: 0 !important; box-shadow: none !important; width: 420mm !important; height: 236.25mm !important; page-break-after: always; break-after: page; }
+    .slide:last-of-type { page-break-after: auto; break-after: auto; }
+    .anim-step { opacity: 1 !important; transform: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="fs-hover-zone no-print" id="fsHoverZone" onmouseenter="showFsBar(true)"></div>
+<button type="button" class="fs-float-btn no-print" id="fsFloatBtn" onclick="toggleFullscreen()">⛶ ออกจากเต็มจอ (Esc)</button>
+<div class="share-toast no-print" id="shareToast"></div>
+
+<div class="ctrl-bar no-print" id="ctrlBar" onmouseleave="showFsBar(false)">
+  <div class="ctrl-left">
+    <span>ICE Finlight (14 หน้า)</span>
+    <span class="ctrl-status" id="statusPill">หน้า 1 / 14 • คลิก 0 / 5</span>
+  </div>
+  <div class="ctrl-btns">
+    <button type="button" class="cbtn cbtn-nav mob-hide-top" onclick="prevStep()">◀ ย้อน</button>
+    <button type="button" class="cbtn cbtn-next mob-hide-top" onclick="nextStep()">คลิกถัดไป ▶</button>
+    <button type="button" class="cbtn cbtn-nav mob-hide-top" onclick="prevSlide()">⏮ ก่อน</button>
+    <button type="button" class="cbtn cbtn-nav mob-hide-top" onclick="nextSlide()">ถัดไป ⏭</button>
+    <button type="button" class="cbtn cbtn-fs" id="btnFullscreen" onclick="toggleFullscreen()" title="ขยายเต็มหน้าจอ (ปุ่มลัด F)">⛶ เต็มหน้าจอ</button>
+    <button type="button" class="cbtn cbtn-share" id="btnShareLink" onclick="copyShareLink()" title="คัดลอกลิงก์ออนไลน์ GitHub ส่งใน LINE">🔗 ลิงก์</button>
+    <button type="button" class="cbtn cbtn-viewmode" id="btnMobileLayout" onclick="toggleMobileCardMode()" title="สลับมุมมองการ์ดมือถือ / เต็มแผ่น 16:9">📱 มุมมอง</button>
+    <button type="button" class="cbtn cbtn-mode" id="btnShowAll" onclick="toggleShowAll()">👁️ ทั้งหน้า</button>
+    <button type="button" class="cbtn cbtn-mode" id="btnOverview" onclick="toggleOverview()">📋 14 หน้า</button>
+    <button type="button" class="cbtn cbtn-edit" id="btnEdit" onclick="toggleEdit()">✏️ แก้ไข</button>
+    <button type="button" class="cbtn cbtn-add" onclick="addNoteBox()">➕ กรอบ</button>
+    <button type="button" class="cbtn cbtn-add" onclick="document.getElementById('logoFileIn').click()">🖼️ โลโก้</button>
+    <input type="file" id="logoFileIn" accept="image/*" style="display:none" onchange="onLogoFile(event)">
+    <button type="button" class="cbtn cbtn-save" onclick="saveHtml()">💾 บันทึก</button>
+    <button type="button" class="cbtn cbtn-print" onclick="window.print()">🖨️ PDF</button>
+  </div>
+</div>
+
+<div class="mob-bottom-dock no-print" id="mobBottomDock">
+  <button type="button" class="cbtn cbtn-nav" onclick="prevSlide()">⏮ ก่อน</button>
+  <button type="button" class="cbtn cbtn-nav" onclick="prevStep()">◀ ย้อน</button>
+  <button type="button" class="cbtn cbtn-next" onclick="nextStep()">คลิกถัดไป ▶</button>
+  <button type="button" class="cbtn cbtn-nav" onclick="nextSlide()">ถัดไป ⏭</button>
+</div>
+
+<div class="stage-viewport" id="stageViewport" onclick="onStageClick(event)">
+  <div class="slide-scaler" id="slideScaler">
+    <div class="tap-start-hint no-print" id="tapStartHint">👆 แตะหน้าจอ หรือกดปุ่มเขียว [คลิกถัดไป ▶] เพื่อเริ่มแสดงทีละขั้น<small>รองรับทั้งคอมพิวเตอร์ • มือถือ iOS/Android • iPad/Tablet</small></div>
+
+    <!-- ===================== SLIDE 1: 2x2 EXTRA-LARGE COVER (5 CLICKS!) ===================== -->
+    <section class="slide current" data-slide="1" data-max-step="5">
+      <div class="slide-topbar">
+        <div class="tb-brand"><span class="brand-chip">ICE FINLIGHT ERP</span><span>มาตรฐานแผนผังทางเดินเอกสารระดับสากล • ตัวอักษรใหญ่พิเศษอ่านชัดเต็มตา</span></div>
+        <div class="tb-brand"><span>ชุดนำเสนอ 14 สไลด์ • กดคลิกวิ่งเข้าทีละขั้น</span></div>
+      </div>
+
+      <div class="cover-wrap">
+        <div class="cover-hero anim-step" data-step="1">
+          <div class="cover-logo" id="coverLogoSlot"><span>ICE</span><small>FINLIGHT</small></div>
+          <div>
+            <h1 class="cover-h1">แผนผังทางเดินเอกสาร &amp; โครงสร้างการทำงาน 9 ชนิด</h1>
+            <p class="cover-sub">ICE Finlight &amp; ICE Prosound — ครบวงจรตั้งแต่รับงาน (JOB) ➔ เบิก-จัด-ขนส่ง-หน้างาน ➔ รับคืน-โอนย้าย-ซ่อม-ตัดซาก<br>ตรวจสอบย้อนกลับได้แม่นยำโปร่งใส 100% ทั้งรายวัน / รายเดือน / รายปี</p>
+          </div>
+        </div>
+
+        <div class="cover-depts">
+          <div class="cd-box cd-sky anim-step" data-step="2">
+            <div class="cd-top">
+              <span class="cd-badge">ฝ่ายที่ 01</span>
+              <span class="cd-docs">รับผิดชอบหลัก: เอกสารที่ 1 (JOB)</span>
+            </div>
+            <div class="cd-title">ฝ่ายรับงานบริการ / เซลล์ &amp; แอดมิน</div>
+            <div class="cd-desc">ตำแหน่ง: เซลล์ • พนักงาน • แอดมิน<br>เปิดโปรเจกต์รับงานบริการลูกค้า และควบคุมดูแลรายงานรวมทั้งบริษัท</div>
+          </div>
+
+          <div class="cd-box cd-mint anim-step" data-step="3">
+            <div class="cd-top">
+              <span class="cd-badge">ฝ่ายที่ 02</span>
+              <span class="cd-docs">รับผิดชอบ: 2.1 • 2.2 (MR) • 3 • 6</span>
+            </div>
+            <div class="cd-title">ฝ่ายคลังสินค้าและเจ้าหน้าที่สโตร์</div>
+            <div class="cd-desc">ตำแหน่ง: พนักงานคลังสินค้า • หัวหน้าคลัง<br>จัดเตรียมของ จ่ายออก ตัดสต๊อกจริง ตรวจนับและรับคืนเข้าคลัง</div>
+          </div>
+
+          <div class="cd-box cd-yellow anim-step" data-step="4">
+            <div class="cd-top">
+              <span class="cd-badge">ฝ่ายที่ 03</span>
+              <span class="cd-docs">รับผิดชอบ: เอกสาร 4 • 5 • 7</span>
+            </div>
+            <div class="cd-title">ฝ่ายขนส่งและทีมช่างหน้างาน</div>
+            <div class="cd-desc">ตำแหน่ง: พนักงานขับรถ • ช่าง • หัวหน้าช่าง<br>คุมยอดขนส่ง รับมอบหน้างาน และโอนย้ายข้ามไซต์ A ➔ B</div>
+          </div>
+
+          <div class="cd-box cd-pink anim-step" data-step="5">
+            <div class="cd-top">
+              <span class="cd-badge">ฝ่ายที่ 04</span>
+              <span class="cd-docs">รับผิดชอบ: เอกสาร 8 • 9 • อนุมัติ</span>
+            </div>
+            <div class="cd-title">ฝ่ายซ่อมบำรุงและผู้บริหาร</div>
+            <div class="cd-desc">ตำแหน่ง: ช่างซ่อมบำรุง • ฝ่ายเทคนิค • ผู้จัดการ<br>ซ่อมอุปกรณ์ชำรุด ตัดซากทรัพย์สิน อนุมัติและตรวจ Audit Trail</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>โทนสี Eco พาสเทลสบายตาลดโลกร้อน (6 สีมาตรฐาน) • อ้างอิงโค้ดจริง 100% จาก admin.html</span>
+        <span>กดคลิก / Space เพื่อแสดงทีละฝ่าย • กด F หรือปุ่ม [⛶ เต็มหน้าจอ] ขยายเต็มจอคอม • หน้า 1 / 14</span>
+      </div>
+    </section>
+
+    <!-- ===================== SLIDE 2: 9-DOC OVERVIEW (20 CLICKS, 2.1 -> 2.2) ===================== -->
+    <section class="slide" data-slide="2" data-max-step="20">
+      <div class="slide-topbar">
+        <div class="tb-brand"><span class="brand-chip">OVERVIEW 1 – 9</span><span>แผนผังลำดับเอกสารครบ 9 ชนิด (กดคลิกให้เลขและชื่อเอกสารวิ่งเข้าทีละใบ)</span></div>
+        <div class="tb-brand"><span>หน้า 2 / 14</span></div>
+      </div>
+
+      <div class="ov-heading">ลำดับทางเดินเอกสารทั้ง 9 ชนิดในระบบ ICE Finlight (คลิกทีละเลข ➔ ชื่อเอกสาร)</div>
+
+      <div class="ov-cols">
+        <div class="ov-col">
+    <div class="ov-row">
+      <div class="ov-num theme-sky anim-step" data-step="1">1</div>
+      <div class="ov-card theme-sky anim-step" data-step="2">
+        <div class="ov-title">ใบรับงานบริการลูกค้า (JOB)</div>
+        <div class="ov-meta">
+          <span class="ov-dept">ฝ่ายรับงานบริการ / เซลล์ / แอดมิน</span>
+          <span class="ov-tag">ต้นน้ำเปิดงาน</span>
+        </div>
+      </div>
+    </div>
+    <div class="ov-row">
+      <div class="ov-num theme-mint anim-step" data-step="3">2.1</div>
+      <div class="ov-card theme-mint anim-step" data-step="4">
+        <div class="ov-title">1. ใบเบิกอุปกรณ์ (REQ)</div>
+        <div class="ov-meta">
+          <span class="ov-dept">ฝ่ายคลังสินค้า / ทีมช่างหน้างาน</span>
+          <span class="ov-tag">ตัดสต๊อกจริงทันที + ลง Stock Card</span>
+        </div>
+      </div>
+    </div>
+    <div class="ov-row">
+      <div class="ov-num theme-mint anim-step" data-step="5">2.2</div>
+      <div class="ov-card theme-mint anim-step" data-step="6">
+        <div class="ov-title">0. ใบสั่งเบิกสินค้าล่วงหน้า (MR)</div>
+        <div class="ov-meta">
+          <span class="ov-dept">ฝ่ายคลังสินค้า / หัวหน้าช่าง</span>
+          <span class="ov-tag">สั่งเบิกล่วงหน้า</span>
+        </div>
+      </div>
+    </div>
+    <div class="ov-row">
+      <div class="ov-num theme-yellow anim-step" data-step="7">3</div>
+      <div class="ov-card theme-yellow anim-step" data-step="8">
+        <div class="ov-title">2. ใบจัดสินค้า (Picking List)</div>
+        <div class="ov-meta">
+          <span class="ov-dept">ฝ่ายคลังสินค้า (สโตร์)</span>
+          <span class="ov-tag">จัดแพ็คขึ้นแร็ค + แนบภาพหลักฐาน</span>
+        </div>
+      </div>
+    </div>
+    <div class="ov-row">
+      <div class="ov-num theme-yellow anim-step" data-step="9">4</div>
+      <div class="ov-card theme-yellow anim-step" data-step="10">
+        <div class="ov-title">3. ใบขนส่งสินค้า (Transport)</div>
+        <div class="ov-meta">
+          <span class="ov-dept">ฝ่ายคลังสินค้า &amp; ฝ่ายขนส่ง</span>
+          <span class="ov-tag">คุมยอดโหลดขึ้นรถออกจากคลัง</span>
+        </div>
+      </div>
+    </div></div>
+        <div class="ov-col">
+    <div class="ov-row">
+      <div class="ov-num theme-sky anim-step" data-step="11">5</div>
+      <div class="ov-card theme-sky anim-step" data-step="12">
+        <div class="ov-title">4. ใบรับหน้างาน (Site Receipt)</div>
+        <div class="ov-meta">
+          <span class="ov-dept">ฝ่ายขนส่ง &amp; ทีมช่างหน้างาน</span>
+          <span class="ov-tag">ส่งมอบหน้างาน</span>
+        </div>
+      </div>
+    </div>
+    <div class="ov-row">
+      <div class="ov-num theme-mint anim-step" data-step="13">6</div>
+      <div class="ov-card theme-mint anim-step" data-step="14">
+        <div class="ov-title">5. ใบรับคืนสินค้า (Return)</div>
+        <div class="ov-meta">
+          <span class="ov-dept">ฝ่ายคลังสินค้า &amp; ทีมช่างหน้างาน</span>
+          <span class="ov-tag">คืนสต๊อกกลับคลัง + ปิดคิวค้าง</span>
+        </div>
+      </div>
+    </div>
+    <div class="ov-row">
+      <div class="ov-num theme-yellow anim-step" data-step="15">7</div>
+      <div class="ov-card theme-yellow anim-step" data-step="16">
+        <div class="ov-title">6. ใบโอนย้ายข้ามไซต์ (Transfer)</div>
+        <div class="ov-meta">
+          <span class="ov-dept">หัวหน้าช่าง / คลังสินค้า / ขนส่ง</span>
+          <span class="ov-tag">โยกไซต์ A ➔ ไซต์ B โดยตรง</span>
+        </div>
+      </div>
+    </div>
+    <div class="ov-row">
+      <div class="ov-num theme-pink anim-step" data-step="17">8</div>
+      <div class="ov-card theme-pink anim-step" data-step="18">
+        <div class="ov-title">7. ใบซ่อมบำรุง (Maintenance)</div>
+        <div class="ov-meta">
+          <span class="ov-dept">ฝ่ายช่างซ่อมบำรุง / คลังสินค้า</span>
+          <span class="ov-tag">แจ้งซ่อมอุปกรณ์ชำรุดก่อนคืนคลัง</span>
+        </div>
+      </div>
+    </div>
+    <div class="ov-row">
+      <div class="ov-num theme-pink anim-step" data-step="19">9</div>
+      <div class="ov-card theme-pink anim-step" data-step="20">
+        <div class="ov-title">8. ใบสูญหาย / ตัดซาก (Scrap)</div>
+        <div class="ov-meta">
+          <span class="ov-dept">ฝ่ายบริหาร / แอดมิน / คลังสินค้า</span>
+          <span class="ov-tag">ตัดยอดทรัพย์สินถาวร</span>
+        </div>
+      </div>
+    </div></div>
+      </div>
+
+      <div class="slide-foot">
+        <span>หมายเหตุ: ลำดับที่ 7 (ใบโอนย้ายข้ามไซต์) ทำก่อนลำดับที่ 6 (ใบรับคืนเข้าคลัง) ได้เมื่อโยกอุปกรณ์ไปงานถัดไปโดยตรง</span>
+        <span>กดคลิก / Space / → เพื่อแสดงทีละใบ • หน้า 2 / 14</span>
+      </div>
+    </section>
+
+    
+  <!-- ===================== SLIDE 3: DOC 1 (JOB) ===================== -->
+  <section class="slide" data-slide="3" data-max-step="6">
+    <div class="slide-topbar">
+      <div class="tb-brand"><span class="brand-chip">ICE FINLIGHT</span><span>เอกสารลำดับที่ 1 จาก 9 ชนิด • สไลด์ 3 / 14</span></div>
+      <div class="progress-track"><span class="p-dot active">1</span><span class="p-dot ">2.1</span><span class="p-dot ">2.2</span><span class="p-dot ">3</span><span class="p-dot ">4</span><span class="p-dot ">5</span><span class="p-dot ">6</span><span class="p-dot ">7</span><span class="p-dot ">8</span><span class="p-dot ">9</span></div>
+    </div>
+
+    <div class="doc-hero">
+      <div class="hero-num theme-sky anim-step" data-step="1">1</div>
+      <div class="hero-title-wrap theme-sky anim-step" data-step="2">
+        <div class="hero-title-row">
+          <h2>ใบรับงานบริการลูกค้า (JOB)</h2>
+          <span class="hero-badge">ต้นน้ำเปิดงาน • ยังไม่ตัดสต๊อก</span>
+        </div>
+        <div class="hero-en">Customer Service Job Order  •  รหัสเอกสาร JOB</div>
+      </div>
+    </div>
+
+    <div class="doc-grid-4">
+      <div class="info-card theme-sky anim-step" data-step="3">
+        <div class="ic-head"><span class="ic-num">01</span><span class="ic-lbl">ผู้จัดทำ &amp; ฝ่ายที่รับผิดชอบ</span></div>
+        <div class="ic-body">
+          <div class="ic-big">ฝ่ายรับงานบริการ / เซลล์ / แอดมิน</div>
+          <div class="ic-row"><strong>ผู้ทำในระบบ:</strong> แอดมิน • เซลล์ • พนักงาน • หัวหน้าช่าง (canAdd)</div>
+          <div class="ic-pill-box"><strong>ทำตอนไหน:</strong> ลูกค้ายืนยันจ้างงาน (เสียง แสง เวที จอ LED อีเวนต์)</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+
+      <div class="info-card theme-white anim-step" data-step="4">
+        <div class="ic-head"><span class="ic-num">02</span><span class="ic-lbl">สร้างหน้าไหน • เมนูไหน &amp; ขั้นตอนปฏิบัติงาน</span></div>
+        <div class="ic-body">
+          <div class="ic-path">admin.html › [รับงาน] › [เปิดเอกสารใบรับงานใหม่ (JOB)]</div>
+          <div class="ic-steps">1) กรอกข้อมูลลูกค้า สถานที่ พิกัด GPS และขอบเขตงาน<br>2) กด [บันทึกใบรับงาน] หรือ [บันทึกและพิมพ์ A4]<br>3) ซิงก์ต่อไปหน้าเบิกอุปกรณ์และหน้าขาย (QT/SO/IV) อัตโนมัติ</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+
+      <div class="info-card theme-yellow anim-step" data-step="5">
+        <div class="ic-head"><span class="ic-num">03</span><span class="ic-lbl">ผู้ลงนาม (ช่องลายเซ็นจริง A4) &amp; ผู้เก็บเอกสาร</span></div>
+        <div class="ic-body">
+          <div class="ic-sign-list">1. ผู้ว่าจ้าง / ลูกค้า<br>2. เจ้าหน้าที่ผู้รับงาน<br>3. ผู้จัดการ / ผู้อนุมัติ</div>
+          <div class="ic-store"><strong>ผู้เก็บเอกสาร:</strong> ฝ่ายรับงาน / แอดมิน (job_orders + แฟ้มงาน)</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+
+      <div class="info-card theme-sky anim-step" data-step="6">
+        <div class="ic-head"><span class="ic-num">04</span><span class="ic-lbl">ดูรายงานที่ไหน • ชื่อรายงานอะไร (ว/ด/ป)</span></div>
+        <div class="ic-body">
+          <div class="ic-rep-text">• เมนู [รับงาน] › [รายงานใบรับงานทั้งหมด (JOB)]<br>• เมนู [รายงานเอกสารทั้งหมด] › ปุ่ม [ใบรับงาน (JOB)]</div>
+          <div class="ic-audit-note">กรอง <strong>วันนี้ / เดือนนี้ / ปีนี้ / จาก–ถึง</strong> • พิมพ์ A4 • Excel • Admin แก้/ลบได้</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span>ICE Finlight &amp; ICE Prosound — เอกสารลำดับที่ 1 : ใบรับงานบริการลูกค้า (JOB)</span>
+      <span>กดคลิก / Space / → เพื่อแสดงทีละขั้น (6 จังหวะ) • หน้า 3 / 14</span>
+    </div>
+  </section>
+  <!-- ===================== SLIDE 4: DOC 2.1 (REQ) ===================== -->
+  <section class="slide" data-slide="4" data-max-step="6">
+    <div class="slide-topbar">
+      <div class="tb-brand"><span class="brand-chip">ICE FINLIGHT</span><span>เอกสารลำดับที่ 2.1 จาก 9 ชนิด • สไลด์ 4 / 14</span></div>
+      <div class="progress-track"><span class="p-dot done">1</span><span class="p-dot active">2.1</span><span class="p-dot ">2.2</span><span class="p-dot ">3</span><span class="p-dot ">4</span><span class="p-dot ">5</span><span class="p-dot ">6</span><span class="p-dot ">7</span><span class="p-dot ">8</span><span class="p-dot ">9</span></div>
+    </div>
+
+    <div class="doc-hero">
+      <div class="hero-num theme-mint anim-step" data-step="1">2.1</div>
+      <div class="hero-title-wrap theme-mint anim-step" data-step="2">
+        <div class="hero-title-row">
+          <h2>1. ใบเบิกอุปกรณ์ (REQ)</h2>
+          <span class="hero-badge">ตัดสต๊อกจริงทันที + ลง Stock Card</span>
+        </div>
+        <div class="hero-en">Equipment Requisition Slip  •  รหัสเอกสาร REQ</div>
+      </div>
+    </div>
+
+    <div class="doc-grid-4">
+      <div class="info-card theme-mint anim-step" data-step="3">
+        <div class="ic-head"><span class="ic-num">01</span><span class="ic-lbl">ผู้จัดทำ &amp; ฝ่ายที่รับผิดชอบ</span></div>
+        <div class="ic-body">
+          <div class="ic-big">ฝ่ายคลังสินค้า / ทีมช่างหน้างาน</div>
+          <div class="ic-row"><strong>ผู้ทำในระบบ:</strong> ช่าง • หัวหน้าช่าง • พนักงานคลังสินค้า • แอดมิน (canIssue)</div>
+          <div class="ic-pill-box"><strong>ทำตอนไหน:</strong> เบิกจ่ายอุปกรณ์ออกจากคลังจริงเพื่อเตรียมไปหน้างาน</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+
+      <div class="info-card theme-white anim-step" data-step="4">
+        <div class="ic-head"><span class="ic-num">02</span><span class="ic-lbl">สร้างหน้าไหน • เมนูไหน &amp; ขั้นตอนปฏิบัติงาน</span></div>
+        <div class="ic-body">
+          <div class="ic-path">3 ทาง: [2.7.1 ช่างเบิก] • [2.7.2 แปลง MR] • [2.7.3 Admin]</div>
+          <div class="ic-steps">1) สร้างจากมือถือช่าง / แปลงจาก MR / Admin สร้างตรง<br>2) ตัดสต๊อก inventory + ลง stock_card + อัปเดต JOB/MR<br>3) พิมพ์ A4 ให้ลงนามครบ 3 ฝ่ายก่อนปล่อยของออกคลัง</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+
+      <div class="info-card theme-yellow anim-step" data-step="5">
+        <div class="ic-head"><span class="ic-num">03</span><span class="ic-lbl">ผู้ลงนาม (ช่องลายเซ็นจริง A4) &amp; ผู้เก็บเอกสาร</span></div>
+        <div class="ic-body">
+          <div class="ic-sign-list">1. ผู้สั่งงาน / ผู้เบิก / ผู้ยืม<br>2. ผู้อนุมัติ<br>3. ผู้ให้เบิก / ผู้จ่ายสินค้า / ผู้จัดสินค้า</div>
+          <div class="ic-store"><strong>ผู้เก็บเอกสาร:</strong> พนักงานคลังสินค้า (สโตร์) / แอดมิน (requisitions)</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+
+      <div class="info-card theme-sky anim-step" data-step="6">
+        <div class="ic-head"><span class="ic-num">04</span><span class="ic-lbl">ดูรายงานที่ไหน • ชื่อรายงานอะไร (ว/ด/ป)</span></div>
+        <div class="ic-body">
+          <div class="ic-rep-text">• เมนู [รายงานเอกสารทั้งหมด] › [1. ใบเบิกอุปกรณ์]<br>• เมนู [เบิก-จ่ายคลัง] › [มูลค่าคงเหลือในไซต์งาน]</div>
+          <div class="ic-audit-note">กรอง <strong>วันนี้ / เดือนนี้ / ปีนี้ / จาก–ถึง</strong> • พิมพ์ A4 • Excel • Admin แก้/ลบได้</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span>ICE Finlight &amp; ICE Prosound — เอกสารลำดับที่ 2.1 : 1. ใบเบิกอุปกรณ์ (REQ)</span>
+      <span>กดคลิก / Space / → เพื่อแสดงทีละขั้น (6 จังหวะ) • หน้า 4 / 14</span>
+    </div>
+  </section>
+  <!-- ===================== SLIDE 5: DOC 2.2 (MR) ===================== -->
+  <section class="slide" data-slide="5" data-max-step="6">
+    <div class="slide-topbar">
+      <div class="tb-brand"><span class="brand-chip">ICE FINLIGHT</span><span>เอกสารลำดับที่ 2.2 จาก 9 ชนิด • สไลด์ 5 / 14</span></div>
+      <div class="progress-track"><span class="p-dot done">1</span><span class="p-dot done">2.1</span><span class="p-dot active">2.2</span><span class="p-dot ">3</span><span class="p-dot ">4</span><span class="p-dot ">5</span><span class="p-dot ">6</span><span class="p-dot ">7</span><span class="p-dot ">8</span><span class="p-dot ">9</span></div>
+    </div>
+
+    <div class="doc-hero">
+      <div class="hero-num theme-mint anim-step" data-step="1">2.2</div>
+      <div class="hero-title-wrap theme-mint anim-step" data-step="2">
+        <div class="hero-title-row">
+          <h2>0. ใบสั่งเบิกสินค้าล่วงหน้า (MR)</h2>
+          <span class="hero-badge">สั่งเบิกล่วงหน้า • ยังไม่ตัดสต๊อก</span>
+        </div>
+        <div class="hero-en">Material Request (Commitment)  •  รหัสเอกสาร MR</div>
+      </div>
+    </div>
+
+    <div class="doc-grid-4">
+      <div class="info-card theme-mint anim-step" data-step="3">
+        <div class="ic-head"><span class="ic-num">01</span><span class="ic-lbl">ผู้จัดทำ &amp; ฝ่ายที่รับผิดชอบ</span></div>
+        <div class="ic-body">
+          <div class="ic-big">ฝ่ายคลังสินค้า / หัวหน้าช่าง</div>
+          <div class="ic-row"><strong>ผู้ทำในระบบ:</strong> หัวหน้าช่าง • พนักงานคลังสินค้า • แอดมิน (canIssue)</div>
+          <div class="ic-pill-box"><strong>ทำตอนไหน:</strong> วางแผนจองอุปกรณ์ล่วงหน้าตาม JOB ก่อนวันจ่ายจริง</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+
+      <div class="info-card theme-white anim-step" data-step="4">
+        <div class="ic-head"><span class="ic-num">02</span><span class="ic-lbl">สร้างหน้าไหน • เมนูไหน &amp; ขั้นตอนปฏิบัติงาน</span></div>
+        <div class="ic-body">
+          <div class="ic-path">admin.html › [เบิก-จ่ายคลัง] › [2.6 ใบสั่งเบิกสินค้า (MR)]</div>
+          <div class="ic-steps">1) กด [+ สร้างใบสั่งเบิกสินค้า (MR)] อ้างอิงใบรับงาน JOB<br>2) บันทึกแผนล่วงหน้า (ยังไม่ตัดยอดสต๊อกจริง)<br>3) ส่งคิวรอคลังแปลงเป็นใบเบิกที่ [2.7.2 MR ➔ REQ]</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+
+      <div class="info-card theme-yellow anim-step" data-step="5">
+        <div class="ic-head"><span class="ic-num">03</span><span class="ic-lbl">ผู้ลงนาม (ช่องลายเซ็นจริง A4) &amp; ผู้เก็บเอกสาร</span></div>
+        <div class="ic-body">
+          <div class="ic-sign-list">1. ระบุชื่อผู้สั่งเบิก / ช่าง + อ้างอิง JOB<br>2. กำหนดวันคืนอุปกรณ์<br>3. บันทึกตัวตนผู้สร้างในระบบอัตโนมัติ</div>
+          <div class="ic-store"><strong>ผู้เก็บเอกสาร:</strong> คลังสินค้า (สโตร์) / แอดมิน (material_requests)</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+
+      <div class="info-card theme-sky anim-step" data-step="6">
+        <div class="ic-head"><span class="ic-num">04</span><span class="ic-lbl">ดูรายงานที่ไหน • ชื่อรายงานอะไร (ว/ด/ป)</span></div>
+        <div class="ic-body">
+          <div class="ic-rep-text">• เมนู [เบิก-จ่ายคลัง] › [2.6 ใบสั่งเบิกสินค้า (MR)]<br>• เมนู [รายงานเอกสารทั้งหมด] › [0. ใบสั่งเบิก (MR)]</div>
+          <div class="ic-audit-note">กรอง <strong>วันนี้ / เดือนนี้ / ปีนี้ / จาก–ถึง</strong> • พิมพ์ A4 • Excel • Admin แก้/ลบได้</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span>ICE Finlight &amp; ICE Prosound — เอกสารลำดับที่ 2.2 : 0. ใบสั่งเบิกสินค้าล่วงหน้า (MR)</span>
+      <span>กดคลิก / Space / → เพื่อแสดงทีละขั้น (6 จังหวะ) • หน้า 5 / 14</span>
+    </div>
+  </section>
+  <!-- ===================== SLIDE 6: DOC 3 (PICK) ===================== -->
+  <section class="slide" data-slide="6" data-max-step="6">
+    <div class="slide-topbar">
+      <div class="tb-brand"><span class="brand-chip">ICE FINLIGHT</span><span>เอกสารลำดับที่ 3 จาก 9 ชนิด • สไลด์ 6 / 14</span></div>
+      <div class="progress-track"><span class="p-dot done">1</span><span class="p-dot done">2.1</span><span class="p-dot done">2.2</span><span class="p-dot active">3</span><span class="p-dot ">4</span><span class="p-dot ">5</span><span class="p-dot ">6</span><span class="p-dot ">7</span><span class="p-dot ">8</span><span class="p-dot ">9</span></div>
+    </div>
+
+    <div class="doc-hero">
+      <div class="hero-num theme-yellow anim-step" data-step="1">3</div>
+      <div class="hero-title-wrap theme-yellow anim-step" data-step="2">
+        <div class="hero-title-row">
+          <h2>2. ใบจัดสินค้า (Picking List)</h2>
+          <span class="hero-badge">จัดแพ็คขึ้นแร็ค + แนบภาพหลักฐาน</span>
+        </div>
+        <div class="hero-en">Warehouse Picking &amp; Verification  •  รหัสเอกสาร PICK</div>
+      </div>
+    </div>
+
+    <div class="doc-grid-4">
+      <div class="info-card theme-yellow anim-step" data-step="3">
+        <div class="ic-head"><span class="ic-num">01</span><span class="ic-lbl">ผู้จัดทำ &amp; ฝ่ายที่รับผิดชอบ</span></div>
+        <div class="ic-body">
+          <div class="ic-big">ฝ่ายคลังสินค้า (สโตร์)</div>
+          <div class="ic-row"><strong>ผู้ทำในระบบ:</strong> พนักงานคลังสินค้า • คลังสินค้า • แอดมิน</div>
+          <div class="ic-pill-box"><strong>ทำตอนไหน:</strong> หลังออกใบเบิก REQ เพื่อเดินหยิบจัดของตามล็อกคลัง</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+
+      <div class="info-card theme-white anim-step" data-step="4">
+        <div class="ic-head"><span class="ic-num">02</span><span class="ic-lbl">สร้างหน้าไหน • เมนูไหน &amp; ขั้นตอนปฏิบัติงาน</span></div>
+        <div class="ic-body">
+          <div class="ic-path">คิวใบเบิก [2.7.1] › ศูนย์เอกสาร หรือ [3. ใบจัดสินค้า]</div>
+          <div class="ic-steps">1) สโตร์พิมพ์ใบจัดเดินหยิบและนับจำนวนจ่ายจริง/ขาด<br>2) ถ่ายรูปของที่จัดเสร็จแนบเข้าระบบ (pickingProofImage)<br>3) ลงนามครบ 3 ฝ่ายก่อนส่งมอบให้ฝ่ายขนส่ง</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+
+      <div class="info-card theme-yellow anim-step" data-step="5">
+        <div class="ic-head"><span class="ic-num">03</span><span class="ic-lbl">ผู้ลงนาม (ช่องลายเซ็นจริง A4) &amp; ผู้เก็บเอกสาร</span></div>
+        <div class="ic-body">
+          <div class="ic-sign-list">1. ผู้จัดสินค้า / สโตร์<br>2. ผู้ตรวจรับ / ช่างผู้เบิก<br>3. ผู้อนุมัติจ่ายสินค้า</div>
+          <div class="ic-store"><strong>ผู้เก็บเอกสาร:</strong> คลังสินค้า (สโตร์) เก็บคู่ใบเบิกและภาพถ่ายหลักฐาน</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+
+      <div class="info-card theme-sky anim-step" data-step="6">
+        <div class="ic-head"><span class="ic-num">04</span><span class="ic-lbl">ดูรายงานที่ไหน • ชื่อรายงานอะไร (ว/ด/ป)</span></div>
+        <div class="ic-body">
+          <div class="ic-rep-text">• เมนู [รายงานเอกสารทั้งหมด] › [2. ใบจัดสินค้า]<br>• ทางลัด: [เบิก-จ่ายคลัง] › [3. ใบจัดสินค้า]</div>
+          <div class="ic-audit-note">กรอง <strong>วันนี้ / เดือนนี้ / ปีนี้ / จาก–ถึง</strong> • พิมพ์ A4 • Excel • Admin แก้/ลบได้</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span>ICE Finlight &amp; ICE Prosound — เอกสารลำดับที่ 3 : 2. ใบจัดสินค้า (Picking List)</span>
+      <span>กดคลิก / Space / → เพื่อแสดงทีละขั้น (6 จังหวะ) • หน้า 6 / 14</span>
+    </div>
+  </section>
+  <!-- ===================== SLIDE 7: DOC 4 (TRANS) ===================== -->
+  <section class="slide" data-slide="7" data-max-step="6">
+    <div class="slide-topbar">
+      <div class="tb-brand"><span class="brand-chip">ICE FINLIGHT</span><span>เอกสารลำดับที่ 4 จาก 9 ชนิด • สไลด์ 7 / 14</span></div>
+      <div class="progress-track"><span class="p-dot done">1</span><span class="p-dot done">2.1</span><span class="p-dot done">2.2</span><span class="p-dot done">3</span><span class="p-dot active">4</span><span class="p-dot ">5</span><span class="p-dot ">6</span><span class="p-dot ">7</span><span class="p-dot ">8</span><span class="p-dot ">9</span></div>
+    </div>
+
+    <div class="doc-hero">
+      <div class="hero-num theme-yellow anim-step" data-step="1">4</div>
+      <div class="hero-title-wrap theme-yellow anim-step" data-step="2">
+        <div class="hero-title-row">
+          <h2>3. ใบขนส่งสินค้า (Transport)</h2>
+          <span class="hero-badge">คุมยอดโหลดขึ้นรถออกจากคลัง</span>
+        </div>
+        <div class="hero-en">Equipment Transport &amp; Delivery  •  รหัสเอกสาร TRANS</div>
+      </div>
+    </div>
+
+    <div class="doc-grid-4">
+      <div class="info-card theme-yellow anim-step" data-step="3">
+        <div class="ic-head"><span class="ic-num">01</span><span class="ic-lbl">ผู้จัดทำ &amp; ฝ่ายที่รับผิดชอบ</span></div>
+        <div class="ic-body">
+          <div class="ic-big">ฝ่ายคลังสินค้า &amp; ฝ่ายขนส่ง</div>
+          <div class="ic-row"><strong>ผู้ทำในระบบ:</strong> พนักงานคลังสินค้า • แอดมิน • พนักงานขับรถขนส่ง</div>
+          <div class="ic-pill-box"><strong>ทำตอนไหน:</strong> จัดแพ็คครบและกำลังยกอุปกรณ์ขึ้นรถไปไซต์งาน</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+
+      <div class="info-card theme-white anim-step" data-step="4">
+        <div class="ic-head"><span class="ic-num">02</span><span class="ic-lbl">สร้างหน้าไหน • เมนูไหน &amp; ขั้นตอนปฏิบัติงาน</span></div>
+        <div class="ic-body">
+          <div class="ic-path">ศูนย์เอกสาร › [3. ใบขนส่ง] หรือ [4. ใบขนส่งสินค้า]</div>
+          <div class="ic-steps">1) ระบุชื่อคนขับ ทะเบียนรถ และสถานที่จัดส่ง<br>2) พนักงานขับรถตรวจนับจำนวนกล่อง/แร็คก่อนขึ้นรถ<br>3) ลงนามรับมอบจากสโตร์คุมยอดจนถึงไซต์งาน</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+
+      <div class="info-card theme-yellow anim-step" data-step="5">
+        <div class="ic-head"><span class="ic-num">03</span><span class="ic-lbl">ผู้ลงนาม (ช่องลายเซ็นจริง A4) &amp; ผู้เก็บเอกสาร</span></div>
+        <div class="ic-body">
+          <div class="ic-sign-list">1. ผู้จ่ายของขึ้นรถ (สโตร์)<br>2. พนักงานขับรถขนส่ง<br>3. ผู้ตรวจรับของหน้างาน</div>
+          <div class="ic-store"><strong>ผู้เก็บเอกสาร:</strong> สโตร์เก็บคู่ฉบับ • คนขับถือไปให้หน้างานเซ็นต์ส่งกลับ</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+
+      <div class="info-card theme-sky anim-step" data-step="6">
+        <div class="ic-head"><span class="ic-num">04</span><span class="ic-lbl">ดูรายงานที่ไหน • ชื่อรายงานอะไร (ว/ด/ป)</span></div>
+        <div class="ic-body">
+          <div class="ic-rep-text">• เมนู [รายงานเอกสารทั้งหมด] › [3. ใบขนส่ง]<br>• ทางลัด: [เบิก-จ่ายคลัง] › [4. ใบขนส่งสินค้า]</div>
+          <div class="ic-audit-note">กรอง <strong>วันนี้ / เดือนนี้ / ปีนี้ / จาก–ถึง</strong> • พิมพ์ A4 • Excel • Admin แก้/ลบได้</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span>ICE Finlight &amp; ICE Prosound — เอกสารลำดับที่ 4 : 3. ใบขนส่งสินค้า (Transport)</span>
+      <span>กดคลิก / Space / → เพื่อแสดงทีละขั้น (6 จังหวะ) • หน้า 7 / 14</span>
+    </div>
+  </section>
+  <!-- ===================== SLIDE 8: DOC 5 (SITE) ===================== -->
+  <section class="slide" data-slide="8" data-max-step="6">
+    <div class="slide-topbar">
+      <div class="tb-brand"><span class="brand-chip">ICE FINLIGHT</span><span>เอกสารลำดับที่ 5 จาก 9 ชนิด • สไลด์ 8 / 14</span></div>
+      <div class="progress-track"><span class="p-dot done">1</span><span class="p-dot done">2.1</span><span class="p-dot done">2.2</span><span class="p-dot done">3</span><span class="p-dot done">4</span><span class="p-dot active">5</span><span class="p-dot ">6</span><span class="p-dot ">7</span><span class="p-dot ">8</span><span class="p-dot ">9</span></div>
+    </div>
+
+    <div class="doc-hero">
+      <div class="hero-num theme-sky anim-step" data-step="1">5</div>
+      <div class="hero-title-wrap theme-sky anim-step" data-step="2">
+        <div class="hero-title-row">
+          <h2>4. ใบรับสินค้าหน้างาน (Site Receipt)</h2>
+          <span class="hero-badge">ส่งมอบหน้างาน • โอนความรับผิดชอบ</span>
+        </div>
+        <div class="hero-en">On-Site Equipment Receiving Slip  •  รหัสเอกสาร SITE</div>
+      </div>
+    </div>
+
+    <div class="doc-grid-4">
+      <div class="info-card theme-sky anim-step" data-step="3">
+        <div class="ic-head"><span class="ic-num">01</span><span class="ic-lbl">ผู้จัดทำ &amp; ฝ่ายที่รับผิดชอบ</span></div>
+        <div class="ic-body">
+          <div class="ic-big">ฝ่ายขนส่ง &amp; ทีมช่างหน้างาน</div>
+          <div class="ic-row"><strong>ผู้ทำในระบบ:</strong> พนักงานขนส่ง • ช่างหน้างาน • พนักงานคลังสินค้า</div>
+          <div class="ic-pill-box"><strong>ทำตอนไหน:</strong> รถถึงหน้างานและส่งมอบของให้ช่าง/ลูกค้าตรวจรับ</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+
+      <div class="info-card theme-white anim-step" data-step="4">
+        <div class="ic-head"><span class="ic-num">02</span><span class="ic-lbl">สร้างหน้าไหน • เมนูไหน &amp; ขั้นตอนปฏิบัติงาน</span></div>
+        <div class="ic-body">
+          <div class="ic-path">ศูนย์เอกสาร › [4. ใบรับหน้างาน] หรือ [5. ใบรับหน้างาน]</div>
+          <div class="ic-steps">1) ตรวจนับสภาพและจำนวนอุปกรณ์ครบถ้วน ณ หน้างาน<br>2) ช่าง/ลูกค้าลงนามรับมอบ (เริ่มดูแลอุปกรณ์ตลอดงาน)<br>3) ส่งใบลงนามแล้วกลับคลังสินค้าตรวจสอบเก็บเข้าแฟ้ม</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+
+      <div class="info-card theme-yellow anim-step" data-step="5">
+        <div class="ic-head"><span class="ic-num">03</span><span class="ic-lbl">ผู้ลงนาม (ช่องลายเซ็นจริง A4) &amp; ผู้เก็บเอกสาร</span></div>
+        <div class="ic-body">
+          <div class="ic-sign-list">1. ผู้ส่งมอบสินค้า (พนักงานขนส่ง)<br>2. ผู้รับมอบหน้างาน (ช่าง / ลูกค้า)<br>3. ผู้ตรวจสอบ / ผู้อนุมัติ (คลังสินค้า)</div>
+          <div class="ic-store"><strong>ผู้เก็บเอกสาร:</strong> ช่างหน้างานเก็บ 1 ชุด • ส่งคืนคลังสินค้า/แอดมิน</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+
+      <div class="info-card theme-sky anim-step" data-step="6">
+        <div class="ic-head"><span class="ic-num">04</span><span class="ic-lbl">ดูรายงานที่ไหน • ชื่อรายงานอะไร (ว/ด/ป)</span></div>
+        <div class="ic-body">
+          <div class="ic-rep-text">• เมนู [รายงานเอกสารทั้งหมด] › [4. ใบรับหน้างาน]<br>• ทางลัด: [เบิก-จ่ายคลัง] › [5. ใบรับสินค้าหน้างาน]</div>
+          <div class="ic-audit-note">กรอง <strong>วันนี้ / เดือนนี้ / ปีนี้ / จาก–ถึง</strong> • พิมพ์ A4 • Excel • Admin แก้/ลบได้</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span>ICE Finlight &amp; ICE Prosound — เอกสารลำดับที่ 5 : 4. ใบรับสินค้าหน้างาน (Site Receipt)</span>
+      <span>กดคลิก / Space / → เพื่อแสดงทีละขั้น (6 จังหวะ) • หน้า 8 / 14</span>
+    </div>
+  </section>
+  <!-- ===================== SLIDE 9: DOC 6 (RET) ===================== -->
+  <section class="slide" data-slide="9" data-max-step="6">
+    <div class="slide-topbar">
+      <div class="tb-brand"><span class="brand-chip">ICE FINLIGHT</span><span>เอกสารลำดับที่ 6 จาก 9 ชนิด • สไลด์ 9 / 14</span></div>
+      <div class="progress-track"><span class="p-dot done">1</span><span class="p-dot done">2.1</span><span class="p-dot done">2.2</span><span class="p-dot done">3</span><span class="p-dot done">4</span><span class="p-dot done">5</span><span class="p-dot active">6</span><span class="p-dot ">7</span><span class="p-dot ">8</span><span class="p-dot ">9</span></div>
+    </div>
+
+    <div class="doc-hero">
+      <div class="hero-num theme-mint anim-step" data-step="1">6</div>
+      <div class="hero-title-wrap theme-mint anim-step" data-step="2">
+        <div class="hero-title-row">
+          <h2>5. ใบรับคืนสินค้า (Return)</h2>
+          <span class="hero-badge">คืนสต๊อกกลับคลัง + ปิดคิวค้าง</span>
+        </div>
+        <div class="hero-en">Warehouse Equipment Return Receipt  •  รหัสเอกสาร RET</div>
+      </div>
+    </div>
+
+    <div class="doc-grid-4">
+      <div class="info-card theme-mint anim-step" data-step="3">
+        <div class="ic-head"><span class="ic-num">01</span><span class="ic-lbl">ผู้จัดทำ &amp; ฝ่ายที่รับผิดชอบ</span></div>
+        <div class="ic-body">
+          <div class="ic-big">ฝ่ายคลังสินค้า &amp; ทีมช่างหน้างาน</div>
+          <div class="ic-row"><strong>ผู้ทำในระบบ:</strong> พนักงานคลังสินค้า • หัวหน้าช่าง • แอดมิน (canReturn)</div>
+          <div class="ic-pill-box"><strong>ทำตอนไหน:</strong> จบงานอีเวนต์และขนอุปกรณ์กลับเข้าคลังสินค้า</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+
+      <div class="info-card theme-white anim-step" data-step="4">
+        <div class="ic-head"><span class="ic-num">02</span><span class="ic-lbl">สร้างหน้าไหน • เมนูไหน &amp; ขั้นตอนปฏิบัติงาน</span></div>
+        <div class="ic-body">
+          <div class="ic-path">คิวใบเบิก [2.7.1] › [รับคืน] หรือ ศูนย์เอกสาร › [5. ใบรับคืน]</div>
+          <div class="ic-steps">1) สโตร์ตรวจนับของคืนแยกสภาพ: ปกติ / ชำรุด / สูญหาย<br>2) บันทึกรับคืน ➔ คืนสต๊อก inventory + ลง stock_card<br>3) คืนครบ 100% ปิดคิวค้างทันที (เสีย/หายส่งต่อใบ 8–9)</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+
+      <div class="info-card theme-yellow anim-step" data-step="5">
+        <div class="ic-head"><span class="ic-num">03</span><span class="ic-lbl">ผู้ลงนาม (ช่องลายเซ็นจริง A4) &amp; ผู้เก็บเอกสาร</span></div>
+        <div class="ic-body">
+          <div class="ic-sign-list">1. ผู้ส่งคืนอุปกรณ์ (ช่าง)<br>2. ผู้ตรวจรับคืนสินค้า (สโตร์)<br>3. หัวหน้าคลัง / ผู้ตรวจสอบ</div>
+          <div class="ic-store"><strong>ผู้เก็บเอกสาร:</strong> คลังสินค้า (สโตร์) + แอดมิน (ปิดยอดค้างในไซต์งาน)</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+
+      <div class="info-card theme-sky anim-step" data-step="6">
+        <div class="ic-head"><span class="ic-num">04</span><span class="ic-lbl">ดูรายงานที่ไหน • ชื่อรายงานอะไร (ว/ด/ป)</span></div>
+        <div class="ic-body">
+          <div class="ic-rep-text">• เมนู [รายงานเอกสารทั้งหมด] › [5. ใบรับคืน]<br>• ตรวจยอดค้างที่ [เบิก-จ่ายคลัง] › [มูลค่าคงเหลือในไซต์งาน]</div>
+          <div class="ic-audit-note">กรอง <strong>วันนี้ / เดือนนี้ / ปีนี้ / จาก–ถึง</strong> • พิมพ์ A4 • Excel • Admin แก้/ลบได้</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span>ICE Finlight &amp; ICE Prosound — เอกสารลำดับที่ 6 : 5. ใบรับคืนสินค้า (Return)</span>
+      <span>กดคลิก / Space / → เพื่อแสดงทีละขั้น (6 จังหวะ) • หน้า 9 / 14</span>
+    </div>
+  </section>
+  <!-- ===================== SLIDE 10: DOC 7 (XFER) ===================== -->
+  <section class="slide" data-slide="10" data-max-step="6">
+    <div class="slide-topbar">
+      <div class="tb-brand"><span class="brand-chip">ICE FINLIGHT</span><span>เอกสารลำดับที่ 7 จาก 9 ชนิด • สไลด์ 10 / 14</span></div>
+      <div class="progress-track"><span class="p-dot done">1</span><span class="p-dot done">2.1</span><span class="p-dot done">2.2</span><span class="p-dot done">3</span><span class="p-dot done">4</span><span class="p-dot done">5</span><span class="p-dot done">6</span><span class="p-dot active">7</span><span class="p-dot ">8</span><span class="p-dot ">9</span></div>
+    </div>
+
+    <div class="doc-hero">
+      <div class="hero-num theme-yellow anim-step" data-step="1">7</div>
+      <div class="hero-title-wrap theme-yellow anim-step" data-step="2">
+        <div class="hero-title-row">
+          <h2>6. ใบโอนย้ายข้ามไซต์ (Transfer)</h2>
+          <span class="hero-badge">โยกไซต์ A ➔ ไซต์ B โดยตรง</span>
+        </div>
+        <div class="hero-en">Site-to-Site Equipment Transfer Slip  •  รหัสเอกสาร XFER</div>
+      </div>
+    </div>
+
+    <div class="doc-grid-4">
+      <div class="info-card theme-yellow anim-step" data-step="3">
+        <div class="ic-head"><span class="ic-num">01</span><span class="ic-lbl">ผู้จัดทำ &amp; ฝ่ายที่รับผิดชอบ</span></div>
+        <div class="ic-body">
+          <div class="ic-big">หัวหน้าช่าง / คลังสินค้า / ขนส่ง</div>
+          <div class="ic-row"><strong>ผู้ทำในระบบ:</strong> หัวหน้าช่าง • พนักงานคลัง • ช่าง • แอดมิน (canTransfer)</div>
+          <div class="ic-pill-box"><strong>ทำตอนไหน:</strong> โยกอุปกรณ์จากไซต์ A ไปไซต์ B โดยตรงไม่เข้าคลัง</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+
+      <div class="info-card theme-white anim-step" data-step="4">
+        <div class="ic-head"><span class="ic-num">02</span><span class="ic-lbl">สร้างหน้าไหน • เมนูไหน &amp; ขั้นตอนปฏิบัติงาน</span></div>
+        <div class="ic-body">
+          <div class="ic-path">คิวใบเบิก [2.7.1] › [โอนย้าย] หรือ [6. ใบโอนย้ายข้ามไซต์]</div>
+          <div class="ic-steps">1) เลือกรายการโอนจากไซต์ A และระบุไซต์งาน B ปลายทาง<br>2) โอนยอดความรับผิดชอบ + บันทึก Stock Card อัตโนมัติ<br>3) พิมพ์ใบโอน A4 ลงนามทั้งฝ่ายส่ง ฝ่ายรับ และคลัง</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+
+      <div class="info-card theme-yellow anim-step" data-step="5">
+        <div class="ic-head"><span class="ic-num">03</span><span class="ic-lbl">ผู้ลงนาม (ช่องลายเซ็นจริง A4) &amp; ผู้เก็บเอกสาร</span></div>
+        <div class="ic-body">
+          <div class="ic-sign-list">1. ผู้ส่งมอบ (ไซต์ต้นทาง A)<br>2. พนักงานขนส่ง / ผู้โอนย้าย<br>3. ผู้รับมอบ (ไซต์ปลายทาง B)</div>
+          <div class="ic-store"><strong>ผู้เก็บเอกสาร:</strong> คลังสินค้า + ช่างทั้ง 2 ไซต์ (อ้างอิงเปลี่ยนผู้รับผิดชอบ)</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+
+      <div class="info-card theme-sky anim-step" data-step="6">
+        <div class="ic-head"><span class="ic-num">04</span><span class="ic-lbl">ดูรายงานที่ไหน • ชื่อรายงานอะไร (ว/ด/ป)</span></div>
+        <div class="ic-body">
+          <div class="ic-rep-text">• เมนู [รายงานเอกสารทั้งหมด] › [6. ใบโอนย้าย]<br>• ทางลัด: [เบิก-จ่ายคลัง] › [6. ใบโอนย้ายข้ามไซต์]</div>
+          <div class="ic-audit-note">กรอง <strong>วันนี้ / เดือนนี้ / ปีนี้ / จาก–ถึง</strong> • พิมพ์ A4 • Excel • Admin แก้/ลบได้</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span>ICE Finlight &amp; ICE Prosound — เอกสารลำดับที่ 7 : 6. ใบโอนย้ายข้ามไซต์ (Transfer)</span>
+      <span>กดคลิก / Space / → เพื่อแสดงทีละขั้น (6 จังหวะ) • หน้า 10 / 14</span>
+    </div>
+  </section>
+  <!-- ===================== SLIDE 11: DOC 8 (MAINT) ===================== -->
+  <section class="slide" data-slide="11" data-max-step="6">
+    <div class="slide-topbar">
+      <div class="tb-brand"><span class="brand-chip">ICE FINLIGHT</span><span>เอกสารลำดับที่ 8 จาก 9 ชนิด • สไลด์ 11 / 14</span></div>
+      <div class="progress-track"><span class="p-dot done">1</span><span class="p-dot done">2.1</span><span class="p-dot done">2.2</span><span class="p-dot done">3</span><span class="p-dot done">4</span><span class="p-dot done">5</span><span class="p-dot done">6</span><span class="p-dot done">7</span><span class="p-dot active">8</span><span class="p-dot ">9</span></div>
+    </div>
+
+    <div class="doc-hero">
+      <div class="hero-num theme-pink anim-step" data-step="1">8</div>
+      <div class="hero-title-wrap theme-pink anim-step" data-step="2">
+        <div class="hero-title-row">
+          <h2>7. ใบซ่อมบำรุง (Maintenance)</h2>
+          <span class="hero-badge">แจ้งซ่อมอุปกรณ์ชำรุดก่อนคืนคลัง</span>
+        </div>
+        <div class="hero-en">Equipment Maintenance &amp; Repair Order  •  รหัสเอกสาร MAINT</div>
+      </div>
+    </div>
+
+    <div class="doc-grid-4">
+      <div class="info-card theme-pink anim-step" data-step="3">
+        <div class="ic-head"><span class="ic-num">01</span><span class="ic-lbl">ผู้จัดทำ &amp; ฝ่ายที่รับผิดชอบ</span></div>
+        <div class="ic-body">
+          <div class="ic-big">ฝ่ายช่างซ่อมบำรุง / คลังสินค้า</div>
+          <div class="ic-row"><strong>ผู้ทำในระบบ:</strong> พนักงานคลัง • ช่าง • หัวหน้าช่าง • แอดมิน</div>
+          <div class="ic-pill-box"><strong>ทำตอนไหน:</strong> พบอุปกรณ์ชำรุดเสียหายระหว่างงานหรือตอนตรวจคืน</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+
+      <div class="info-card theme-white anim-step" data-step="4">
+        <div class="ic-head"><span class="ic-num">02</span><span class="ic-lbl">สร้างหน้าไหน • เมนูไหน &amp; ขั้นตอนปฏิบัติงาน</span></div>
+        <div class="ic-body">
+          <div class="ic-path">คิวใบเบิก [2.7.1] › [ซ่อมบำรุง] หรือ [8. ใบซ่อมบำรุง]</div>
+          <div class="ic-steps">1) บันทึกอาการเสีย สาเหตุ และภาพถ่ายประกอบการซ่อม<br>2) ส่งเข้าคิวซ่อม (ระบบแยกยอดออกจากพร้อมเช่าอัตโนมัติ)<br>3) ซ่อมเสร็จแล้วกดรับกลับเข้าสต๊อกพร้อมใช้งานปกติ</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+
+      <div class="info-card theme-yellow anim-step" data-step="5">
+        <div class="ic-head"><span class="ic-num">03</span><span class="ic-lbl">ผู้ลงนาม (ช่องลายเซ็นจริง A4) &amp; ผู้เก็บเอกสาร</span></div>
+        <div class="ic-body">
+          <div class="ic-sign-list">1. ผู้แจ้งซ่อม (ช่าง / สโตร์)<br>2. ช่างซ่อมบำรุง / ผู้รับซ่อม<br>3. หัวหน้าฝ่ายเทคนิค / ผู้อนุมัติ</div>
+          <div class="ic-store"><strong>ผู้เก็บเอกสาร:</strong> ฝ่ายช่างซ่อมบำรุง + สโตร์ / แอดมิน (บันทึกประวัติซ่อม)</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+
+      <div class="info-card theme-sky anim-step" data-step="6">
+        <div class="ic-head"><span class="ic-num">04</span><span class="ic-lbl">ดูรายงานที่ไหน • ชื่อรายงานอะไร (ว/ด/ป)</span></div>
+        <div class="ic-body">
+          <div class="ic-rep-text">• เมนู [รายงานเอกสารทั้งหมด] › [7. ใบซ่อมบำรุง]<br>• ทางลัด: [เบิก-จ่ายคลัง] › [8. ใบซ่อมบำรุง]</div>
+          <div class="ic-audit-note">กรอง <strong>วันนี้ / เดือนนี้ / ปีนี้ / จาก–ถึง</strong> • พิมพ์ A4 • Excel • Admin แก้/ลบได้</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span>ICE Finlight &amp; ICE Prosound — เอกสารลำดับที่ 8 : 7. ใบซ่อมบำรุง (Maintenance)</span>
+      <span>กดคลิก / Space / → เพื่อแสดงทีละขั้น (6 จังหวะ) • หน้า 11 / 14</span>
+    </div>
+  </section>
+  <!-- ===================== SLIDE 12: DOC 9 (SCRAP) ===================== -->
+  <section class="slide" data-slide="12" data-max-step="6">
+    <div class="slide-topbar">
+      <div class="tb-brand"><span class="brand-chip">ICE FINLIGHT</span><span>เอกสารลำดับที่ 9 จาก 9 ชนิด • สไลด์ 12 / 14</span></div>
+      <div class="progress-track"><span class="p-dot done">1</span><span class="p-dot done">2.1</span><span class="p-dot done">2.2</span><span class="p-dot done">3</span><span class="p-dot done">4</span><span class="p-dot done">5</span><span class="p-dot done">6</span><span class="p-dot done">7</span><span class="p-dot done">8</span><span class="p-dot active">9</span></div>
+    </div>
+
+    <div class="doc-hero">
+      <div class="hero-num theme-pink anim-step" data-step="1">9</div>
+      <div class="hero-title-wrap theme-pink anim-step" data-step="2">
+        <div class="hero-title-row">
+          <h2>8. ใบสูญหาย / ตัดซาก (Scrap)</h2>
+          <span class="hero-badge">ตัดยอดทรัพย์สินถาวร • ต้องอนุมัติ</span>
+        </div>
+        <div class="hero-en">Lost &amp; Asset Write-off / Scrap Slip  •  รหัสเอกสาร SCRAP</div>
+      </div>
+    </div>
+
+    <div class="doc-grid-4">
+      <div class="info-card theme-pink anim-step" data-step="3">
+        <div class="ic-head"><span class="ic-num">01</span><span class="ic-lbl">ผู้จัดทำ &amp; ฝ่ายที่รับผิดชอบ</span></div>
+        <div class="ic-body">
+          <div class="ic-big">ฝ่ายบริหาร / แอดมิน / คลังสินค้า</div>
+          <div class="ic-row"><strong>ผู้ทำในระบบ:</strong> พนักงานคลัง • หัวหน้าช่าง • แอดมิน (อนุมัติผู้จัดการ)</div>
+          <div class="ic-pill-box"><strong>ทำตอนไหน:</strong> อุปกรณ์สูญหายจากงานหรือชำรุดซ่อมไม่ได้ ต้องตัดยอด</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+
+      <div class="info-card theme-white anim-step" data-step="4">
+        <div class="ic-head"><span class="ic-num">02</span><span class="ic-lbl">สร้างหน้าไหน • เมนูไหน &amp; ขั้นตอนปฏิบัติงาน</span></div>
+        <div class="ic-body">
+          <div class="ic-path">คิวใบเบิก [2.7.1] › [สูญหาย/ตัดซาก] หรือ [9. ใบตัดซาก]</div>
+          <div class="ic-steps">1) ระบุจำนวน ชื่อผู้รับผิดชอบ มูลค่า และสาเหตุชัดเจน<br>2) เสนอผู้จัดการ / Admin อนุมัติตัดยอดทรัพย์สินถาวร<br>3) ระบบลงบัญชีตัดซากและบันทึกประวัติ Audit Trail ถาวร</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+
+      <div class="info-card theme-yellow anim-step" data-step="5">
+        <div class="ic-head"><span class="ic-num">03</span><span class="ic-lbl">ผู้ลงนาม (ช่องลายเซ็นจริง A4) &amp; ผู้เก็บเอกสาร</span></div>
+        <div class="ic-body">
+          <div class="ic-sign-list">1. ผู้ตรวจพบ / สโตร์<br>2. ผู้ตรวจสอบ / ผู้จัดการ<br>3. ผู้รับผิดชอบ / ช่างประจำงาน</div>
+          <div class="ic-store"><strong>ผู้เก็บเอกสาร:</strong> แอดมิน / ผู้จัดการ + บัญชี (หลักฐานตัดสต๊อกประจำปี)</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+
+      <div class="info-card theme-sky anim-step" data-step="6">
+        <div class="ic-head"><span class="ic-num">04</span><span class="ic-lbl">ดูรายงานที่ไหน • ชื่อรายงานอะไร (ว/ด/ป)</span></div>
+        <div class="ic-body">
+          <div class="ic-rep-text">• เมนู [รายงานเอกสารทั้งหมด] › [8. ใบสูญหาย/ตัดซาก]<br>• ทางลัด: [เบิก-จ่ายคลัง] › [9. ใบตัดซาก / สูญหาย]</div>
+          <div class="ic-audit-note">กรอง <strong>วันนี้ / เดือนนี้ / ปีนี้ / จาก–ถึง</strong> • พิมพ์ A4 • Excel • Admin แก้/ลบได้</div>
+        </div>
+        <button type="button" class="del-box-btn no-print" onclick="deleteBox(this)">✕</button>
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span>ICE Finlight &amp; ICE Prosound — เอกสารลำดับที่ 9 : 8. ใบสูญหาย / ตัดซาก (Scrap)</span>
+      <span>กดคลิก / Space / → เพื่อแสดงทีละขั้น (6 จังหวะ) • หน้า 12 / 14</span>
+    </div>
+  </section>
+
+    <!-- ===================== SLIDE 13: RBAC 7 ROLES ===================== -->
+    <section class="slide" data-slide="13" data-max-step="2">
+      <div class="slide-topbar">
+        <div class="tb-brand"><span class="brand-chip">RBAC 7 ROLES</span><span>โครงสร้างสิทธิ์และความรับผิดชอบตามตำแหน่งจริงในระบบ</span></div>
+        <div class="tb-brand"><span>หน้า 13 / 14</span></div>
+      </div>
+
+      <div class="anim-step" data-step="1">
+        <div class="s13-title">ตารางสิทธิ์เจ้าหน้าที่ทั้ง 7 ตำแหน่งจริง (ROLE_PERMISSIONS_PRESETS)</div>
+        <div class="s13-sub">อ้างอิงตรงจาก admin.html L8914 • ✓ = ได้รับสิทธิ์ตามค่าเริ่มต้น • — = ล็อกสิทธิ์ (Admin ปรับรายคนได้)</div>
+      </div>
+
+      <div class="mob-table-hint no-print">◀ แตะเลื่อนซ้าย-ขวาเพื่อดูตารางสิทธิ์ครบทุกช่อง ▶</div>
+      <div class="rbac-scroll-wrap">
+        <table class="rbac-big anim-step" data-step="2">
+          <thead>
+            <tr>
+              <th>ตำแหน่งเจ้าหน้าที่ (ระบบจริง)</th>
+              <th>เพิ่ม</th><th>แก้</th><th>ลบ</th><th>พิมพ์</th><th>เบิก</th><th>คืน</th><th>โอน</th><th>รายงาน</th>
+              <th>ขอบเขตเอกสารที่รับผิดชอบ (ประจำวัน / เดือน / ปี)</th>
+            </tr>
+          </thead>
+          <tbody>
+    <tr>
+      <td class="r-col"><strong>แอดมิน (Super Admin)</strong><div class="r-sub">ผู้ดูแลระบบสูงสุด</div></td>
+      <td class="m-cell m-ok">✓</td><td class="m-cell m-ok">✓</td><td class="m-cell m-ok">✓</td><td class="m-cell m-ok">✓</td><td class="m-cell m-ok">✓</td><td class="m-cell m-ok">✓</td><td class="m-cell m-ok">✓</td><td class="m-cell m-ok">✓</td>
+      <td class="s-col">คุมครบ 9 เอกสาร • แก้/ลบย้อนหลัง • จัดการพนักงาน • ล้างยอด</td>
+    </tr>
+    <tr>
+      <td class="r-col"><strong>พนักงานคลังสินค้า</strong><div class="r-sub">เจ้าหน้าที่สโตร์</div></td>
+      <td class="m-cell m-ok">✓</td><td class="m-cell m-ok">✓</td><td class="m-cell m-no">—</td><td class="m-cell m-ok">✓</td><td class="m-cell m-ok">✓</td><td class="m-cell m-ok">✓</td><td class="m-cell m-ok">✓</td><td class="m-cell m-ok">✓</td>
+      <td class="s-col">คุมเอกสาร 2.1, 2.2, 3, 4, 5, 6, 7, 8, 9 และตรวจรายงานคลัง</td>
+    </tr>
+    <tr>
+      <td class="r-col"><strong>คลังสินค้า</strong><div class="r-sub">สโตร์ประจำคลัง</div></td>
+      <td class="m-cell m-ok">✓</td><td class="m-cell m-ok">✓</td><td class="m-cell m-no">—</td><td class="m-cell m-ok">✓</td><td class="m-cell m-ok">✓</td><td class="m-cell m-ok">✓</td><td class="m-cell m-ok">✓</td><td class="m-cell m-ok">✓</td>
+      <td class="s-col">จัดของ รับ-จ่าย-คืน โอนย้าย ตรวจสต๊อกและพิมพ์เอกสารคลัง</td>
+    </tr>
+    <tr>
+      <td class="r-col"><strong>หัวหน้าช่าง</strong><div class="r-sub">คุมทีมติดตั้งหน้างาน</div></td>
+      <td class="m-cell m-ok">✓</td><td class="m-cell m-ok">✓</td><td class="m-cell m-no">—</td><td class="m-cell m-ok">✓</td><td class="m-cell m-ok">✓</td><td class="m-cell m-ok">✓</td><td class="m-cell m-ok">✓</td><td class="m-cell m-ok">✓</td>
+      <td class="s-col">เบิก REQ (2.1), สั่งเบิก MR (2.2), โอนย้าย (7), ซ่อม/ตัดซาก</td>
+    </tr>
+    <tr>
+      <td class="r-col"><strong>ช่าง</strong><div class="r-sub">ช่างติดตั้งหน้างาน</div></td>
+      <td class="m-cell m-no">—</td><td class="m-cell m-no">—</td><td class="m-cell m-no">—</td><td class="m-cell m-ok">✓</td><td class="m-cell m-ok">✓</td><td class="m-cell m-ok">✓</td><td class="m-cell m-ok">✓</td><td class="m-cell m-no">—</td>
+      <td class="s-col">เบิกผ่านมือถือ (2.1), เซ็นต์รับหน้างาน (5), ส่งคืน (6), โอน (7)</td>
+    </tr>
+    <tr>
+      <td class="r-col"><strong>เซลล์</strong><div class="r-sub">ฝ่ายขาย / รับงาน</div></td>
+      <td class="m-cell m-ok">✓</td><td class="m-cell m-no">—</td><td class="m-cell m-no">—</td><td class="m-cell m-ok">✓</td><td class="m-cell m-ok">✓</td><td class="m-cell m-no">—</td><td class="m-cell m-no">—</td><td class="m-cell m-no">—</td>
+      <td class="s-col">เปิดใบรับงาน JOB (1) + เอกสารขาย (QT/SO/IV) + พิมพ์</td>
+    </tr>
+    <tr>
+      <td class="r-col"><strong>พนักงาน</strong><div class="r-sub">ธุรการ / ทั่วไป</div></td>
+      <td class="m-cell m-ok">✓</td><td class="m-cell m-no">—</td><td class="m-cell m-no">—</td><td class="m-cell m-ok">✓</td><td class="m-cell m-ok">✓</td><td class="m-cell m-no">—</td><td class="m-cell m-ok">✓</td><td class="m-cell m-no">—</td>
+      <td class="s-col">ช่วยบันทึกใบรับงาน JOB (1) + พิมพ์และประสานงานทั่วไป</td>
+    </tr></tbody>
+        </table>
+      </div>
+
+      <div class="slide-foot">
+        <span>ระบบควบคุมสิทธิ์ 8 ข้อมาตรฐานสากล — ป้องกันการแก้ไขหรือลบเอกสารโดยไม่ได้รับอนุญาต 100%</span>
+        <span>หน้า 13 / 14</span>
+      </div>
+    </section>
+
+    <!-- ===================== SLIDE 14: DAILY / MONTHLY / YEARLY AUDIT ===================== -->
+    <section class="slide" data-slide="14" data-max-step="3">
+      <div class="slide-topbar">
+        <div class="tb-brand"><span class="brand-chip">AUDIT &amp; GOVERNANCE</span><span>วงจรการตรวจสอบย้อนกลับ รายวัน / รายเดือน / รายปี</span></div>
+        <div class="tb-brand"><span>หน้า 14 / 14</span></div>
+      </div>
+
+      <div class="s13-title">ศูนย์ควบคุมและตรวจสอบย้อนกลับเอกสารทั้ง 9 ชนิด (รายวัน ➔ รายเดือน ➔ รายปี)</div>
+
+      <div class="audit-cols">
+        <div class="a-col a-col-1 anim-step" data-step="1">
+          <span class="a-badge">รอบที่ 01 • รายวัน (Daily)</span>
+          <div class="a-h">ตรวจคิวค้างเคลียร์ประจำวัน</div>
+          <div class="a-list">
+            • เปิด <strong>รายงานเอกสารทั้งหมด</strong><br>
+            • กดปุ่ม <strong>[วันนี้]</strong> เช็กคิวค้างครบ 9 ใบ<br>
+            • ตรวจ <strong>มูลค่าคงเหลือในไซต์งาน</strong><br>
+            • เช็กภาพจัดของและลายเซ็นส่งมอบ
+          </div>
+          <div class="a-who">ผู้รับผิดชอบ: สโตร์ &amp; หัวหน้าช่าง</div>
+        </div>
+
+        <div class="a-col a-col-2 anim-step" data-step="2">
+          <span class="a-badge">รอบที่ 02 • รายเดือน (Monthly)</span>
+          <div class="a-h">สรุปยอดปิดแฟ้มประจำเดือน</div>
+          <div class="a-list">
+            • กดปุ่ม <strong>[เดือนนี้]</strong> กรองทีละปุ่ม 1–9<br>
+            • กด <strong>[พิมพ์ A4]</strong> / <strong>[Excel]</strong> ปิดบัญชี<br>
+            • ตรวจค้างซ่อม (8) และตัดซาก (9)<br>
+            • ตรวจประวัติแก้/ลบที่ <strong>Audit Trail</strong>
+          </div>
+          <div class="a-who">ผู้รับผิดชอบ: หัวหน้าคลัง &amp; แอดมิน</div>
+        </div>
+
+        <div class="a-col a-col-3 anim-step" data-step="3">
+          <span class="a-badge">รอบที่ 03 • รายปี (Yearly)</span>
+          <div class="a-h">ประเมินต้นทุน &amp; สิทธิ์ Admin</div>
+          <div class="a-list">
+            • กดปุ่ม <strong>[ปีนี้]</strong> หรือเลือก <strong>จาก–ถึง ว/ด/ป</strong><br>
+            • สรุป JOB เบิก-คืน-ซ่อม-หายทั้งปี<br>
+            • <strong>Admin:</strong> ดู/พิมพ์ • แก้ • ลบย้อนหลังได้<br>
+            • ซิงก์สำรองออโต้ทุกแพลตฟอร์ม
+          </div>
+          <div class="a-who">ผู้รับผิดชอบ: ผู้จัดการ (Super Admin)</div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>ICE Finlight &amp; ICE Prosound — จบชุดนำเสนอมาตรฐานตัวอักษรใหญ่พิเศษครบ 9 เอกสาร</span>
+        <span>หน้า 14 / 14 (จบชุดนำเสนอ)</span>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let curIdx = 0, curStep = 0, isEdit = false, isOverview = false, isShowAll = false;
+  let mobileViewPref = 'auto'; // 'auto' | 'card' | 'sheet'
+
+  function isMobileCardActive() {
+    if (isOverview) return false;
+    if (mobileViewPref === 'card') return true;
+    if (mobileViewPref === 'sheet') return false;
+    return window.innerWidth <= 960 && window.innerHeight >= window.innerWidth;
+  }
+
+  function syncViewportOffsets() {
+    const bar = document.getElementById('ctrlBar');
+    const vp = document.getElementById('stageViewport');
+    const dock = document.getElementById('mobBottomDock');
+    if (!vp) return;
+    const isFs = document.body.classList.contains('is-fullscreen');
+    const topH = (!isFs && bar) ? bar.offsetHeight : 0;
+    const dockH = (dock && getComputedStyle(dock).display !== 'none') ? dock.offsetHeight : 0;
+    vp.style.top = topH + 'px';
+    vp.style.bottom = dockH + 'px';
+  }
+
+  function toggleMobileCardMode() {
+    const active = isMobileCardActive();
+    mobileViewPref = active ? 'sheet' : 'card';
+    renderState();
+  }
+
+  function fitSlideToViewport() {
+    const scaler = document.getElementById('slideScaler');
+    const vp = document.getElementById('stageViewport');
+    if (!scaler || !vp) return;
+    const mobCard = isMobileCardActive();
+    document.body.classList.toggle('mobile-card-mode', mobCard);
+    const mvBtn = document.getElementById('btnMobileLayout');
+    if (mvBtn) {
+      mvBtn.textContent = mobCard ? '🖼️ เต็มแผ่น' : '📱 การ์ดมือถือ';
+    }
+    syncViewportOffsets();
+    if (isOverview) {
+      const scale = Math.min(1, Math.max(260, window.innerWidth - 20) / 1600);
+      scaler.style.transform = `scale(${scale})`;
+      scaler.style.transformOrigin = 'top center';
+      scaler.style.height = 'auto';
+      return;
+    }
+    if (mobCard) {
+      scaler.style.transform = 'none';
+      scaler.style.transformOrigin = 'top left';
+      scaler.style.height = 'auto';
+      return;
+    }
+    const padX = document.body.classList.contains('is-fullscreen') ? 4 : 14;
+    const padY = document.body.classList.contains('is-fullscreen') ? 4 : 12;
+    const scale = Math.min(Math.max(240, vp.clientWidth - padX) / 1600, Math.max(180, vp.clientHeight - padY) / 900);
+    scaler.style.transformOrigin = 'center center';
+    scaler.style.transform = `scale(${scale})`;
+    scaler.style.height = '900px';
+  }
+
+  function isFullscreenActive() {
+    return Boolean(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+  }
+
+  function syncFullscreenUI() {
+    const active = isFullscreenActive();
+    document.body.classList.toggle('is-fullscreen', active);
+    const b = document.getElementById('btnFullscreen');
+    if (b) {
+      b.classList.toggle('active', active);
+      b.textContent = active ? '⛶ ออกเต็มจอ' : '⛶ เต็มหน้าจอ';
+    }
+    const bar = document.getElementById('ctrlBar');
+    if (!active && bar) bar.classList.remove('bar-peek');
+    fitSlideToViewport();
+    setTimeout(fitSlideToViewport, 80);
+    setTimeout(fitSlideToViewport, 220);
+  }
+
+  const GITHUB_SHARE_URL = 'https://surathepth.github.io/Finlight/workflow.html';
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('shareToast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+  }
+  function copyShareLink() {
+    const url = (location.protocol === 'https:' || location.protocol === 'http:') && location.hostname.includes('github.io')
+      ? location.href.split('#')[0]
+      : GITHUB_SHARE_URL;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(() => {
+        showToast('✅ คัดลอกลิงก์แล้ว: ' + url);
+      }).catch(() => fallbackCopy(url));
+    } else {
+      fallbackCopy(url);
+    }
+  }
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.cssText = 'position:fixed;opacity:0;';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast('✅ คัดลอกลิงก์แล้ว: ' + text); }
+    catch (e) { showToast('🔗 ลิงก์ออนไลน์: ' + text); }
+    document.body.removeChild(ta);
+  }
+
+  function toggleFullscreen() {
+    const activeNative = isFullscreenActive();
+    const activeFallback = document.body.classList.contains('is-fullscreen');
+    if (!activeNative && !activeFallback) {
+      const el = document.documentElement;
+      const req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+      if (req) {
+        Promise.resolve(req.call(el)).catch(() => {
+          document.body.classList.add('is-fullscreen');
+          const b = document.getElementById('btnFullscreen');
+          if (b) { b.classList.add('active'); b.textContent = '⛶ ออกเต็มจอ'; }
+          fitSlideToViewport();
+        });
+      } else {
+        document.body.classList.add('is-fullscreen');
+        const b = document.getElementById('btnFullscreen');
+        if (b) { b.classList.add('active'); b.textContent = '⛶ ออกเต็มจอ'; }
+        fitSlideToViewport();
+      }
+    } else if (activeNative) {
+      const ex = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+      if (ex) {
+        Promise.resolve(ex.call(document)).catch(() => {
+          document.body.classList.remove('is-fullscreen');
+          syncFullscreenUI();
+        });
+      }
+    } else {
+      document.body.classList.remove('is-fullscreen');
+      const b = document.getElementById('btnFullscreen');
+      if (b) { b.classList.remove('active'); b.textContent = '⛶ เต็มหน้าจอ'; }
+      fitSlideToViewport();
+    }
+  }
+
+  function showFsBar(show) {
+    const bar = document.getElementById('ctrlBar');
+    if (!bar || !document.body.classList.contains('is-fullscreen')) return;
+    bar.classList.toggle('bar-peek', !!show);
+  }
+
+  document.addEventListener('fullscreenchange', syncFullscreenUI);
+  document.addEventListener('webkitfullscreenchange', syncFullscreenUI);
+
+  function renderState() {
+    slides.forEach((s, i) => {
+      s.classList.toggle('current', i === curIdx);
+      if (i === curIdx) {
+        s.querySelectorAll('.anim-step').forEach(el => {
+          el.classList.toggle('revealed', isShowAll || Number(el.dataset.step || 1) <= curStep);
+        });
+      }
+    });
+    document.body.classList.toggle('step-started', curStep > 0);
+    const maxS = Number(slides[curIdx]?.dataset.maxStep || 0);
+    const pill = document.getElementById('statusPill');
+    if (pill) pill.textContent = isOverview ? 'ดูครบ 14 หน้า' : `หน้า ${curIdx + 1} / ${slides.length} • คลิก ${Math.min(curStep, maxS)} / ${maxS}`;
+    fitSlideToViewport();
+    if (isMobileCardActive()) {
+      const vp = document.getElementById('stageViewport');
+      if (vp && curStep === 0) vp.scrollTop = 0;
+    }
+  }
+
+  function nextStep() {
+    if (isOverview) return;
+    const maxS = Number(slides[curIdx]?.dataset.maxStep || 0);
+    if (!isShowAll && curStep < maxS) { curStep++; renderState(); }
+    else if (curIdx < slides.length - 1) { curIdx++; curStep = 0; renderState(); }
+  }
+  function prevStep() {
+    if (isOverview) return;
+    if (!isShowAll && curStep > 0) { curStep--; renderState(); }
+    else if (curIdx > 0) { curIdx--; curStep = Number(slides[curIdx]?.dataset.maxStep || 0); renderState(); }
+  }
+  function nextSlide() { if (curIdx < slides.length - 1) { curIdx++; curStep = 0; renderState(); } }
+  function prevSlide() { if (curIdx > 0) { curIdx--; curStep = 0; renderState(); } }
+  function toggleShowAll() {
+    isShowAll = !isShowAll; document.body.classList.toggle('show-all', isShowAll);
+    const b = document.getElementById('btnShowAll'); if (b) b.textContent = isShowAll ? '🎬 โหมดคลิก' : '👁️ ทั้งหน้า';
+    renderState();
+  }
+  function toggleOverview() {
+    isOverview = !isOverview; document.body.classList.toggle('overview-mode', isOverview);
+    const b = document.getElementById('btnOverview'); if (b) b.textContent = isOverview ? '🎬 ทีละหน้า' : '📋 14 หน้า';
+    renderState();
+  }
+  function toggleEdit() {
+    isEdit = !isEdit; document.body.classList.toggle('edit-mode', isEdit);
+    const b = document.getElementById('btnEdit'); if (b) { b.classList.toggle('on', isEdit); b.textContent = isEdit ? '✅ ปิดแก้' : '✏️ แก้ไข'; }
+    document.querySelectorAll('h1,h2,p,.cd-title,.cd-desc,.cd-docs,.ov-title,.ov-dept,.ov-tag,.ic-lbl,.ic-big,.ic-row,.ic-pill-box,.ic-path,.ic-steps,.ic-sign-list,.ic-store,.ic-rep-text,.a-h,.a-list,.a-who,td').forEach(el => {
+      if (isEdit) el.setAttribute('contenteditable', 'true'); else el.removeAttribute('contenteditable');
+    });
+  }
+  function deleteBox(btn) { const c = btn.closest('.info-card,.custom-note'); if (c && confirm('ยืนยันลบกรอบนี้ใช่หรือไม่คะ?')) c.remove(); }
+  function addNoteBox() {
+    const s = slides[curIdx]; if (!s) return;
+    const box = document.createElement('div'); box.className = 'custom-note';
+    box.style.cssText = 'position:absolute;bottom:52px;right:36px;width:440px;background:#fef9c3;border:2.5px dashed #eab308;border-radius:14px;padding:16px 20px;box-shadow:0 8px 20px rgba(0,0,0,0.14);z-index:20;';
+    box.innerHTML = '<button type="button" class="del-box-btn no-print" onclick="deleteBox(this)" style="display:block;">✕</button><div contenteditable="true" style="font-size:22px;font-weight:900;color:#0f172a;">หมายเหตุเพิ่มเติม</div><div contenteditable="true" style="font-size:19px;color:#1e293b;margin-top:4px;">คลิกพิมพ์ข้อความเพิ่มเติมตรงนี้ได้เลยค่ะ</div>';
+    s.appendChild(box);
+  }
+  function onLogoFile(e) {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    const rd = new FileReader(); rd.onload = ev => { const sl = document.getElementById('coverLogoSlot'); if (sl) sl.innerHTML = `<img src="${ev.target.result}" alt="Logo">`; e.target.value = ''; }; rd.readAsDataURL(f);
+  }
+  function saveHtml() {
+    const w = isEdit; if (w) toggleEdit();
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' }));
+    a.download = 'ผังทางเดินเอกสาร_9_ชนิด_Finlight_Presentation_Edited.html'; a.click();
+    if (w) toggleEdit();
+  }
+  let touchStartX = 0, touchStartY = 0, swipedRecently = false;
+  const vpEl = document.getElementById('stageViewport');
+  if (vpEl) {
+    vpEl.addEventListener('touchstart', e => {
+      if (!e.touches || e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    vpEl.addEventListener('touchend', e => {
+      if (isEdit || isOverview || !e.changedTouches || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        swipedRecently = true;
+        setTimeout(() => { swipedRecently = false; }, 350);
+        if (dx < 0) nextStep(); else prevStep();
+      }
+    }, { passive: true });
+  }
+  function onStageClick(ev) { if (swipedRecently || isEdit || isOverview || ev.target.closest('button,input,[contenteditable="true"]')) return; nextStep(); }
+  window.addEventListener('keydown', e => {
+    if (isEdit) return;
+    if ([' ', 'ArrowRight', 'Enter', 'PageDown'].includes(e.key)) { e.preventDefault(); nextStep(); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prevStep(); }
+    else if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFullscreen(); }
+  });
+  window.addEventListener('resize', fitSlideToViewport);
+  renderState();
+</script>
+</body>
+</html>

@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#1e293b">
     <title>Finlight - ERP System</title>
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="ICE Finlight & ICE Prosound">
@@ -14,6 +17,41 @@
     <link href="https://fonts.googleapis.com/css2?family=Allerta+Stencil&display=swap" rel="stylesheet">
     <!-- Tailwind CSS (CDN for UI) -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <style id="finlightOfflineCriticalCss">
+        /* Safe Offline-First Utility Guarantee (NEVER overrides sm:/md:/lg:/xl:/2xl: responsive display!) */
+        .hidden:not(.sm\:flex):not(.md\:flex):not(.lg\:flex):not(.xl\:flex):not(.\32 xl\:flex):not(.sm\:inline-flex):not(.md\:inline-flex):not(.lg\:inline-flex):not(.lg\:inline-block):not(.sm\:inline):not(.md\:inline):not(.lg\:inline):not(.xl\:inline):not(.\32 xl\:inline):not(.sm\:block):not(.md\:block):not(.lg\:block):not(.md\:hidden):not(.lg\:hidden) { display: none !important; }
+        .hidden { display: none; }
+        @media (min-width: 640px) { .sm\:flex { display: flex; } .sm\:inline-flex { display: inline-flex; } .sm\:inline { display: inline; } .sm\:block { display: block; } .sm\:hidden { display: none !important; } .sm\:h-10 { height: 2.5rem; } .sm\:w-10 { width: 2.5rem; } }
+        @media (min-width: 768px) { .md\:flex { display: flex; } .md\:inline-flex { display: inline-flex; } .md\:inline { display: inline; } .md\:block { display: block; } .md\:hidden { display: none !important; } }
+        @media (min-width: 1024px) { .lg\:flex { display: flex; } .lg\:inline-flex { display: inline-flex; } .lg\:inline-block { display: inline-block; } .lg\:inline { display: inline; } .lg\:block { display: block; } .lg\:hidden { display: none !important; } }
+        @media (min-width: 1280px) { .xl\:inline { display: inline; } .xl\:flex { display: flex; } .xl\:hidden { display: none !important; } }
+        @media (min-width: 1536px) { .\32 xl\:inline { display: inline; } .\32 xl\:flex { display: flex; } .\32 xl\:hidden { display: none !important; } }
+        img[src=""], img:not([src]) { display: none !important; }
+        nav img { max-height: 2.75rem; max-width: 2.75rem; object-fit: contain; }
+        .h-9 { height: 2.25rem; } .w-9 { width: 2.25rem; }
+        .h-10 { height: 2.5rem; } .w-10 { width: 2.5rem; }
+        .h-16 { height: 4rem; }
+        .flex { display: flex; }
+        .inline-flex { display: inline-flex; }
+        .flex-1 { flex: 1 1 0%; }
+        .flex-shrink-0, .shrink-0 { flex-shrink: 0; }
+        .flex-nowrap { flex-wrap: nowrap; }
+        .min-w-0 { min-width: 0px; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .gap-1 { gap: 0.25rem; } .gap-1\.5 { gap: 0.375rem; } .gap-2 { gap: 0.5rem; }
+        .grid { display: grid; }
+        .fixed { position: fixed; }
+        .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+        .overflow-x-auto { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .overflow-y-auto { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+        .overflow-x-hidden { overflow-x: hidden; }
+        .w-full { width: 100%; }
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        .whitespace-nowrap { white-space: nowrap; }
+        @media print { .no-print { display: none !important; } }
+    </style>
     <style>
         /* Dark Theme Core Styles (60 FPS Zero-Jitter Optimization) */
         html {
@@ -48,7 +86,7 @@
         body::before {
             content: "";
             position: fixed;
-            top: 0; left: 0; width: 100vw; height: 100vh;
+            top: 0; left: 0; width: 100vw; height: 100dvh;
             background-image: 
                 url('assets/ice-logo.jpg'),
                 url('assets/ice-faital.png'),
@@ -70,7 +108,7 @@
         }
 
         
-        /* 🎛️ [LILIN'S TOUCH-FRIENDLY BIG HORIZONTAL SCROLLBAR STANDARD] */
+        /* 🎛️ [TOUCH-FRIENDLY BIG HORIZONTAL SCROLLBAR STANDARD] */
         .custom-scrollbar {
             scrollbar-color: #38bdf8 #0f172a;
             scrollbar-width: auto;
@@ -97,6 +135,30 @@
         }
         .custom-scrollbar::-webkit-scrollbar-thumb:active {
             background: #0284c7;
+        }
+        /* 📅 [FINLIGHT INTERNATIONAL DARK DATE-PICKER INDICATOR STANDARD] */
+        input[type="date"],
+        input[type="datetime-local"] {
+            color-scheme: dark;
+            cursor: pointer;
+        }
+        input[type="date"]::-webkit-calendar-picker-indicator,
+        input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+            background-color: rgba(37, 99, 235, 0.42);
+            border: 1.5px solid rgba(96, 165, 250, 0.9);
+            border-radius: 7px;
+            padding: 4px 5px;
+            margin-left: 4px;
+            cursor: pointer;
+            opacity: 1;
+            transition: all 0.16s ease;
+        }
+        input[type="date"]::-webkit-calendar-picker-indicator:hover,
+        input[type="datetime-local"]::-webkit-calendar-picker-indicator:hover {
+            background-color: rgba(59, 130, 246, 0.72);
+            border-color: #93c5fd;
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
+            transform: scale(1.07);
         }
 
         .glass-panel {
@@ -158,8 +220,20 @@
             #dashboardSection, #storeSection { display: none !important; }
         }
     
-        /* 🖨️ [LILIN'S UNIVERSAL RESILIENT PRINT STUDIO MEDIA QUERY] */
+        /* 🖨️ [UNIVERSAL RESILIENT PRINT STUDIO MEDIA QUERY] */
         @media print {
+            html, body {
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #ffffff !important;
+                background-color: #ffffff !important;
+                background-image: none !important;
+                color: #000000 !important;
+                min-height: auto !important;
+                height: auto !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
             body > *:not(#resilientPrintModal) {
                 display: none !important;
             }
@@ -167,6 +241,12 @@
                 position: static !important;
                 display: block !important;
                 background: #ffffff !important;
+                background-color: #ffffff !important;
+                background-image: none !important;
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+                min-height: auto !important;
+                height: auto !important;
                 padding: 0 !important;
                 margin: 0 !important;
                 overflow: visible !important;
@@ -221,9 +301,45 @@
             messagingSenderId: "1038681267335",
             appId: "1:1038681267335:web:e3ca22f82870966fab2c22"
         };
-        // Initialize Firebase
-        firebase.initializeApp(firebaseConfig);
-        const db = firebase.firestore();
+        // Safe Offline-Resilient Firebase Initialization (index.html)
+        function __createIdxOfflineStub() {
+            const emptySnap = { empty: true, docs: [], size: 0, forEach: () => {} };
+            const docStub = (id = 'offline_doc') => ({
+                id,
+                get: async () => ({ exists: false, id, data: () => ({}) }),
+                set: async () => {},
+                update: async () => {},
+                delete: async () => {},
+                onSnapshot: (cb) => { try { if (typeof cb === 'function') cb({ exists: false, id, data: () => ({}) }); } catch (e) {} return () => {}; }
+            });
+            const colStub = () => ({
+                where: function() { return this; },
+                orderBy: function() { return this; },
+                limit: function() { return this; },
+                get: async () => emptySnap,
+                add: async () => ({ id: 'offline_' + Date.now() }),
+                doc: (id) => docStub(id || ('offline_' + Date.now())),
+                onSnapshot: (cb) => { try { if (typeof cb === 'function') cb(emptySnap); } catch (e) {} return () => {}; }
+            });
+            return {
+                __isOfflineStub: true,
+                collection: () => colStub(),
+                batch: () => ({ set: () => {}, update: () => {}, delete: () => {}, commit: async () => {} }),
+                enablePersistence: async () => {}
+            };
+        }
+        if (typeof firebase === 'undefined') {
+            window.firebase = {
+                apps: [],
+                initializeApp: () => ({}),
+                firestore: Object.assign(() => __createIdxOfflineStub(), {
+                    FieldValue: { serverTimestamp: () => new Date(), increment: (n) => n },
+                    Timestamp: { now: () => ({ toDate: () => new Date() }) }
+                })
+            };
+        }
+        try { if (!firebase.apps || !firebase.apps.length) firebase.initializeApp(firebaseConfig); } catch (e) {}
+        const db = (typeof firebase !== 'undefined' && typeof firebase.firestore === 'function') ? firebase.firestore() : __createIdxOfflineStub();
 
         // 🚀 TURBO INDEXEDDB FAST MIRROR & PRELOADED INVENTORY CACHE (index.html)
         window.cachedIndexInventory = window.cachedIndexInventory || [];
@@ -316,6 +432,99 @@
             return all;
         }
     </script>
+    <style id="finlightNoWrapMasterCss">
+        /* 🛡️ FINLIGHT ZERO-LINE-BREAK & PROPORTIONAL SYMMETRY PROTOCOL */
+        table thead th { white-space: nowrap !important; }
+        td .rounded-full, td span[class*="rounded-full"], td span[class*="bg-"][class*="px-2"], .finlight-doc-pill, .finlight-nowrap {
+            white-space: nowrap !important;
+            display: inline-block;
+        }
+        td button, .btn-nowrap { white-space: nowrap !important; }
+        #resilientPrintContent .header-wrapper,
+        #resilientPrintContent .header {
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: flex-start !important;
+            flex-wrap: nowrap !important;
+            gap: 10px !important;
+            width: 100% !important;
+        }
+        #resilientPrintContent .company-name,
+        #resilientPrintContent .header .title,
+        #resilientPrintContent h1,
+        #resilientPrintContent h2,
+        #resilientPrintContent .doc-badge,
+        #resilientPrintContent .doc-badge-en,
+        #resilientPrintContent table thead th {
+            white-space: nowrap !important;
+        }
+    </style>
+    <style id="finlightWidescreenReadableCss">
+        /* 🖥️ FINLIGHT WIDESCREEN FULL-VIEWPORT & CRISP READABLE TYPOGRAPHY ENGINE (Zero Print Interference) */
+        body { font-size: 15px; }
+        main > .max-w-7xl, section .max-w-7xl {
+            max-width: min(1920px, 98vw) !important;
+            width: 100% !important;
+        }
+        #itemModal > div,
+        #inventoryModal > div,
+        #documentHubModal > div,
+        #attachPickingProofModal > div {
+            width: 96vw !important;
+            max-width: 1680px !important;
+            max-height: 95vh !important;
+        }
+        #resilientPrintModal > div {
+            width: 96vw !important;
+            max-width: 1120px !important;
+            max-height: 95vh !important;
+        }
+        main h1 { font-size: clamp(1.3rem, 1.8vw, 1.65rem) !important; line-height: 1.3 !important; }
+        main h2 { font-size: clamp(1.05rem, 1.3vw, 1.25rem) !important; line-height: 1.35 !important; }
+        [id$="Modal"]:not(#resilientPrintModal) h2,
+        [id$="Modal"]:not(#resilientPrintModal) h3 {
+            font-size: clamp(1.1rem, 1.4vw, 1.35rem) !important;
+            line-height: 1.35 !important;
+        }
+        main table thead th,
+        [id$="Modal"]:not(#resilientPrintModal) table thead th {
+            font-size: 13.5px !important;
+            font-weight: 700 !important;
+            padding: 10px 12px !important;
+            white-space: nowrap !important;
+        }
+        main table tbody td,
+        [id$="Modal"]:not(#resilientPrintModal) table tbody td {
+            font-size: 14px !important;
+            line-height: 1.45 !important;
+        }
+        main label,
+        [id$="Modal"]:not(#resilientPrintModal) label {
+            font-size: 13.5px !important;
+            font-weight: 600 !important;
+        }
+        main input:not([type="checkbox"]):not([type="radio"]),
+        main select,
+        main textarea,
+        [id$="Modal"]:not(#resilientPrintModal) input:not([type="checkbox"]):not([type="radio"]),
+        [id$="Modal"]:not(#resilientPrintModal) select,
+        [id$="Modal"]:not(#resilientPrintModal) textarea {
+            font-size: 14.5px !important;
+            min-height: 40px;
+        }
+        main button:not([class*="p-0"]),
+        [id$="Modal"]:not(#resilientPrintModal) button:not([class*="p-0"]) {
+            font-size: 13.5px !important;
+            white-space: nowrap !important;
+        }
+        main .text-\[10px\]:not(.animate-pulse),
+        main .text-\[11px\]:not(.animate-pulse),
+        [id$="Modal"]:not(#resilientPrintModal) .text-\[10px\]:not(.animate-pulse),
+        [id$="Modal"]:not(#resilientPrintModal) .text-\[11px\]:not(.animate-pulse) {
+            font-size: 12.5px !important;
+            line-height: 1.35 !important;
+        }
+    </style>
 </head>
 <body class="min-h-screen flex flex-col">
     <!-- Watermark Background -->
@@ -344,12 +553,11 @@
 
         <!-- เมนูหลัก ซ่อนบนมือถือ แสดงบนคอม (hidden md:flex) -->
         <div class="hidden md:flex space-x-6 text-lg items-center flex-nowrap flex-shrink-0">
-            <button onclick="showDashboard()" class="whitespace-nowrap hover:text-blue-400 transition">แดชบอร์ด</button>
+            <button onclick="showStore()" class="whitespace-nowrap hover:text-blue-400 transition text-blue-400 font-bold">📝 เบิกอุปกรณ์</button>
             <button onclick="showReport()" class="whitespace-nowrap hover:text-blue-400 transition relative inline-flex items-center">
                 <span>📊 รายงาน</span>
                 <span id="idx-badge-reports-alert" style="display: none; background: #e11d48; color: #ffffff; border-radius: 9999px; padding: 2px 7px; font-size: 11px; font-weight: 800; margin-left: 6px; box-shadow: 0 0 10px rgba(225,29,72,0.8); line-height: 1;" class="animate-pulse">0</span>
             </button>
-            <button onclick="showStore()" class="whitespace-nowrap hover:text-blue-400 transition text-blue-400">งานช่าง (เบิก/ยืม)</button>
                 <!-- 🔒 Admin Login Button (ซ่อนอัตโนมัติเมื่อเข้าสู่ระบบแล้ว ตามคำสั่งข้อ 4 และ 5) -->
                 <button id="idxBtnAdminLogin" onclick="window.location.href='admin.html'" class="hidden whitespace-nowrap hover:text-blue-400 text-gray-500 transition flex items-center gap-1 text-sm border border-gray-700 px-3 rounded-full relative">
                     <span>🔒 Admin Login</span>
@@ -364,7 +572,7 @@
             </button>
             <span id="idxUserSessionBadge" class="text-xs sm:text-sm text-slate-300 hidden sm:inline-flex items-center gap-1.5 bg-slate-800/80 border border-slate-700 px-3 py-1.5 rounded-lg whitespace-nowrap flex-shrink-0 shadow-sm">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span id="idxUserSessionText" class="font-bold whitespace-nowrap">ผู้ใช้งาน: Boss Thep-Apai</span>
+                <span id="idxUserSessionText" class="font-bold whitespace-nowrap">ผู้ใช้งาน: รอเข้าสู่ระบบ</span>
             </span>
             <button type="button" onclick="handleIndexLogout()" id="btnIdxLogout" class="hidden text-xs text-rose-400 hover:text-rose-300 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 px-2.5 py-1 rounded-lg transition items-center gap-1 cursor-pointer" title="ออกจากระบบ">
                 <span>🚪</span> <span>ออก</span>
@@ -381,9 +589,9 @@
             <!-- ============================================== -->
             <section id="dashboardSection" class="hidden animate-fade-in space-y-6">
                 <div class="flex justify-between items-end border-b border-gray-700 pb-4">
-                    <div class="flex-shrink-0">
-                        <h1 class="text-2xl md:text-3xl font-bold text-white mb-2 whitespace-nowrap">แผงควบคุม (Dashboard)</h1>
-                        <p class="text-gray-400 whitespace-nowrap">พื้นที่สำหรับสร้างรายงานใหม่ (รอการพัฒนาในอนาคต)</p>
+                    <div class="min-w-0">
+                        <h1 class="text-xl sm:text-2xl font-bold text-white mb-1 leading-tight">แผงควบคุม (Dashboard)</h1>
+                        <p class="text-xs sm:text-sm text-gray-400">พื้นที่สำหรับสร้างรายงานใหม่ (รอการพัฒนาในอนาคต)</p>
                     </div>
                 </div>
             </section>
@@ -393,50 +601,50 @@
             <!-- ============================================== -->
             <section id="reportSection" class="hidden animate-fade-in space-y-6">
                 <!-- Header & Status Tabs (Tier 1) -->
-                <div class="flex flex-col xl:flex-row justify-between items-start xl:items-center border-b border-gray-700 pb-4 gap-4 no-print">
-                    <div>
-                        <h1 class="text-2xl sm:text-3xl font-bold text-white mb-1 flex items-center gap-2">
+                <div class="flex flex-col xl:flex-row justify-between items-start xl:items-end border-b border-gray-700 pb-4 gap-3 no-print">
+                    <div class="min-w-0">
+                        <h1 class="text-xl sm:text-2xl font-bold text-white mb-1 flex flex-wrap items-center gap-2 leading-tight">
                             <span>📊 รายงานการเบิก-ยืมอุปกรณ์</span>
-                            <span class="text-xs px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-400 border border-blue-500/30">Real-time Firebase</span>
+                            <span class="text-xs px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-400 border border-blue-500/30 whitespace-nowrap">Real-time Firebase</span>
                         </h1>
                         <p class="text-gray-400 text-xs sm:text-sm">ตรวจสอบสถานะใบเบิก อุปกรณ์คงค้างหน้างาน และประวัติเอกสารทางเดินงาน 8 ชนิด</p>
                     </div>
 
                     <!-- Status Filter Subtabs (Tier 1) -->
-                    <div class="flex flex-wrap items-center gap-1.5 bg-slate-900/80 p-1.5 rounded-xl border border-slate-700">
-                        <button id="tabBtnPending" onclick="switchReportTab('pending')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-amber-600 text-white shadow">
+                    <div class="grid grid-cols-2 sm:flex sm:flex-wrap lg:flex-nowrap items-center gap-1.5 bg-slate-900/80 p-1.5 rounded-xl border border-slate-700 w-full xl:w-auto flex-shrink-0">
+                        <button id="tabBtnPending" onclick="switchReportTab('pending')" class="whitespace-nowrap justify-center px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-amber-600 text-white shadow">
                             ⏳ ยังไม่คืน (<span id="countPendingBadge">0</span>)
                         </button>
-                        <button id="tabBtnPartial" onclick="switchReportTab('partial')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-slate-800">
+                        <button id="tabBtnPartial" onclick="switchReportTab('partial')" class="whitespace-nowrap justify-center px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-slate-800">
                             🔄 คืนบางส่วน (<span id="countPartialBadge">0</span>)
                         </button>
-                        <button id="tabBtnReturned" onclick="switchReportTab('returned')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-slate-800">
+                        <button id="tabBtnReturned" onclick="switchReportTab('returned')" class="whitespace-nowrap justify-center px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-slate-800">
                             ✅ รับคืนแล้ว (<span id="countReturnedBadge">0</span>)
                         </button>
-                        <button id="tabBtnTransfer" onclick="switchReportTab('transfer')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-slate-800">
+                        <button id="tabBtnTransfer" onclick="switchReportTab('transfer')" class="whitespace-nowrap justify-center px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-slate-800">
                             🔀 โอนย้าย (<span id="countTransferBadge">0</span>)
                         </button>
-                        <button id="tabBtnAll" onclick="switchReportTab('all')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-slate-800">
+                        <button id="tabBtnAll" onclick="switchReportTab('all')" class="col-span-2 sm:col-span-1 whitespace-nowrap justify-center px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-slate-800">
                             📋 ทั้งหมด (<span id="countAllBadge">0</span>)
                         </button>
                     </div>
                 </div>
 
                 <!-- 8 Document Types Audit Trail Filter (Tier 2: Full Width Dedicated Row) -->
-                <div class="w-full bg-slate-900/70 p-2.5 rounded-xl border border-slate-700/80 flex flex-wrap items-center justify-between gap-2 text-xs no-print shadow-sm">
+                <div class="w-full bg-slate-900/70 p-2.5 rounded-xl border border-slate-700/80 flex flex-col xl:flex-row items-center gap-2.5 text-xs no-print shadow-sm">
                     <div class="flex items-center gap-1.5 flex-shrink-0">
-                        <span class="text-slate-300 font-bold px-1.5 flex items-center gap-1.5 text-xs sm:text-sm">📄 คัดกรองชนิดเอกสาร:</span>
+                        <span class="text-slate-300 font-bold px-2 py-1 flex items-center gap-1.5 text-xs sm:text-sm bg-blue-950/40 rounded-lg border border-blue-500/30 whitespace-nowrap">📄 คัดกรองชนิดเอกสาร:</span>
                     </div>
-                    <div class="flex flex-wrap items-center gap-1.5 flex-1">
-                        <button type="button" onclick="setDocTypeFilter('all')" id="btnDocType_all" class="doc-filter-btn px-2.5 py-1 rounded-lg font-bold bg-blue-600 text-white shadow transition">📋 ทั้งหมด (8 ชนิด)</button>
-                        <button type="button" onclick="setDocTypeFilter('requisition')" id="btnDocType_requisition" class="doc-filter-btn px-2.5 py-1 rounded-lg font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition">1. ใบเบิก</button>
-                        <button type="button" onclick="setDocTypeFilter('picking')" id="btnDocType_picking" class="doc-filter-btn px-2.5 py-1 rounded-lg font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition">2. ใบจัดสินค้า</button>
-                        <button type="button" onclick="setDocTypeFilter('transport')" id="btnDocType_transport" class="doc-filter-btn px-2.5 py-1 rounded-lg font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition">3. ใบขนส่ง</button>
-                        <button type="button" onclick="setDocTypeFilter('receiving')" id="btnDocType_receiving" class="doc-filter-btn px-2.5 py-1 rounded-lg font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition">4. ใบรับหน้างาน</button>
-                        <button type="button" onclick="setDocTypeFilter('return')" id="btnDocType_return" class="doc-filter-btn px-2.5 py-1 rounded-lg font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition">5. ใบรับคืน</button>
-                        <button type="button" onclick="setDocTypeFilter('transfer')" id="btnDocType_transfer" class="doc-filter-btn px-2.5 py-1 rounded-lg font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition">6. ใบโอนย้าย</button>
-                        <button type="button" onclick="setDocTypeFilter('maintenance')" id="btnDocType_maintenance" class="doc-filter-btn px-2.5 py-1 rounded-lg font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition">7. ใบซ่อมบำรุง</button>
-                        <button type="button" onclick="setDocTypeFilter('scrap')" id="btnDocType_scrap" class="doc-filter-btn px-2.5 py-1 rounded-lg font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition">8. ใบตัดซาก/สูญหาย</button>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 xl:grid-cols-9 gap-1.5 flex-1 w-full">
+                        <button type="button" onclick="setDocTypeFilter('all')" id="btnDocType_all" class="doc-filter-btn w-full py-1.5 px-2 rounded-lg font-bold bg-blue-600 text-white shadow transition flex items-center justify-center text-center whitespace-nowrap">📋 ทั้งหมด (8 ชนิด)</button>
+                        <button type="button" onclick="setDocTypeFilter('requisition')" id="btnDocType_requisition" class="doc-filter-btn w-full py-1.5 px-2 rounded-lg font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition flex items-center justify-center text-center whitespace-nowrap">1. ใบเบิก</button>
+                        <button type="button" onclick="setDocTypeFilter('picking')" id="btnDocType_picking" class="doc-filter-btn w-full py-1.5 px-2 rounded-lg font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition flex items-center justify-center text-center whitespace-nowrap">2. ใบจัดสินค้า</button>
+                        <button type="button" onclick="setDocTypeFilter('transport')" id="btnDocType_transport" class="doc-filter-btn w-full py-1.5 px-2 rounded-lg font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition flex items-center justify-center text-center whitespace-nowrap">3. ใบขนส่ง</button>
+                        <button type="button" onclick="setDocTypeFilter('receiving')" id="btnDocType_receiving" class="doc-filter-btn w-full py-1.5 px-2 rounded-lg font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition flex items-center justify-center text-center whitespace-nowrap">4. ใบรับหน้างาน</button>
+                        <button type="button" onclick="setDocTypeFilter('return')" id="btnDocType_return" class="doc-filter-btn w-full py-1.5 px-2 rounded-lg font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition flex items-center justify-center text-center whitespace-nowrap">5. ใบรับคืน</button>
+                        <button type="button" onclick="setDocTypeFilter('transfer')" id="btnDocType_transfer" class="doc-filter-btn w-full py-1.5 px-2 rounded-lg font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition flex items-center justify-center text-center whitespace-nowrap">6. ใบโอนย้าย</button>
+                        <button type="button" onclick="setDocTypeFilter('maintenance')" id="btnDocType_maintenance" class="doc-filter-btn w-full py-1.5 px-2 rounded-lg font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition flex items-center justify-center text-center whitespace-nowrap">7. ใบซ่อมบำรุง</button>
+                        <button type="button" onclick="setDocTypeFilter('scrap')" id="btnDocType_scrap" class="doc-filter-btn w-full py-1.5 px-2 rounded-lg font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition flex items-center justify-center text-center whitespace-nowrap">8. ใบตัดซาก/สูญหาย</button>
                     </div>
                 </div>
 
@@ -540,10 +748,33 @@
                         <p class="text-sm md:text-base text-gray-400">เลือกสินค้าและอุปกรณ์สำหรับหน้างาน (Sales, Rental, Repair)</p>
                     </div>
                     <div class="flex items-center gap-2 w-full md:w-auto justify-end">
-                        <button type="button" onclick="openScannerModal()" class="px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white rounded-xl font-bold text-sm shadow-lg ice-glow transition flex items-center gap-2 active:scale-95" title="เปิดกล้องสแกน QR Code / Barcode สินค้า">
+                        <button type="button" onclick="openScannerModal()" class="px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white rounded-xl font-bold text-sm shadow-lg ice-glow transition flex items-center gap-2 active:scale-95 whitespace-nowrap" title="เปิดกล้องสแกน QR Code / Barcode สินค้า">
                             <span class="text-lg">📷</span>
                             <span>สแกน QR / Barcode</span>
                         </button>
+                    </div>
+                </div>
+
+                <!-- 🔎 Quick Global Product Search Bar (ค้นหารหัส SKU / ตัวเลข / ชื่อสินค้าตั้งแต่ตัวอักษรแรก ไม่ซ้อนบังหมวดหมู่) -->
+                <div id="storeQuickSearchWrap" class="relative z-30">
+                    <div class="flex items-center gap-2">
+                        <div class="relative flex-1">
+                            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-cyan-400">🔍</div>
+                            <input type="text" id="storeQuickProductSearch" autocomplete="off"
+                                   oninput="handleStoreQuickProductSearch(this.value)"
+                                   onfocus="if(this.value.trim()) handleStoreQuickProductSearch(this.value)"
+                                   onkeydown="handleStoreQuickProductKey(event)"
+                                   placeholder="ค้นหาด่วนด้วย รหัสสินค้า / SKU / ตัวเลข / ชื่ออุปกรณ์ เพื่อหยิบใส่ตะกร้าเบิกได้ทันที..."
+                                   class="w-full bg-slate-900/90 border border-cyan-500/40 focus:border-cyan-400 rounded-xl pl-10 pr-24 py-2.5 text-sm text-white outline-none shadow-inner transition">
+                            <button type="button" onclick="clearStoreQuickProductSearch()" id="btnClearStoreQuickSearch" class="hidden absolute inset-y-1.5 right-2 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs border border-slate-600 whitespace-nowrap">✕ ล้าง</button>
+                        </div>
+                    </div>
+                    <div id="storeQuickProductDropdown" style="background-color:#0b1120" class="hidden absolute left-0 right-0 top-full mt-1.5 z-50 rounded-2xl border-2 border-cyan-400/80 bg-slate-950 shadow-[0_24px_60px_rgba(0,0,0,0.96)] overflow-hidden">
+                        <div class="px-3.5 py-2 bg-slate-900 border-b border-slate-700 flex items-center justify-between gap-2 text-xs">
+                            <span class="font-bold text-cyan-300 whitespace-nowrap">📦 ผลค้นหาอุปกรณ์ (<span id="storeQuickMatchCount">0</span> รายการ)</span>
+                            <button type="button" onclick="closeStoreQuickProductDropdown()" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white text-[11px] border border-slate-600 whitespace-nowrap">✕ ปิด (Esc)</button>
+                        </div>
+                        <div id="storeQuickProductList" class="max-h-72 overflow-y-auto divide-y divide-slate-800 custom-scrollbar"></div>
                     </div>
                 </div>
 
@@ -672,17 +903,17 @@
         
         <!-- Copyright -->
         <div class="mt-8 pt-4 border-t border-slate-700/50 text-center text-xs text-slate-500">
-            &copy; 2026 ICE Finlight & ICE Prosound System. Developed with love by Lilin & Boss Thep-Apai.
+            &copy; 2026 ICE Finlight &amp; ICE Prosound Enterprise System. All Rights Reserved.
         </div>
     </footer>
 
     <!-- Mobile Bottom Navigation Bar (แสดงเฉพาะมือถือ) -->
     <nav class="md:hidden fixed bottom-0 left-0 right-0 glass-panel border-t border-gray-700 z-50">
         <div class="flex justify-around items-center p-2">
-            <!-- 1. แดชบอร์ด -->
-            <button onclick="showDashboard()" class="flex-1 flex flex-col items-center p-2 text-gray-400 hover:text-blue-400 transition">
-                <span class="text-xl">🏠</span>
-                <span class="text-[10px] mt-1">หน้าหลัก</span>
+            <!-- 1. เบิกอุปกรณ์ (หน้าหลักช่าง — ตัดหน้าว่างแดชบอร์ดออก) -->
+            <button onclick="showStore()" class="flex-1 flex flex-col items-center p-2 text-blue-400 hover:text-blue-300 transition">
+                <span class="text-2xl">📝</span>
+                <span class="text-[10px] mt-1 font-bold">เบิกอุปกรณ์</span>
             </button>
             <!-- 2. รายงาน -->
             <button onclick="showReport()" class="flex-1 flex flex-col items-center p-2 text-gray-400 hover:text-blue-400 transition relative">
@@ -692,10 +923,10 @@
                 </span>
                 <span class="text-[10px] mt-1">รายงาน</span>
             </button>
-            <!-- 3. งานช่าง (เบิกของ) - ปุ่มเด่นตรงกลาง -->
-            <button onclick="showStore()" class="flex-1 flex flex-col items-center p-2 text-blue-400 hover:text-blue-300 transition">
-                <span class="text-2xl">📝</span>
-                <span class="text-[10px] mt-1 font-bold">เบิกอุปกรณ์</span>
+            <!-- 3. สแกน QR -->
+            <button onclick="openScannerModal()" class="flex-1 flex flex-col items-center p-2 text-emerald-400 hover:text-emerald-300 transition">
+                <span class="text-xl">📷</span>
+                <span class="text-[10px] mt-1 font-bold">สแกน QR</span>
             </button>
             
 
@@ -710,7 +941,7 @@
 
     <!-- 🛒 CART MODAL (ป๊อปอัปตะกร้าเบิกอุปกรณ์) 🛒 -->
     <div id="cartModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-[110] hidden justify-end opacity-0 transition-opacity duration-300">
-        <div class="glass-panel w-full max-w-full h-[100vh] rounded-none border-l border-slate-600 shadow-2xl overflow-hidden flex flex-col transform translate-x-full transition-transform duration-300" id="cartModalContent">
+        <div class="glass-panel w-full max-w-full h-[100dvh] rounded-none border-l border-slate-600 shadow-2xl overflow-hidden flex flex-col transform translate-x-full transition-transform duration-300" id="cartModalContent">
             
             <!-- Cart Header -->
             <div class="flex justify-between items-center p-5 border-b border-slate-600 bg-slate-700/80">
@@ -751,6 +982,15 @@
             <!-- Cart Footer (ฝั่งขวา: ฟอร์มกรอกข้อมูล & ปุ่มบันทึก) -->
             <div class="p-5 border-t md:border-t-0 md:border-l border-slate-600 bg-slate-700/80 flex flex-col gap-4 flex-shrink-0 md:w-2/5 overflow-y-auto custom-scrollbar">
                 
+                <!-- 🔗 แบนเนอร์แสดงการเชื่อมโยงจากใบรับงานบริการ (JOB -> REQ) -->
+                <div id="linkedJobOrderBanner" class="hidden rounded-lg border border-emerald-500/60 bg-emerald-950/60 px-3 py-2 text-xs text-emerald-200 flex items-center justify-between gap-2 shadow-sm">
+                    <div class="min-w-0">
+                        <div class="font-bold text-emerald-300 truncate">🔗 เบิกของตามใบรับงาน: <span id="linkedJobDocBadge" class="font-mono text-white">-</span></div>
+                        <div id="linkedJobScopeBadge" class="text-[11px] text-emerald-100/80 truncate mt-0.5">-</div>
+                    </div>
+                    <button type="button" onclick="clearLinkedJobOrderBanner()" class="px-2 py-1 rounded bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white shrink-0 font-bold transition" title="ล้างการเชื่อมโยงใบรับงาน">✕</button>
+                </div>
+
                 <!-- 📋 ฟอร์มกรอกข้อมูลการเบิก/ยืม (5 ช่อง) 📋 -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-800/60 p-4 rounded-lg border border-slate-500/50">
                     
@@ -904,24 +1144,28 @@
     <!-- SECTION: ระบบคลังสินค้า (INVENTORY) - ซ่อนเป็นค่าเริ่มต้น -->
     <!-- ============================================== -->
     <section id="inventorySection" class="hidden animate-fade-in space-y-6 px-4 md:px-0 pb-32">
-        <div class="flex flex-col lg:flex-row lg:justify-between items-start lg:items-end border-b border-gray-700 pb-4 gap-4 no-print">
-            <div class="flex-shrink-0">
-                <h1 class="text-2xl md:text-3xl font-bold text-white mb-1 md:mb-2 whitespace-nowrap">📦 ฐานข้อมูลคลังสินค้า (Inventory Database)</h1>
-                <p class="text-sm md:text-base text-gray-400 whitespace-nowrap">จัดการข้อมูลสินค้า SKU จำนวนคงเหลือ และราคาขาย</p>
+        <div class="flex flex-col gap-3 border-b border-gray-700 pb-4 no-print">
+            <div class="min-w-0">
+                <h1 class="text-xl sm:text-2xl font-bold text-white mb-1 leading-tight">📦 ฐานข้อมูลคลังสินค้า (Inventory Database)</h1>
+                <p class="text-xs sm:text-sm text-gray-400">จัดการข้อมูลสินค้า SKU จำนวนคงเหลือ และราคาขาย</p>
             </div>
-            <div class="flex flex-wrap gap-2 w-full lg:w-auto">
-                <button onclick="exportInventoryToExcel()" class="flex-1 md:flex-none bg-green-600 hover:bg-green-500 px-3 py-2 text-sm md:text-base md:px-4 rounded text-white transition flex items-center justify-center gap-1 md:gap-2">
-                    📊 <span class="hidden sm:inline">ส่งออก</span> Excel
-                </button>
-                <button onclick="printInventoryReport()" class="flex-1 md:flex-none bg-blue-600 hover:bg-blue-500 px-3 py-2 text-sm md:text-base md:px-4 rounded text-white transition flex items-center justify-center gap-1 md:gap-2">
-                    🖨️ <span class="hidden sm:inline">พิมพ์ /</span> PDF
-                </button>
-                <button onclick="loadInventoryData()" class="flex-none bg-gray-700 hover:bg-gray-600 px-3 py-2 text-sm md:text-base md:px-4 rounded text-white transition flex items-center justify-center gap-1 md:gap-2">
-                    🔄
-                </button>
-                <button id="idxBtnAddProduct" onclick="openInventoryModal()" class="w-full md:w-auto bg-blue-600 hover:bg-blue-500 px-4 py-2 text-sm md:text-base rounded text-white transition font-bold shadow-lg shadow-blue-500/20 flex items-center justify-center gap-2 mt-1 md:mt-0">
-                    ➕ เพิ่มสินค้าใหม่
-                </button>
+            <div class="grid grid-cols-2 sm:flex sm:flex-wrap lg:flex-nowrap sm:items-center sm:justify-between gap-2 w-full bg-slate-900/65 p-2 rounded-xl border border-slate-700/80 shadow-inner">
+                <div class="contents sm:flex sm:flex-wrap lg:flex-nowrap sm:items-center sm:gap-2">
+                    <button onclick="exportInventoryToExcel()" class="whitespace-nowrap bg-green-600 hover:bg-green-500 px-3.5 py-2 text-xs sm:text-sm rounded-lg text-white font-medium transition flex items-center justify-center gap-1.5 shadow min-h-[38px]">
+                        <span>📊</span><span>ส่งออก Excel</span>
+                    </button>
+                    <button onclick="printInventoryReport()" class="whitespace-nowrap bg-blue-600 hover:bg-blue-500 px-3.5 py-2 text-xs sm:text-sm rounded-lg text-white font-medium transition flex items-center justify-center gap-1.5 shadow min-h-[38px]">
+                        <span>🖨️</span><span>พิมพ์ / PDF</span>
+                    </button>
+                </div>
+                <div class="contents sm:flex sm:flex-wrap lg:flex-nowrap sm:items-center sm:gap-2">
+                    <button onclick="loadInventoryData()" class="whitespace-nowrap bg-gray-700 hover:bg-gray-600 px-3.5 py-2 text-xs sm:text-sm rounded-lg text-white font-medium transition flex items-center justify-center gap-1.5 shadow min-h-[38px]" title="โหลดข้อมูลใหม่">
+                        <span>🔄</span><span class="sm:hidden">โหลดใหม่</span>
+                    </button>
+                    <button id="idxBtnAddProduct" onclick="openInventoryModal()" class="whitespace-nowrap bg-blue-600 hover:bg-blue-500 px-4 py-2 text-xs sm:text-sm rounded-lg text-white transition font-bold shadow-lg shadow-blue-500/20 flex items-center justify-center gap-1.5 min-h-[38px]">
+                        ➕ เพิ่มสินค้าใหม่
+                    </button>
+                </div>
             </div>
         </div>
 
@@ -964,7 +1208,7 @@
                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                     <span class="text-gray-400">📁</span>
                 </div>
-                <input type="text" id="invCategorySearchInput" onkeyup="filterInventory(); if(!document.getElementById('idxTableExpressPanel')?.classList.contains('hidden')) renderIdxTableExpressPanel();" class="w-full bg-gray-900/50 border border-gray-600 rounded-lg pl-10 pr-4 py-2 text-white focus:border-blue-500 outline-none transition" placeholder="พิมพ์หมวดหมู่เพื่อกรอง...">
+                <input type="text" id="invCategorySearchInput" oninput="filterInventory(); if(!document.getElementById('idxTableExpressPanel')?.classList.contains('hidden')) renderIdxTableExpressPanel();" class="w-full bg-gray-900/50 border border-gray-600 rounded-lg pl-10 pr-4 py-2 text-white focus:border-blue-500 outline-none transition" placeholder="พิมพ์หมวดหมู่เพื่อกรอง...">
             </div>
 
             <!-- 🔎 Express Comparison Popup (เกาะติดชิดใต้บรรทัดค้นหา #invSearchInput โดยตรงเท่านั้น) -->
@@ -1002,9 +1246,9 @@
         </div>
 
         <!-- ตารางแสดงรายการสินค้า -->
-        <div class="glass-panel rounded-lg overflow-x-auto border border-gray-700 shadow-xl">
+        <div id="idxInventoryTableScrollContainer" data-uni-scroll="true" class="glass-panel rounded-b-lg overflow-x-auto overflow-y-auto max-h-[58vh] border border-gray-700 shadow-xl custom-scrollbar">
             <table class="w-full text-left text-sm text-gray-300">
-                <thead class="bg-gray-800 text-gray-200 font-bold border-b-2 border-gray-700">
+                <thead class="bg-gray-800 text-gray-200 font-bold border-b-2 border-gray-700 sticky top-0 z-20">
                     <tr class="whitespace-nowrap">
                         <th class="px-6 py-4">SKU / รหัสสินค้า</th>
                         <th class="px-6 py-4">ชื่อสินค้า</th>
@@ -1262,13 +1506,13 @@
                     <div class="mb-4 no-print">
                         <div class="flex items-center bg-gray-900/50 border border-gray-600 rounded-lg px-3 py-2 w-full md:w-1/2 focus-within:border-blue-400 focus-within:ring-1 focus-within:ring-blue-400 transition">
                             <span class="text-gray-400 mr-2">🔍</span>
-                            <input type="text" id="staffSearchInput" onkeyup="filterStaff()" placeholder="พิมพ์ชื่อ นามสกุล หรือเบอร์โทร เพื่อค้นหา..." class="w-full bg-transparent text-white focus:outline-none text-sm">
+                            <input type="text" id="staffSearchInput" oninput="filterStaff()" placeholder="พิมพ์ชื่อ นามสกุล หรือเบอร์โทร เพื่อค้นหา..." class="w-full bg-transparent text-white focus:outline-none text-sm">
                         </div>
                     </div>
 
-                    <div class="overflow-x-auto rounded-lg border border-gray-700 print:border-none print:mt-4">
+                    <div class="overflow-x-auto overflow-y-auto max-h-[48vh] rounded-lg border border-gray-700 print:border-none print:mt-4 custom-scrollbar">
                         <table class="w-full text-left text-sm text-slate-200">
-                            <thead class="bg-slate-700/90 text-slate-100 font-bold border-b border-gray-600">
+                            <thead class="bg-slate-700 text-slate-100 font-bold border-b border-gray-600 sticky top-0 z-10">
                                 <tr class="whitespace-nowrap">
                                     <th class="px-6 py-3">ชื่อ - นามสกุล</th>
                                     <th class="px-6 py-3">ตำแหน่ง</th>
@@ -1731,9 +1975,9 @@
                     </label>
                     <span class="text-[11px] text-amber-400">* ระบบเติมยอดจ่ายจริงเท่ากับยอดเบิกให้อัตโนมัติ</span>
                 </div>
-                <div class="overflow-x-auto rounded-lg border border-gray-700 custom-scrollbar">
+                <div class="overflow-x-auto overflow-y-auto max-h-[45vh] rounded-lg border border-gray-700 custom-scrollbar">
                     <table class="w-full text-left text-xs text-gray-300">
-                        <thead class="bg-slate-800 text-gray-200 uppercase border-b border-gray-700">
+                        <thead class="bg-slate-800 text-gray-200 uppercase border-b border-gray-700 sticky top-0 z-10">
                             <tr>
                                 <th class="px-3 py-2 w-12 text-center">ลำดับ</th>
                                 <th class="px-3 py-2">รายการอุปกรณ์</th>
@@ -1794,7 +2038,7 @@
 
     <!-- 🧠 JAVASCRIPT (สมองประมวลผลป๊อปอัป) 🧠 -->
     <script>
-        // 🛡️ Universal HTML Escape Utility (Lilin Finlight Protection)
+        // 🛡️ Universal HTML Escape Utility (Finlight Security Protection)
         function escapeHtml(text) {
             if (text === null || text === undefined) return '';
             return String(text)
@@ -1806,7 +2050,7 @@
         }
         window.escapeHtml = escapeHtml;
 
-        // 🛡️ Universal Category Word-Cohesion Formatter (Lilin Protection against Thai word-splitting like "ขาไมค์")
+        // 🛡️ Universal Category Word-Cohesion Formatter (Protection against Thai word-splitting like "ขาไมค์")
         function formatCategoryDisplayName(name) {
             if (!name) return '';
             let clean = String(name).trim();
@@ -1883,8 +2127,104 @@
             }, { passive: true });
         }
 
+        function initUniversalTableScrollbars() {
+            const containers = document.querySelectorAll('[data-uni-scroll]');
+            containers.forEach((container) => {
+                if (!container || container.dataset.uniScrollInit === '1') return;
+                const table = container.querySelector('table');
+                if (!table || !container.parentElement) return;
+                container.dataset.uniScrollInit = '1';
+
+                const bar = document.createElement('div');
+                bar.className = 'w-full bg-slate-900/95 border-x border-t border-slate-700/80 rounded-t-xl px-3 py-1.5 flex items-center gap-2.5 no-print';
+                bar.setAttribute('data-uni-scroll-bar', '1');
+
+                const lbl = document.createElement('span');
+                lbl.className = 'text-[11px] text-slate-400 font-semibold whitespace-nowrap hidden sm:inline';
+                lbl.textContent = '↔ ซ้าย-ขวา • ↕ ขึ้น-ลง:';
+                bar.appendChild(lbl);
+
+                const topTrack = document.createElement('div');
+                topTrack.className = 'flex-1 overflow-x-auto custom-scrollbar bg-slate-950/80 rounded border border-slate-700/60';
+                topTrack.style.height = '14px';
+                const dummy = document.createElement('div');
+                dummy.style.height = '1px';
+                topTrack.appendChild(dummy);
+                bar.appendChild(topTrack);
+
+                const btnWrap = document.createElement('div');
+                btnWrap.className = 'flex items-center gap-1.5 shrink-0';
+                const mkBtn = (label, delta) => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 text-[11px] font-bold border border-slate-600 transition whitespace-nowrap shadow-sm';
+                    b.textContent = label;
+                    b.addEventListener('click', () => container.scrollBy({ left: delta, behavior: 'smooth' }));
+                    return b;
+                };
+                btnWrap.appendChild(mkBtn('◀ เลื่อนซ้าย', -280));
+                btnWrap.appendChild(mkBtn('เลื่อนขวา ▶', 280));
+                bar.appendChild(btnWrap);
+
+                container.parentElement.insertBefore(bar, container);
+
+                const syncWidth = () => {
+                    const w = Math.max(table.scrollWidth || 0, container.scrollWidth || 0, container.clientWidth || 0);
+                    dummy.style.width = (w + 1) + 'px';
+                };
+                syncWidth();
+
+                if (typeof ResizeObserver !== 'undefined') {
+                    const ro = new ResizeObserver(syncWidth);
+                    ro.observe(table);
+                    ro.observe(container);
+                }
+                if (typeof MutationObserver !== 'undefined') {
+                    const mo = new MutationObserver(() => requestAnimationFrame(syncWidth));
+                    mo.observe(table, { childList: true, subtree: true });
+                }
+                window.addEventListener('resize', syncWidth, { passive: true });
+
+                let scrollingFrom = null;
+                topTrack.addEventListener('scroll', () => {
+                    if (scrollingFrom === 'container') return;
+                    if (Math.abs(container.scrollLeft - topTrack.scrollLeft) < 1) return;
+                    scrollingFrom = 'top';
+                    container.scrollLeft = topTrack.scrollLeft;
+                    clearTimeout(topTrack._t);
+                    topTrack._t = setTimeout(() => { if (scrollingFrom === 'top') scrollingFrom = null; }, 60);
+                }, { passive: true });
+                container.addEventListener('scroll', () => {
+                    if (scrollingFrom === 'top') return;
+                    if (Math.abs(topTrack.scrollLeft - container.scrollLeft) < 1) return;
+                    scrollingFrom = 'container';
+                    topTrack.scrollLeft = container.scrollLeft;
+                    clearTimeout(container._t);
+                    container._t = setTimeout(() => { if (scrollingFrom === 'container') scrollingFrom = null; }, 60);
+                }, { passive: true });
+            });
+        }
+
+        function initUniversalDatePickers() {
+            document.querySelectorAll('input[type="date"], input[type="datetime-local"]').forEach((el) => {
+                if (el.dataset.dateStdInit === '1') return;
+                el.dataset.dateStdInit = '1';
+                el.style.colorScheme = 'dark';
+                if (!el.getAttribute('title')) {
+                    el.setAttribute('title', 'คลิกไอคอนปฏิทินสีฟ้าเพื่อเลือก วัน/เดือน/ปี');
+                }
+                el.addEventListener('dblclick', () => {
+                    if (typeof el.showPicker === 'function') {
+                        try { el.showPicker(); } catch (_) {}
+                    }
+                });
+            });
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             setTimeout(initIndexTableScrollSync, 300);
+            setTimeout(initUniversalTableScrollbars, 350);
+            setTimeout(initUniversalDatePickers, 200);
         });
 
 
@@ -2006,7 +2346,7 @@
             }, 10);
 
             try {
-                // [LILIN'S SMART CATEGORY MATCHING] : จับคู่หมวดหมู่พ้องความหมาย / นามแฝง / เศษอักขระ
+                // [SMART CATEGORY MATCHING] : จับคู่หมวดหมู่พ้องความหมาย / นามแฝง / เศษอักขระ
                 const cleanCategoryName = (categoryName || '').trim();
                 
                 // ระบบจับคู่หมวดหมู่พ้องความหมาย / นามแฝง (Smart Category Aliases & Synonyms)
@@ -2218,7 +2558,7 @@
 
             updateCartUI();
         }
-        // [LILIN'S SURGICAL INSERT] : ฟังก์ชันกวาดของในหมวดหมู่ลงตะกร้ารวดเดียว
+        // [BULK CATEGORY CART ACTION] : ฟังก์ชันกวาดของในหมวดหมู่ลงตะกร้ารวดเดียว
         function saveCategoryToCart() {
             const inputs = document.querySelectorAll('.modal-qty-input');
             let itemsAdded = 0;
@@ -2497,7 +2837,7 @@
 
         let isTransactionCleared = false;
 
-        // 6. ล้างตะกร้าและเคลียร์ข้อมูลทรานเซกชั่นทั้งหมด (Thep-Apai Reset Protocol)
+        // 6. ล้างตะกร้าและเคลียร์ข้อมูลทรานเซกชั่นทั้งหมด (System Reset Protocol)
         function clearCart(skipConfirm = false) {
             if (skipConfirm || confirm('คุณแน่ใจหรือไม่ว่าต้องการล้างตะกร้าและเคลียร์ข้อมูลทรานเซกชั่นทั้งหมด?')) {
                 cart = [];
@@ -2521,9 +2861,13 @@
                 if (transporterName) transporterName.value = '';
                 if (receiverName) receiverName.value = '';
 
-                // 2. เคลียร์สถานะการแก้ไขเอกสารเดิม
+                // 2. เคลียร์สถานะการแก้ไขเอกสารเดิม & การเชื่อมโยงใบรับงาน
                 currentEditingDocId = null;
                 currentEditingDocNo = null;
+                if (typeof activeLinkedJobOrder !== 'undefined') activeLinkedJobOrder = null;
+                try { localStorage.removeItem('finlight_pending_job_picking'); } catch (e) {}
+                const jobBanner = document.getElementById('linkedJobOrderBanner');
+                if (jobBanner) jobBanner.classList.add('hidden');
                 if (typeof populatedData !== 'undefined') populatedData = {};
 
                 // 3. ซ่อน Info Card และเคลียร์ข้อความแสดงผล
@@ -2565,7 +2909,7 @@
             }
         }
 
-        // [LILIN'S SURGICAL INSERT - PHASE 5] : ดึงข้อมูลลูกค้าและไซต์งานจาก Firebase มาใส่ Datalist
+        // [MASTER SYNC - PHASE 5] : ดึงข้อมูลลูกค้าและไซต์งานจาก Firebase มาใส่ Datalist
         async function loadCustomersListForCart() {
             try {
                 const snapshot = await db.collection('customers').orderBy('site').get();
@@ -2649,12 +2993,12 @@
         };
 
         const masterJobData = {
-            "J01": { address: "โรงแรมดุสิตธานี ห้องบอลรูม ชั้น 2", contact: "คุณวิภา 081-111-2222", sale: "เทพอภัย (บอส)" },
-            "J02": { address: "ลานกิจกรรมหน้าเซ็นทรัลเวิลด์", contact: "คุณบาส 082-333-4444", sale: "เทพอภัย (บอส)" },
+            "J01": { address: "โรงแรมดุสิตธานี ห้องบอลรูม ชั้น 2", contact: "คุณวิภา 081-111-2222", sale: "ฝ่ายขาย / ผู้ดูแลระบบ" },
+            "J02": { address: "ลานกิจกรรมหน้าเซ็นทรัลเวิลด์", contact: "คุณบาส 082-333-4444", sale: "ฝ่ายขาย / ผู้ดูแลระบบ" },
             "J03": { address: "พารากอนฮอลล์", contact: "คุณแนน 083-555-6666", sale: "ฝ่ายขาย A" }
         };
 
-        // [LILIN'S SURGICAL INSERT - PHASE 5] : ฟังก์ชันสร้างเลขที่เอกสารอัตโนมัติ (REQ-YYYYMMDD-XXXX)
+        // [DOCNO GENERATOR - PHASE 5] : ฟังก์ชันสร้างเลขที่เอกสารอัตโนมัติ (REQ-YYYYMMDD-XXXX)
         function generateRequisitionDocNo() {
             const now = new Date();
             const y = now.getFullYear();
@@ -2663,6 +3007,94 @@
             const timeCode = String(now.getHours()).padStart(2, '0') + String(now.getMinutes()).padStart(2, '0');
             const rand = Math.floor(100 + Math.random() * 900);
             return `REQ-${y}${m}${d}-${timeCode}${rand}`;
+        }
+
+        let activeLinkedJobOrder = null;
+
+        function clearLinkedJobOrderBanner() {
+            activeLinkedJobOrder = null;
+            try { localStorage.removeItem('finlight_pending_job_picking'); } catch (e) {}
+            const banner = document.getElementById('linkedJobOrderBanner');
+            if (banner) banner.classList.add('hidden');
+        }
+
+        function applyJobOrderPayloadToRequisition(payload) {
+            if (!payload || (!payload.customerName && !payload.jobDocNo)) return false;
+            activeLinkedJobOrder = payload;
+            const siteName = (payload.customerName || payload.jobDocNo || '').trim();
+            if (siteName) {
+                const existing = masterJobData[siteName] || {};
+                masterJobData[siteName] = {
+                    address: payload.customerAddress || existing.address || '-',
+                    contact: payload.customerContact || existing.contact || '-',
+                    sale: payload.staffName ? `ผู้รับงาน: ${payload.staffName}` : (existing.sale || 'ฝ่ายรับงาน/ประสานงาน'),
+                    gps: payload.customerGps || existing.gps || ''
+                };
+                const dl = document.getElementById('jobSitesList');
+                if (dl && !Array.from(dl.options).some(o => o.value === siteName)) {
+                    const opt = document.createElement('option');
+                    opt.value = siteName;
+                    dl.appendChild(opt);
+                }
+                const jobSiteEl = document.getElementById('jobSite');
+                const imJobSiteEl = document.getElementById('imJobSite');
+                if (jobSiteEl) jobSiteEl.value = siteName;
+                if (imJobSiteEl) imJobSiteEl.value = siteName;
+                isTransactionCleared = false;
+                if (typeof checkAutoPopulate === 'function') checkAutoPopulate();
+            }
+            const banner = document.getElementById('linkedJobOrderBanner');
+            const docBadge = document.getElementById('linkedJobDocBadge');
+            const scopeBadge = document.getElementById('linkedJobScopeBadge');
+            if (banner && docBadge) {
+                docBadge.textContent = payload.jobDocNo ? `${payload.jobDocNo} • ${siteName}` : siteName;
+                if (scopeBadge) scopeBadge.textContent = payload.serviceScope ? `ขอบเขตงาน: ${payload.serviceScope}` : (payload.customerAddress || 'พร้อมเบิกอุปกรณ์สำหรับงานนี้');
+                banner.classList.remove('hidden');
+            }
+            return true;
+        }
+
+        function initJobOrderPickingHandoff() {
+            try {
+                const params = new URLSearchParams(location.search);
+                const urlJobId = (params.get('jobId') || '').trim();
+                const urlJobDocNo = (params.get('jobDocNo') || '').trim();
+                const urlSite = (params.get('site') || '').trim();
+                const urlAddr = (params.get('addr') || '').trim();
+                const urlContact = (params.get('contact') || '').trim();
+                const urlGps = (params.get('gps') || '').trim();
+                const urlStaff = (params.get('staff') || '').trim();
+                const urlScope = (params.get('scope') || '').trim();
+
+                let storedPayload = null;
+                try {
+                    const raw = localStorage.getItem('finlight_pending_job_picking');
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (parsed && (!parsed.ts || (Date.now() - parsed.ts) < 12 * 60 * 60 * 1000)) {
+                            storedPayload = parsed;
+                        }
+                    }
+                } catch (e) {}
+
+                if (urlJobId || urlJobDocNo || urlSite) {
+                    const merged = {
+                        jobId: urlJobId || (storedPayload?.jobId || ''),
+                        jobDocNo: urlJobDocNo || (storedPayload?.jobDocNo || ''),
+                        customerName: urlSite || (storedPayload?.customerName || ''),
+                        customerAddress: urlAddr || (storedPayload?.customerAddress || ''),
+                        customerContact: urlContact || (storedPayload?.customerContact || ''),
+                        customerGps: urlGps || (storedPayload?.customerGps || ''),
+                        staffName: urlStaff || (storedPayload?.staffName || ''),
+                        serviceScope: urlScope || (storedPayload?.serviceScope || '')
+                    };
+                    applyJobOrderPayloadToRequisition(merged);
+                } else if (storedPayload) {
+                    applyJobOrderPayloadToRequisition(storedPayload);
+                }
+            } catch (err) {
+                console.warn('Job order handoff parse error:', err);
+            }
         }
 
         // ตัวแปรเก็บข้อมูลที่ถูกดึงมา (เตรียมส่งเข้า Firebase)
@@ -2800,6 +3232,96 @@
                 input.value = input.dataset.prevVal !== undefined ? input.dataset.prevVal : (input.min || '0');
             }
         }
+
+        function initUniversalAutoClearNumberInputs() {
+            if (typeof document === 'undefined' || window.__finlightUniversalAutoClearReady) return;
+            window.__finlightUniversalAutoClearReady = true;
+
+            const isTargetNumberInput = (el) => {
+                if (!el || el.tagName !== 'INPUT' || el.type !== 'number') return false;
+                if (el.disabled || el.readOnly || el.dataset.autoclearSkip === '1') return false;
+                const onpd = el.getAttribute('onpointerdown') || '';
+                if (onpd.includes('handleNumberInputPointerDown')) return false;
+                return true;
+            };
+
+            const isClickOnSpinner = (inp, e) => {
+                if (!e || e.pointerType === 'touch') return false;
+                const cls = inp.className || '';
+                if (cls.includes('appearance:textfield')) return false;
+                const rect = inp.getBoundingClientRect();
+                if (!rect || rect.width < 44 || typeof e.clientX !== 'number') return false;
+                return (e.clientX - rect.left) > (rect.width - 20);
+            };
+
+            document.addEventListener('pointerdown', (e) => {
+                const inp = e.target?.closest?.('input[type="number"]');
+                if (!isTargetNumberInput(inp)) return;
+                const spinner = isClickOnSpinner(inp, e);
+                inp.dataset.isSpinner = spinner ? 'true' : 'false';
+                if (!spinner) {
+                    if (inp.value !== '') {
+                        inp.dataset.prevVal = inp.value;
+                        inp.dataset.hadPrevVal = '1';
+                    } else if (document.activeElement !== inp) {
+                        inp.dataset.hadPrevVal = '0';
+                        delete inp.dataset.prevVal;
+                    }
+                    if (document.activeElement === inp) {
+                        inp.dataset.userEdited = '0';
+                        inp.value = '';
+                    }
+                }
+            }, true);
+
+            document.addEventListener('focus', (e) => {
+                const inp = e.target;
+                if (!isTargetNumberInput(inp)) return;
+                if (inp.dataset.isSpinner === 'true') return;
+                if (inp.value !== '') {
+                    inp.dataset.prevVal = inp.value;
+                    inp.dataset.hadPrevVal = '1';
+                } else {
+                    inp.dataset.hadPrevVal = '0';
+                    delete inp.dataset.prevVal;
+                }
+                inp.dataset.userEdited = '0';
+                inp.value = '';
+            }, true);
+
+            document.addEventListener('input', (e) => {
+                const inp = e.target;
+                if (!isTargetNumberInput(inp)) return;
+                inp.dataset.userEdited = '1';
+            }, true);
+
+            document.addEventListener('blur', (e) => {
+                const inp = e.target;
+                if (!isTargetNumberInput(inp)) return;
+                const wasEdited = inp.dataset.userEdited === '1';
+                if (inp.value === '') {
+                    if (inp.dataset.hadPrevVal === '1' && inp.dataset.prevVal !== undefined) {
+                        inp.value = inp.dataset.prevVal;
+                        if (wasEdited) inp.dispatchEvent(new Event('input', { bubbles: true }));
+                    } else if (inp.hasAttribute('required')) {
+                        inp.value = (inp.min !== '' ? inp.min : '0');
+                        if (wasEdited) inp.dispatchEvent(new Event('input', { bubbles: true }));
+                    }
+                }
+                inp.dataset.isSpinner = 'false';
+                inp.dataset.userEdited = '0';
+            }, true);
+
+            document.addEventListener('keydown', (e) => {
+                const inp = e.target;
+                if (!isTargetNumberInput(inp)) return;
+                if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && inp.value === '') {
+                    if (inp.dataset.hadPrevVal === '1' && inp.dataset.prevVal !== undefined) inp.value = inp.dataset.prevVal;
+                    else inp.value = (inp.min !== '' ? inp.min : '0');
+                }
+            }, true);
+        }
+        initUniversalAutoClearNumberInputs();
 
         // ========================================================
         // 📷 ATTACH PICKING PROOF MODAL CONTROLLER
@@ -3289,7 +3811,7 @@
                                 <div class="info-col-left">
                                     <div class="info-row">
                                         <span class="info-label" style="width: 125px;">เลขที่เอกสาร :</span>
-                                        <span class="info-val" style="color: #1d4ed8; font-weight: bold; font-family: monospace;">${data.docNo || '-'}</span>
+                                        <span class="info-val" style="color: #1d4ed8; font-weight: bold; font-family: monospace;">${data.docNo || '-'}${data.jobOrderDocNo ? ` <span style="color:#047857;font-size:11px;">(อ้างอิง ${data.jobOrderDocNo})</span>` : ''}</span>
                                     </div>
                                     <div class="info-row">
                                         <span class="info-label" style="width: 125px;">ผู้รับงาน / ผู้เบิก :</span>
@@ -3909,7 +4431,7 @@
 
 
         // =========================================================================
-// 8-DOCUMENT WORKFLOW ARCHITECTURE & AUDIT TRAIL SUITE (LILIN'S ENGINE)
+// 8-DOCUMENT WORKFLOW ARCHITECTURE & AUDIT TRAIL SUITE (ENTERPRISE ENGINE)
 // 1. ใบเบิก / ใบยืมอุปกรณ์ (Requisition Form)
 // 2. ใบจัดสินค้าอุปกรณ์ (Preparation & Picking Order)
 // 3. ใบขนส่งสินค้าอุปกรณ์ (Transport & Delivery Slip)
@@ -4816,6 +5338,7 @@ function printMaintenanceA4(data, items, existingWindow = null) {
 
         // 10.2 ฟังก์ชันดึงข้อมูลมาแก้ไข
         async function editRequisition(docId) {
+            if (typeof requireIdxPermission === 'function' && !requireIdxPermission('canEdit', 'แก้ไขใบเบิกอุปกรณ์')) return;
             try {
                 const doc = await db.collection('requisitions').doc(docId).get();
                 if (!doc.exists) {
@@ -5214,10 +5737,10 @@ function printMaintenanceA4(data, items, existingWindow = null) {
             spinner.classList.remove('hidden');
 
             try {
-                // 🔒 MANDATORY ADMIN GUARD (Boss Thep-Apai Protocol)
-                // ผู้มีสิทธิ์ทำรายการและรหัสยืนยัน ต้องเป็นระดับ Admin เท่านั้น
-                let isAdminAuthorized = false;
+                // 🔒 GRANULAR RBAC GUARD (4.5 เบิกยืม / 4.2 แก้ไขใบเบิก)
+                let isAuthorizedIssue = false;
                 let adminAuthorizerName = '';
+                const isEditingReq = (typeof currentEditingDocId !== 'undefined' && !!currentEditingDocId);
 
                 let currentAuth = null;
                 try {
@@ -5225,43 +5748,40 @@ function printMaintenanceA4(data, items, existingWindow = null) {
                     if (storedAuth) currentAuth = JSON.parse(storedAuth);
                 } catch(e) {}
 
-                if (currentAuth && (currentAuth.role === 'แอดมิน' || currentAuth.role === 'Admin')) {
-                    if (!techPin || techPin === currentAuth.password) {
-                        isAdminAuthorized = true;
-                        adminAuthorizerName = currentAuth.name || 'Admin';
+                const requiredPermKey = isEditingReq ? 'canEdit' : 'canIssue';
+                if (currentAuth && typeof hasIdxPermission === 'function' && hasIdxPermission(requiredPermKey, currentAuth)) {
+                    if (!techPin || !currentAuth.password || techPin === currentAuth.password) {
+                        isAuthorizedIssue = true;
+                        adminAuthorizerName = currentAuth.name || currentAuth.role || 'Staff';
                     }
                 }
 
-                if (!isAdminAuthorized && techPin) {
+                if (!isAuthorizedIssue && techPin && typeof db !== 'undefined' && !db.__isOfflineStub) {
                     try {
                         const staffSnap = await db.collection('staff').get();
                         staffSnap.forEach(doc => {
                             const s = doc.data();
-                            const sRole = (s.role || '').trim();
                             const sPin = String(s.password || '').trim();
-                            if ((sRole === 'แอดมิน' || sRole === 'Admin') && sPin === techPin) {
-                                isAdminAuthorized = true;
-                                adminAuthorizerName = s.name || 'Admin';
+                            if (sPin && sPin === techPin && typeof hasIdxPermission === 'function' && hasIdxPermission(requiredPermKey, s)) {
+                                isAuthorizedIssue = true;
+                                adminAuthorizerName = s.name || s.role || 'Staff';
                             }
                         });
                     } catch (staffErr) {
-                        console.warn("Staff Admin verification error:", staffErr);
-                        if (currentAuth && (currentAuth.role === 'แอดมิน' || currentAuth.role === 'Admin')) {
-                            isAdminAuthorized = true;
-                            adminAuthorizerName = currentAuth.name || 'Admin';
-                        }
+                        console.warn("Staff RBAC verification error:", staffErr);
                     }
                 }
 
-                if (!isAdminAuthorized) {
-                    alert('⛔ สิทธิ์ไม่อนุมัติ: การทำรายการและอนุมัติใบเบิก ต้องใช้รหัสผ่านหรือดำเนินการโดยผู้มีสิทธิ์ระดับ "แอดมิน (Admin)" เท่านั้นค่ะ');
+                if (!isAuthorizedIssue) {
+                    const permTxt = isEditingReq ? '✏️ 4.2 แก้ไขข้อมูล' : '📤 4.5 เบิกยืม / ออกเอกสาร';
+                    alert(`⛔ สิทธิ์ไม่อนุมัติ: บัญชีผู้ใช้งานนี้ไม่มีสิทธิ์ "${permTxt}" หรือรหัสยืนยันไม่ถูกต้องค่ะ`);
                     btnText.textContent = 'บันทึกใบเบิกและยืม 📝';
                     spinner.classList.add('hidden');
                     return;
                 }
-                // [LILIN'S SURGICAL INSERT - PHASE 5] : กำหนดเลขที่เอกสาร Auto-DocNo
+                // [AUTO-DOCNO ASSIGNMENT - PHASE 5] : กำหนดเลขที่เอกสาร Auto-DocNo
                 const reqDocNo = (typeof currentEditingDocId !== 'undefined' && currentEditingDocId && typeof currentEditingDocNo !== 'undefined' && currentEditingDocNo) ? currentEditingDocNo : generateRequisitionDocNo();
-                const docNo = reqDocNo; // [LILIN GUARD: GUARANTEE DOCNO ALWAYS DEFINED]
+                const docNo = reqDocNo; // [SYSTEM GUARD: GUARANTEE DOCNO ALWAYS DEFINED]
 
                 // สร้างข้อมูลสำหรับบันทึก (แพ็คข้อมูล Auto-Populate พร้อมจับคู่ชื่อตัวแปรข้ามระบบแบบสมบูรณ์ 100%)
                 const requisitionData = {
@@ -5298,6 +5818,11 @@ function printMaintenanceA4(data, items, existingWindow = null) {
                     mapLink: populatedData.jobGps || "",
                     gps: populatedData.jobGps || "",
 
+                    // 🔗 เชื่อมโยงกลับไปที่ใบรับงานบริการ (JOB -> REQ Bidirectional Audit)
+                    jobOrderId: activeLinkedJobOrder ? (activeLinkedJobOrder.jobId || '') : '',
+                    jobOrderDocNo: activeLinkedJobOrder ? (activeLinkedJobOrder.jobDocNo || '') : '',
+                    jobServiceScope: activeLinkedJobOrder ? (activeLinkedJobOrder.serviceScope || '') : '',
+
                     items: cart,
                     totalItems: cart.reduce((sum, item) => sum + item.qty, 0),
                     status: 'pending', // รอดำเนินการ
@@ -5306,15 +5831,58 @@ function printMaintenanceA4(data, items, existingWindow = null) {
                 };
 
                 // บันทึกลง Collection 'requisitions'
+                const todayReqYmd = FinlightAuditKernel._getTodayYmd();
                 if (typeof currentEditingDocId !== 'undefined' && currentEditingDocId) {
                     requisitionData.isPrintedForPicking = false; // รีเซ็ตเพื่อแจ้งเตือนว่ามีการแก้ไขเอกสาร รอตรวจสอบ
                     await db.collection('requisitions').doc(currentEditingDocId).update(requisitionData);
+                    FinlightAuditKernel.record({
+                        sourceFile: 'index.html', menu: 'ตะกร้าเบิกอุปกรณ์ (หน้าร้าน)', windowName: 'แก้ไขใบเบิก', buttonName: 'บันทึกใบเบิกและยืม',
+                        actionType: 'UPDATE', collectionName: 'requisitions', docId: currentEditingDocId, docNo: reqDocNo, docDate: todayReqYmd,
+                        operator: adminAuthorizerName || approverName || techName,
+                        summary: `แก้ไขใบเบิก ${reqDocNo} ผู้เบิก ${techName} ไซต์งาน ${requisitionData.jobSite}`,
+                        afterData: { docNo: reqDocNo, techName, itemsCount: cart.length }
+                    });
                     alert(`✅ แก้ไขใบเบิกสำเร็จ!\nเลขที่: ${reqDocNo}\nผู้เบิก: ${techName}\nผู้อนุมัติ: ${approverName}\nไซต์งาน: ${requisitionData.jobSite}`);
                     currentEditingDocId = null; // รีเซ็ตสถานะ
                     currentEditingDocNo = null;
                 } else {
                     requisitionData.createdAt = firebase.firestore.FieldValue.serverTimestamp();
-                    await db.collection('requisitions').add(requisitionData);
+                    const reqAddedRef = await db.collection('requisitions').add(requisitionData);
+                    FinlightAuditKernel.record({
+                        sourceFile: 'index.html', menu: 'ตะกร้าเบิกอุปกรณ์ (หน้าร้าน)', windowName: 'บันทึกใบเบิกใหม่', buttonName: 'บันทึกใบเบิกและยืม',
+                        actionType: 'CREATE', collectionName: 'requisitions', docId: reqAddedRef.id, docNo: reqDocNo, docDate: todayReqYmd,
+                        operator: adminAuthorizerName || approverName || techName,
+                        summary: `สร้างใบเบิก ${reqDocNo} (${cart.length} รายการ) ผู้เบิก ${techName} ไซต์งาน ${requisitionData.jobSite}`,
+                        afterData: { docNo: reqDocNo, techName, itemsCount: cart.length }
+                    });
+
+                    // 🔗 อัปเดตสถานะและเลขที่ใบเบิกย้อนกลับไปยังใบรับงานบริการ (job_orders)
+                    if (activeLinkedJobOrder && (activeLinkedJobOrder.jobId || activeLinkedJobOrder.jobDocNo)) {
+                        try {
+                            if (activeLinkedJobOrder.jobId) {
+                                const jobRef = db.collection('job_orders').doc(activeLinkedJobOrder.jobId);
+                                const jobSnap = await jobRef.get();
+                                if (jobSnap && jobSnap.exists) {
+                                    const curData = jobSnap.data() || {};
+                                    const nextStatus = (!curData.status || curData.status === 'รอดำเนินการ') ? 'กำลังดำเนินงาน' : curData.status;
+                                    await jobRef.update({
+                                        linkedReqDocNos: firebase.firestore.FieldValue.arrayUnion(reqDocNo),
+                                        lastReqDocNo: reqDocNo,
+                                        lastReqAt: firebase.firestore.FieldValue.serverTimestamp(),
+                                        status: nextStatus
+                                    });
+                                }
+                            }
+                            localStorage.setItem('finlight_last_job_req_sync', JSON.stringify({
+                                jobId: activeLinkedJobOrder.jobId || '',
+                                jobDocNo: activeLinkedJobOrder.jobDocNo || '',
+                                reqDocNo: reqDocNo,
+                                ts: Date.now()
+                            }));
+                        } catch (linkErr) {
+                            console.warn('Job order link-back warning:', linkErr);
+                        }
+                    }
                     
                     // [SURGICAL UPDATE] : ตัดสต๊อกอัตโนมัติ และบันทึกประวัติความเคลื่อนไหวลง Stock Card แบบ Async/Await 100%
                     for (const item of cart) {
@@ -5335,6 +5903,7 @@ function printMaintenanceA4(data, items, existingWindow = null) {
 
                                     await db.collection("stock_card").add({
                                         timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+                                        docDate: FinlightAuditKernel._getTodayYmd(),
                                         docNo: reqDocNo,
                                         sku: invData.sku || '-',
                                         name: item.name,
@@ -5349,6 +5918,7 @@ function printMaintenanceA4(data, items, existingWindow = null) {
                                         unitRatio: ratio,
                                         baseQty: baseDeductQty,
                                         operator: techName,
+                                        source: 'index.html',
                                         site: jobSite,
                                         address: requisitionData.jobAddress || '',
                                         note: "ไซต์งาน: " + jobSite + (chosenU !== baseU ? ` (${item.qty} ${chosenU} = ${baseDeductQty} ${baseU})` : '')
@@ -5359,6 +5929,7 @@ function printMaintenanceA4(data, items, existingWindow = null) {
                                 const fallbackBaseQty = (parseFloat(item.qty) || 0) * fallbackRatio;
                                 await db.collection("stock_card").add({
                                     timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+                                    docDate: FinlightAuditKernel._getTodayYmd(),
                                     docNo: reqDocNo,
                                     sku: item.sku || '-',
                                     name: item.name,
@@ -5371,6 +5942,7 @@ function printMaintenanceA4(data, items, existingWindow = null) {
                                     unitRatio: fallbackRatio,
                                     baseQty: fallbackBaseQty,
                                     operator: techName,
+                                    source: 'index.html',
                                     site: jobSite,
                                     address: requisitionData.jobAddress || '',
                                     note: "ไซต์งาน: " + jobSite
@@ -5537,13 +6109,7 @@ function printMaintenanceA4(data, items, existingWindow = null) {
         });
 
         function showDashboard(pushHistory = true) {
-            if (pushHistory && typeof IndexNavigator !== 'undefined') {
-                IndexNavigator.pushState({ type: 'section', id: 'dashboardSection', title: 'แดชบอร์ด' });
-            }
-            document.getElementById('storeSection').classList.add('hidden');
-            document.getElementById('staffSection').classList.add('hidden');
-            document.getElementById('reportSection').classList.add('hidden');
-            document.getElementById('dashboardSection').classList.remove('hidden');
+            showStore(pushHistory);
         }
 
         function showReport(pushHistory = true) {
@@ -5883,14 +6449,15 @@ function printMaintenanceA4(data, items, existingWindow = null) {
             tabs.forEach(t => {
                 const btn = document.getElementById('tabBtn' + t.charAt(0).toUpperCase() + t.slice(1));
                 if (!btn) return;
+                const spanAll = (t === 'all') ? 'col-span-2 sm:col-span-1 ' : '';
                 if (t === tab) {
-                    if (t === 'pending') btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-amber-600 text-white shadow';
-                    else if (t === 'partial') btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-yellow-600 text-white shadow';
-                    else if (t === 'returned') btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-emerald-600 text-white shadow';
-                    else if (t === 'transfer') btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-purple-600 text-white shadow';
-                    else btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-blue-600 text-white shadow';
+                    if (t === 'pending') btn.className = spanAll + 'whitespace-nowrap justify-center px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-amber-600 text-white shadow';
+                    else if (t === 'partial') btn.className = spanAll + 'whitespace-nowrap justify-center px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-yellow-600 text-white shadow';
+                    else if (t === 'returned') btn.className = spanAll + 'whitespace-nowrap justify-center px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-emerald-600 text-white shadow';
+                    else if (t === 'transfer') btn.className = spanAll + 'whitespace-nowrap justify-center px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-purple-600 text-white shadow';
+                    else btn.className = spanAll + 'whitespace-nowrap justify-center px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-blue-600 text-white shadow';
                 } else {
-                    btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-slate-800';
+                    btn.className = spanAll + 'whitespace-nowrap justify-center px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-slate-800';
                 }
             });
             filterReportData();
@@ -6136,9 +6703,15 @@ function printMaintenanceA4(data, items, existingWindow = null) {
         }
 
         async function deleteRequisition(docId) {
+            if (typeof requireIdxPermission === 'function' && !requireIdxPermission('canDelete', 'ลบประวัติใบเบิก')) return;
             if (confirm("⚠️ คุณแน่ใจหรือไม่ว่าต้องการลบประวัติใบเบิกนี้?")) {
                 try {
                     await db.collection('requisitions').doc(docId).delete();
+                    FinlightAuditKernel.record({
+                        sourceFile: 'index.html', menu: 'รายงานใบเบิก (หน้าร้าน)', windowName: 'ตารางใบเบิก', buttonName: '🗑️ ลบ',
+                        actionType: 'DELETE', collectionName: 'requisitions', docId: docId, docNo: docId,
+                        summary: `ลบประวัติใบเบิกจากหน้า index.html (${docId})`
+                    });
                     alert("✅ ลบประวัติใบเบิกเรียบร้อยแล้ว");
                     loadReportData();
                 } catch (err) {
@@ -6265,10 +6838,11 @@ function printMaintenanceA4(data, items, existingWindow = null) {
                         address: address,
                         updatedAt: firebase.firestore.FieldValue.serverTimestamp()
                     });
+                    FinlightAuditKernel.record({ sourceFile: 'index.html', menu: 'พนักงาน (หน้าร้าน)', windowName: 'แก้ไขพนักงาน', buttonName: 'บันทึกการแก้ไข', actionType: 'UPDATE', collectionName: 'staff', docId: id, docNo: name, summary: `แก้ไขพนักงาน ${name} (${role})` });
                     alert('✅ อัพเดทข้อมูลพนักงานสำเร็จ!');
                 } else {
                     // เพิ่มพนักงานใหม่
-                    await db.collection('staff').add({
+                    const sAdd = await db.collection('staff').add({
                         name: name,
                         role: role,
                         phone: phone,
@@ -6276,6 +6850,7 @@ function printMaintenanceA4(data, items, existingWindow = null) {
                         address: address,
                         createdAt: firebase.firestore.FieldValue.serverTimestamp()
                     });
+                    FinlightAuditKernel.record({ sourceFile: 'index.html', menu: 'พนักงาน (หน้าร้าน)', windowName: 'เพิ่มพนักงาน', buttonName: 'เพิ่มพนักงาน', actionType: 'CREATE', collectionName: 'staff', docId: sAdd.id, docNo: name, summary: `เพิ่มพนักงาน ${name} (${role})` });
                     alert('✅ เพิ่มพนักงานสำเร็จ!');
                 }
                 
@@ -6294,6 +6869,10 @@ function printMaintenanceA4(data, items, existingWindow = null) {
         }
 
         function editStaff(id, name, role, phone, lineId, address) {
+            if (typeof isIdxSuperAdmin === 'function' && !isIdxSuperAdmin()) {
+                alert('⛔ สิทธิ์ไม่อนุมัติ: การแก้ไขข้อมูลพนักงานจำกัดเฉพาะตำแหน่ง "แอดมิน (Admin)" เท่านั้นค่ะ');
+                return;
+            }
             // นำข้อมูลลงฟอร์ม
             document.getElementById('editStaffId').value = id;
             document.getElementById('newStaffName').value = name;
@@ -6321,9 +6900,14 @@ function printMaintenanceA4(data, items, existingWindow = null) {
         }
 
         async function deleteStaff(id) {
+            if (typeof isIdxSuperAdmin === 'function' && !isIdxSuperAdmin()) {
+                alert('⛔ สิทธิ์ไม่อนุมัติ: การลบข้อมูลพนักงานจำกัดเฉพาะตำแหน่ง "แอดมิน (Admin)" เท่านั้นค่ะ');
+                return;
+            }
             if(confirm('⚠️ คุณแน่ใจหรือไม่ว่าต้องการลบพนักงานคนนี้? (การลบจะไม่ส่งผลต่อประวัติที่เบิกไปแล้ว)')) {
                 try {
                     await db.collection('staff').doc(id).delete();
+                    FinlightAuditKernel.record({ sourceFile: 'index.html', menu: 'พนักงาน (หน้าร้าน)', windowName: 'ตารางพนักงาน', buttonName: 'ลบ', actionType: 'DELETE', collectionName: 'staff', docId: id, docNo: id, summary: `ลบพนักงานจากหน้าร้าน (${id})` });
                     loadStaffData(); // รีเฟรชตาราง
                 } catch (error) {
                     console.error("Error deleting staff: ", error);
@@ -6768,6 +7352,10 @@ function printMaintenanceA4(data, items, existingWindow = null) {
 
         async function saveProduct(event) {
             event.preventDefault();
+            const _invIdCheck = document.getElementById('invProductId')?.value;
+            if (typeof requireIdxPermission === 'function') {
+                if (_invIdCheck ? !requireIdxPermission('canEdit', 'แก้ไขข้อมูลสินค้า') : !requireIdxPermission('canAdd', 'เพิ่มสินค้าใหม่')) return;
+            }
             
             const btnText = document.getElementById('invBtnText');
             const spinner = document.getElementById('invSpinner');
@@ -6805,8 +7393,42 @@ function printMaintenanceA4(data, items, existingWindow = null) {
 
             try {
                 if (id) {
-                    // กรณีแก้ไข
+                    const cachedOld = (window.cachedIndexInventory || []).find(p => (p._id || p.id) === id);
+                    let oldStock = 0;
+                    if (cachedOld) {
+                        oldStock = parseFloat(cachedOld.stock) || 0;
+                    } else {
+                        const oldDoc = await db.collection('inventory').doc(id).get();
+                        oldStock = oldDoc.exists ? (parseFloat(oldDoc.data().stock) || 0) : 0;
+                    }
+                    const diffStock = Number((productData.stock - oldStock).toFixed(4));
                     await db.collection('inventory').doc(id).update(productData);
+                    if (diffStock !== 0) {
+                        await db.collection('stock_card').add({
+                            timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+                            docDate: FinlightAuditKernel._getTodayYmd(),
+                            docNo: 'IDX-ADJ-' + Date.now().toString().slice(-6),
+                            sku: sku,
+                            name: productData.name,
+                            category: productData.category || 'ทั่วไป',
+                            price: productData.priceRetail || 0,
+                            cost: productData.cost || 0,
+                            type: diffStock > 0 ? 'รับเข้า / เพิ่มสต๊อก' : 'ปรับลดยอดสต๊อก',
+                            changeQty: diffStock,
+                            balanceQty: productData.stock,
+                            balanceVal: productData.stock * (productData.cost || 0),
+                            operator: FinlightAuditKernel._getOperator(),
+                            source: 'index.html',
+                            site: 'ICE Finlight & ICE Prosound Warehouse 01 (สำนักงานใหญ่)',
+                            note: 'ปรับปรุงยอดจากหน้าคลังสินค้าหน้าร้าน (index.html)'
+                        });
+                    }
+                    FinlightAuditKernel.record({
+                        sourceFile: 'index.html', menu: 'คลังสินค้า (หน้าร้าน)', windowName: 'แก้ไขข้อมูลสินค้า', buttonName: 'อัปเดตข้อมูล',
+                        actionType: diffStock !== 0 ? 'STOCK_ADJUST' : 'UPDATE', collectionName: 'inventory', docId: id, docNo: sku || id,
+                        summary: `แก้ไขสินค้าหน้าร้าน ${productData.name} (${sku}) | คงเหลือ ${oldStock} -> ${productData.stock}`,
+                        beforeData: { sku, stock: oldStock }, afterData: { sku, stock: productData.stock }
+                    });
                     alert('✅ อัปเดตข้อมูลสินค้าเรียบร้อยแล้ว');
                 } else {
                     // กรณีเพิ่มใหม่ (เช็ค SKU ซ้ำจากแคชก่อนแล้วค่อยตรวจ Firestore)
@@ -6824,7 +7446,33 @@ function printMaintenanceA4(data, items, existingWindow = null) {
                     }
                     
                     productData.createdAt = firebase.firestore.FieldValue.serverTimestamp();
-                    await db.collection('inventory').add(productData);
+                    const addedInv = await db.collection('inventory').add(productData);
+                    if (productData.stock > 0) {
+                        await db.collection('stock_card').add({
+                            timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+                            docDate: FinlightAuditKernel._getTodayYmd(),
+                            docNo: 'IDX-NEW-' + Date.now().toString().slice(-6),
+                            sku: sku,
+                            name: productData.name,
+                            category: productData.category || 'ทั่วไป',
+                            price: productData.priceRetail || 0,
+                            cost: productData.cost || 0,
+                            type: 'รับเข้าคลังใหม่',
+                            changeQty: productData.stock,
+                            balanceQty: productData.stock,
+                            balanceVal: productData.stock * (productData.cost || 0),
+                            operator: FinlightAuditKernel._getOperator(),
+                            source: 'index.html',
+                            site: 'ICE Finlight & ICE Prosound Warehouse 01 (สำนักงานใหญ่)',
+                            note: 'เพิ่มสินค้าใหม่จากหน้าคลังสินค้าหน้าร้าน (index.html)'
+                        });
+                    }
+                    FinlightAuditKernel.record({
+                        sourceFile: 'index.html', menu: 'คลังสินค้า (หน้าร้าน)', windowName: 'เพิ่มสินค้าใหม่', buttonName: 'บันทึกข้อมูล',
+                        actionType: 'CREATE', collectionName: 'inventory', docId: addedInv.id, docNo: sku || addedInv.id,
+                        summary: `เพิ่มสินค้าใหม่จากหน้าร้าน ${productData.name} (${sku}) จำนวน ${productData.stock}`,
+                        afterData: { sku, name: productData.name, stock: productData.stock }
+                    });
                     alert('✅ เพิ่มสินค้าใหม่เข้าคลังเรียบร้อยแล้ว');
                 }
 
@@ -6841,6 +7489,7 @@ function printMaintenanceA4(data, items, existingWindow = null) {
         }
 
         async function editProduct(docId) {
+            if (typeof requireIdxPermission === 'function' && !requireIdxPermission('canEdit', 'แก้ไขข้อมูลสินค้า')) return;
             try {
                 let data = (window.cachedIndexInventory || []).find(p => (p._id || p.id) === docId);
                 if (!data) {
@@ -6882,9 +7531,17 @@ function printMaintenanceA4(data, items, existingWindow = null) {
         }
 
         async function deleteProduct(docId) {
+            if (typeof requireIdxPermission === 'function' && !requireIdxPermission('canDelete', 'ลบข้อมูลสินค้า')) return;
             if (confirm("⚠️ คุณแน่ใจหรือไม่ว่าต้องการลบสินค้านี้?\n\nการลบจะไม่สามารถกู้ข้อมูลกลับมาได้!")) {
                 try {
+                    const targetP = (window.cachedIndexInventory || []).find(p => (p._id || p.id) === docId) || {};
                     await db.collection('inventory').doc(docId).delete();
+                    FinlightAuditKernel.record({
+                        sourceFile: 'index.html', menu: 'คลังสินค้า (หน้าร้าน)', windowName: 'ตารางสินค้าหน้าร้าน', buttonName: 'ลบสินค้า',
+                        actionType: 'DELETE', collectionName: 'inventory', docId: docId, docNo: targetP.sku || docId,
+                        summary: `ลบสินค้าจากหน้าร้าน ${targetP.name || docId} (${targetP.sku || '-'}) | สต๊อกเดิม ${targetP.stock || 0}`,
+                        beforeData: { sku: targetP.sku, name: targetP.name, stock: targetP.stock || 0 }
+                    });
                     alert("✅ ลบสินค้าเรียบร้อยแล้ว");
                     loadInventoryData(); // รีเฟรชตาราง
                 } catch (error) {
@@ -7043,15 +7700,90 @@ function printMaintenanceA4(data, items, existingWindow = null) {
             else closeIdxTableExpressPanel();
         }
         function handleIdxSearchFocus() {
-            const q = (document.getElementById('invSearchInput')?.value || '').trim();
-            if (q.length > 0) openIdxTableExpressPanel();
+            // Keep main inventory table cleanly visible without auto-covering filters; user can toggle '🔎 เทียบ' on demand
+            const panel = document.getElementById('idxTableExpressPanel');
+            if (panel && !panel.classList.contains('hidden')) renderIdxTableExpressPanel();
         }
         function handleIdxSearchInput() {
-            const q = (document.getElementById('invSearchInput')?.value || '').trim();
             idxTableExpressState.selectedIndex = 0;
-            if (q.length > 0) openIdxTableExpressPanel();
-            else renderIdxTableExpressPanel();
+            const panel = document.getElementById('idxTableExpressPanel');
+            if (panel && !panel.classList.contains('hidden')) renderIdxTableExpressPanel();
         }
+
+        // 🔎 Quick Global Product Search on Home Store Section (index.html)
+        let storeQuickMatches = [];
+        let storeQuickActiveIdx = 0;
+        function closeStoreQuickProductDropdown() {
+            document.getElementById('storeQuickProductDropdown')?.classList.add('hidden');
+        }
+        function clearStoreQuickProductSearch() {
+            const inp = document.getElementById('storeQuickProductSearch');
+            if (inp) inp.value = '';
+            document.getElementById('btnClearStoreQuickSearch')?.classList.add('hidden');
+            closeStoreQuickProductDropdown();
+        }
+        function handleStoreQuickProductSearch(rawVal) {
+            const dd = document.getElementById('storeQuickProductDropdown');
+            const listEl = document.getElementById('storeQuickProductList');
+            const cntEl = document.getElementById('storeQuickMatchCount');
+            const clrBtn = document.getElementById('btnClearStoreQuickSearch');
+            const q = String(rawVal || '').trim().toLowerCase();
+            if (clrBtn) clrBtn.classList.toggle('hidden', !q);
+            if (!dd || !listEl) return;
+            if (!q) { dd.classList.add('hidden'); return; }
+            const pool = Array.isArray(window.cachedIndexInventory) && window.cachedIndexInventory.length > 0
+                ? window.cachedIndexInventory
+                : (typeof inventoryData !== 'undefined' && Array.isArray(inventoryData) ? inventoryData : []);
+            const pref = [], cont = [];
+            pool.forEach(it => {
+                const sku = (it.sku || '').toLowerCase();
+                const name = (it.name || '').toLowerCase();
+                const cat = (it.category || '').toLowerCase();
+                if (sku.startsWith(q) || name.startsWith(q)) pref.push(it);
+                else if (sku.includes(q) || name.includes(q) || cat.includes(q)) cont.push(it);
+            });
+            storeQuickMatches = [...pref, ...cont].slice(0, 50);
+            storeQuickActiveIdx = 0;
+            if (cntEl) cntEl.textContent = String(storeQuickMatches.length);
+            if (storeQuickMatches.length === 0) {
+                listEl.innerHTML = `<div class="p-4 text-center text-slate-400 text-xs">ไม่พบสินค้าที่ตรงกับ "${escapeHtml(rawVal)}" ค่ะ</div>`;
+                dd.classList.remove('hidden');
+                return;
+            }
+            listEl.innerHTML = storeQuickMatches.map((it, idx) => {
+                const stk = parseFloat(it.stock) || 0;
+                const safeNameJs = String(it.name || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                return `<div onclick="pickStoreQuickProduct('${safeNameJs}')" class="px-3.5 py-2.5 flex items-center justify-between gap-3 cursor-pointer transition text-xs ${idx === storeQuickActiveIdx ? 'bg-blue-600/30 text-white' : 'hover:bg-slate-800/80 text-slate-200'}">
+                    <div class="min-w-0 flex-1">
+                        <div class="font-bold text-white truncate"><span class="font-mono text-cyan-300 mr-2">${escapeHtml(it.sku || '-')}</span>${escapeHtml(it.name || '-')}</div>
+                        <div class="text-[11px] text-slate-400 truncate">${escapeHtml(it.category || 'ทั่วไป')} • ล็อก: ${escapeHtml(it.location || it.binLocation || '-')}</div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0 whitespace-nowrap">
+                        <span class="font-mono font-bold ${stk > 0 ? 'text-emerald-400' : 'text-rose-400'}">คงเหลือ ${stk.toLocaleString()} ${escapeHtml(it.unit || 'ชิ้น')}</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px]">➕ เบิก</span>
+                    </div>
+                </div>`;
+            }).join('');
+            dd.classList.remove('hidden');
+        }
+        function pickStoreQuickProduct(itemName) {
+            if (typeof addToCart === 'function') addToCart(itemName);
+            closeStoreQuickProductDropdown();
+        }
+        function handleStoreQuickProductKey(ev) {
+            const dd = document.getElementById('storeQuickProductDropdown');
+            if (!dd || dd.classList.contains('hidden')) return;
+            if (ev.key === 'Escape') { ev.preventDefault(); closeStoreQuickProductDropdown(); }
+            else if (ev.key === 'Enter' && storeQuickMatches.length > 0) {
+                ev.preventDefault();
+                pickStoreQuickProduct(storeQuickMatches[storeQuickActiveIdx]?.name || storeQuickMatches[0].name);
+            }
+        }
+        if (typeof document !== 'undefined') document.addEventListener('click', function(ev) {
+            const wrap = document.getElementById('storeQuickSearchWrap');
+            const dd = document.getElementById('storeQuickProductDropdown');
+            if (wrap && dd && !dd.classList.contains('hidden') && !wrap.contains(ev.target)) closeStoreQuickProductDropdown();
+        });
         function selectIdxTableExpressRow(idx, scroll = false) {
             const items = idxTableExpressState.items || [];
             if (idx < 0 || idx >= items.length) return;
@@ -7195,7 +7927,7 @@ function printMaintenanceA4(data, items, existingWindow = null) {
                     cachedUnits = defaultUnits.map((uName, idx) => ({ name: uName, order: idx + 1 }));
                 } else {
                     const rawUnits = snapshot.docs.map(doc => ({ _id: doc.id, ...doc.data() }));
-                    // [LILIN DEDUPLICATION] : กรองหน่วยนับที่ซ้ำซ้อนออก ป้องกันแสดงซ้ำ
+                    // [DEDUPLICATION ENGINE] : กรองหน่วยนับที่ซ้ำซ้อนออก ป้องกันแสดงซ้ำ
                     const seenUnits = new Set();
                     cachedUnits = [];
                     rawUnits.forEach(u => {
@@ -7619,6 +8351,66 @@ function printMaintenanceA4(data, items, existingWindow = null) {
             'เซลล์': { canAdd: true, canEdit: false, canDelete: false, canPrint: true, canIssue: true, canReturn: false, canTransfer: false, canManageDb: false }
         };
 
+        const IDX_PERM_LABELS = {
+            canAdd: '➕ 4.1 เพิ่มข้อมูล', canEdit: '✏️ 4.2 แก้ไขข้อมูล', canDelete: '🗑️ 4.3 ลบข้อมูล',
+            canPrint: '🖨️ 4.4 พิมพ์ / PDF', canIssue: '📤 4.5 เบิกยืม / ออกเอกสาร',
+            canReturn: '📥 4.6 รับคืน / เอกสารคืน', canTransfer: '🚚 4.7 โอนย้าย / เอกสารย้าย',
+            canManageDb: '🗄️ 4.8 ฐานข้อมูล / รายงาน'
+        };
+        function getIdxAuthUser() {
+            try {
+                const raw = localStorage.getItem(INDEX_AUTH_KEY) || sessionStorage.getItem(INDEX_AUTH_KEY);
+                return raw ? JSON.parse(raw) : null;
+            } catch (e) { return null; }
+        }
+        function isIdxSuperAdmin(userObj) {
+            const u = userObj || getIdxAuthUser();
+            if (!u) return false;
+            const r = String(u.role || '').trim();
+            return r === 'แอดมิน' || r.toLowerCase() === 'admin' || r.includes('แอดมิน');
+        }
+        function hasIdxPermission(permKey, userObj) {
+            const u = userObj || getIdxAuthUser();
+            if (!u) return false;
+            if (isIdxSuperAdmin(u)) return true;
+            const roleStr = u.role || 'พนักงาน';
+            const preset = ROLE_PERMISSIONS_PRESETS[roleStr] || ROLE_PERMISSIONS_PRESETS['พนักงาน'] || {};
+            const perms = (u.permissions && Object.keys(u.permissions).length > 0) ? { ...preset, ...u.permissions } : preset;
+            return !!perms[permKey];
+        }
+        function requireIdxPermission(permKey, actionLabel = 'ดำเนินการนี้') {
+            const u = getIdxAuthUser();
+            if (!u) { alert('⚠️ กรุณาเข้าสู่ระบบก่อนดำเนินการค่ะ'); return false; }
+            if (hasIdxPermission(permKey, u)) return true;
+            alert(`⛔ สิทธิ์ไม่อนุมัติ: บัญชี "${u.name || u.code || 'ผู้ใช้งาน'}" ไม่มีสิทธิ์ "${actionLabel}"\n(สิทธิ์ ${IDX_PERM_LABELS[permKey] || permKey} ถูกปิดไว้)`);
+            return false;
+        }
+        let _idxPermUnsub = null;
+        function startIdxRealtimePermSync(user) {
+            try {
+                if (_idxPermUnsub) { _idxPermUnsub(); _idxPermUnsub = null; }
+                if (!user || !user.id || typeof db === 'undefined' || db.__isOfflineStub) return;
+                _idxPermUnsub = db.collection('staff').doc(user.id).onSnapshot((doc) => {
+                    try {
+                        if (!doc.exists) {
+                            localStorage.removeItem(INDEX_AUTH_KEY);
+                            sessionStorage.removeItem(INDEX_AUTH_KEY);
+                            alert('⚠️ บัญชีผู้ใช้งานนี้ถูกลบออกจากระบบแล้ว');
+                            if (typeof updateIndexAuthUI === 'function') updateIndexAuthUI(null);
+                            return;
+                        }
+                        const live = doc.data() || {};
+                        const cur = getIdxAuthUser();
+                        if (!cur) return;
+                        const updated = { ...cur, code: live.code || cur.code, name: live.name || cur.name, role: live.role || cur.role, permissions: live.permissions || {} };
+                        const payload = JSON.stringify(updated);
+                        if (localStorage.getItem(INDEX_AUTH_KEY)) localStorage.setItem(INDEX_AUTH_KEY, payload);
+                        else if (sessionStorage.getItem(INDEX_AUTH_KEY)) sessionStorage.setItem(INDEX_AUTH_KEY, payload);
+                    } catch (e) {}
+                }, () => {});
+            } catch (err) {}
+        }
+
         function toggleIdxLoginPassword() {
             const pwdInput = document.getElementById('idxLoginPassword');
             const icon = document.getElementById('idxLoginPwdIcon');
@@ -7668,7 +8460,8 @@ function printMaintenanceA4(data, items, existingWindow = null) {
                     techPin.value = user.password;
                 }
 
-                // 🔒 RBAC Guard for Add Product button in Index
+                // 🔒 RBAC Guard for Add Product button in Index & Real-time Permission Sync
+                if (typeof startIdxRealtimePermSync === 'function') startIdxRealtimePermSync(user);
                 const addProdBtn = document.getElementById('idxBtnAddProduct');
                 if (addProdBtn) {
                     const roleStr = user.role || 'พนักงาน';
@@ -7871,8 +8664,51 @@ function printMaintenanceA4(data, items, existingWindow = null) {
             'รายการเวที': '🎭',
             'รายการเมการูฟ': '⛺',
             'เอฟเฟกต์ (พัดลม/สโมค/ดรายไอซ์)': '💨',
-            'LED (จอภาพ/โปรเจคเตอร์)': '🖥️'
+            'LED (จอภาพ/โปรเจคเตอร์)': '🖥️',
+            'ไฟเลเซอร์': '⚡',
+            'สายไฟ+สายสัญญาณ': '🔌',
+            'เพาเวอร์แอมป์+เพาเวอร์มิกซ์': '🔋',
+            'มิกซ์+สเตจบล๊อก+คอนโทรล': '🎚️',
+            'อุปกรณ์แขวนลำโพง': '🗄️',
+            'อุปกรณ์ทรัส': '⛩️',
+            'ชุดทรัส และอุปกรณ์': '⛩️',
+            'รอกไฟฟ้า+ตัวควบคุม': '⛓️',
+            'อุปกรณ์นั่งร้านลิ่มล็อค': '🪜',
+            'อุปกรณ์รูฟเวที': '⛺',
+            'อุปกรณ์เวที (แผ่นพื้น)': '🎭',
+            'อุปกรณ์เวที (60-80 cm.)': '🎭',
+            'อุปกรณ์เวที (80-140cm.)': '🎭',
+            'อุปกรณ์เวที (120-180cm.)': '🎭',
+            'เครื่องสโมค': '💨',
+            'เครื่องพ่น CO2': '💨',
+            'เครื่องพ่นน้ำ': '💦',
+            'ตู้โหลด': '⚡',
+            'แคล้ม': '🔩'
         };
+
+        function getIndexCategoryCount(catName) {
+            const list = Array.isArray(window.cachedIndexInventory) ? window.cachedIndexInventory : [];
+            const target = String(catName || '').trim();
+            if (!target || list.length === 0) return null;
+            return list.filter(p => String(p.category || '').trim() === target).length;
+        }
+
+        function updateIndexCategoryCountBadges() {
+            const list = Array.isArray(window.cachedIndexInventory) ? window.cachedIndexInventory : [];
+            if (list.length === 0) return;
+            document.querySelectorAll('.idx-cat-count-badge[data-cat-count]').forEach(el => {
+                const nm = el.getAttribute('data-cat-count') || '';
+                const cnt = getIndexCategoryCount(nm);
+                if (cnt !== null) {
+                    el.textContent = `${cnt} ชนิด`;
+                    el.classList.remove('hidden');
+                    el.classList.toggle('text-emerald-300', cnt > 0);
+                    el.classList.toggle('border-emerald-500/40', cnt > 0);
+                    el.classList.toggle('text-amber-300', cnt === 0);
+                    el.classList.toggle('border-amber-500/40', cnt === 0);
+                }
+            });
+        }
 
         function initRealtimeCategorySync() {
             const gridContainer = document.getElementById('categoryGridContainer');
@@ -7890,7 +8726,7 @@ function printMaintenanceA4(data, items, existingWindow = null) {
                     cats.push({ id: doc.id, ...data });
                 });
 
-                // [LILIN DEDUPLICATION] : กรองชื่อหมวดหมู่ที่ซ้ำกันออก ให้แสดงเพียง 1 การ์ดต่อ 1 หมวดหมู่
+                // [DEDUPLICATION ENGINE] : กรองชื่อหมวดหมู่ที่ซ้ำกันออก ให้แสดงเพียง 1 การ์ดต่อ 1 หมวดหมู่
                 const seen = new Set();
                 const uniqueCats = [];
                 cats.forEach(c => {
@@ -7920,17 +8756,24 @@ function printMaintenanceA4(data, items, existingWindow = null) {
                     if (!catName) return;
                     const icon = (categoryData[catName] && categoryData[catName].icon) ? categoryData[catName].icon : (defaultCategoryIcons[catName] || c.icon || '📦');
                     const safeName = catName.replace(/'/g, "\\'");
+                    const cnt = getIndexCategoryCount(catName);
+                    const badgeTxt = cnt !== null ? `${cnt} ชนิด` : '';
+                    const badgeCls = cnt === 0 ? 'text-amber-300 border-amber-500/40' : 'text-emerald-300 border-emerald-500/40';
                     
                     html += `
-                        <div class="glass-panel p-2 sm:p-4 rounded-lg hover:border-blue-500 transition cursor-pointer flex flex-col sm:flex-row items-center justify-center sm:justify-start px-2.5 sm:px-3 space-y-1.5 sm:space-y-0 sm:space-x-2.5 group text-center sm:text-left min-h-[72px] sm:min-h-[78px]" onclick="openModal('${safeName}')">
-                            <div class="text-4xl shrink-0 group-hover:scale-110 transition">${icon}</div>
-                            <h2 class="text-xs sm:text-sm font-bold text-blue-300 break-words leading-tight line-clamp-2">${formatCategoryDisplayName(catName)}</h2>
+                        <div class="glass-panel p-2.5 sm:p-3.5 rounded-lg hover:border-blue-500 transition cursor-pointer flex flex-col sm:flex-row items-center justify-center sm:justify-between px-2.5 sm:px-3 gap-1.5 sm:gap-2 group text-center sm:text-left min-h-[76px]" onclick="openModal('${safeName}')">
+                            <div class="flex flex-col sm:flex-row items-center gap-1.5 sm:gap-2.5 min-w-0">
+                                <div class="text-3xl sm:text-4xl shrink-0 group-hover:scale-110 transition">${icon}</div>
+                                <h2 class="text-xs sm:text-sm font-bold text-blue-300 break-words leading-tight line-clamp-2">${formatCategoryDisplayName(catName)}</h2>
+                            </div>
+                            <span class="idx-cat-count-badge text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-900/80 border shrink-0 whitespace-nowrap ${badgeCls} ${cnt === null ? 'hidden' : ''}" data-cat-count="${escapeHtml(catName)}">${badgeTxt}</span>
                         </div>
                     `;
                 });
 
                 if (html) {
                     gridContainer.innerHTML = html;
+                    updateIndexCategoryCountBadges();
                     console.log(`✅ Synced ${cats.length} categories from Firestore successfully!`);
                 }
             }, err => {
@@ -7954,6 +8797,7 @@ function printMaintenanceA4(data, items, existingWindow = null) {
                     window.cachedIndexInventory = idbInv;
                     const invSec = document.getElementById('inventorySection');
                     if (invSec && !invSec.classList.contains('hidden')) renderIdxInventoryRows(idbInv);
+                    if (typeof updateIndexCategoryCountBadges === 'function') updateIndexCategoryCountBadges();
                     if (typeof updateCartUI === 'function') updateCartUI();
                 }
                 if (Array.isArray(idbUnits) && idbUnits.length > 0 && (!cachedUnits || cachedUnits.length === 0)) {
@@ -8011,6 +8855,7 @@ function printMaintenanceA4(data, items, existingWindow = null) {
                     FinlightIdxIDB.set('inv', nextInv.map(x => ({ ...x, createdAt: null, updatedAt: null })));
                     const invSec = document.getElementById('inventorySection');
                     if (invSec && !invSec.classList.contains('hidden')) renderIdxInventoryRows(window.cachedIndexInventory);
+                    if (typeof updateIndexCategoryCountBadges === 'function') updateIndexCategoryCountBadges();
                     if (typeof updateCartUI === 'function') updateCartUI();
                 }
             } catch (e) {
@@ -8085,6 +8930,7 @@ function printMaintenanceA4(data, items, existingWindow = null) {
                         clearTimeout(_idxInvRefreshTimer);
                         _idxInvRefreshTimer = setTimeout(() => renderIdxInventoryRows(window.cachedIndexInventory), 80);
                     }
+                    if (typeof updateIndexCategoryCountBadges === 'function') updateIndexCategoryCountBadges();
                     if (typeof updateCartUI === 'function') updateCartUI();
                     if (typeof renderIdxTableExpressPanel === 'function' && !document.getElementById('idxTableExpressPanel')?.classList.contains('hidden')) renderIdxTableExpressPanel();
                 }, err => console.warn('Index realtime inventory warn:', err)));
@@ -8110,22 +8956,32 @@ function printMaintenanceA4(data, items, existingWindow = null) {
 
 
         // ========================================================
-        // [LILIN'S UNIVERSAL RESILIENT PRINT STUDIO ENGINE + UNIFIED BILL STANDARD]
+        // [UNIVERSAL RESILIENT PRINT STUDIO ENGINE + UNIFIED BILL STANDARD]
         // ========================================================
+        const ICE_MASTER_PHONE_DISPLAY = '095 761 4224';
+        const ICE_MASTER_LOGO_DATA_URI = 'data:image/jpeg;base64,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アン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';
         const FINLIGHT_MASTER_BILL_STD_CSS = `
             @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&display=swap');
-            #resilientPrintContent, #resilientPrintContent .container, #resilientPrintContent .header-wrapper, #resilientPrintContent .info-box, #resilientPrintContent .signatures, #resilientPrintContent .sig-section, #resilientPrintContent .sig-box, #resilientPrintContent .sign-box, #resilientPrintContent table, #resilientPrintContent th, #resilientPrintContent td { font-family: 'Sarabun', sans-serif !important; box-sizing: border-box; }
-            #resilientPrintContent .header-wrapper, #resilientPrintContent .header { padding-bottom: 12px !important; margin-bottom: 14px !important; }
-            #resilientPrintContent .company-name, #resilientPrintContent .header .title { font-family: 'Sarabun', sans-serif !important; font-size: 24px !important; font-weight: 800 !important; color: #0f172a !important; margin: 0 !important; line-height: 1.25 !important; letter-spacing: 0 !important; }
-            #resilientPrintContent .company-subtitle, #resilientPrintContent .header .subtitle { font-family: 'Sarabun', sans-serif !important; font-size: 12px !important; font-weight: 500 !important; color: #475569 !important; margin-top: 3px !important; }
-            #resilientPrintContent .doc-badge { font-family: 'Sarabun', sans-serif !important; font-size: 18px !important; font-weight: 700 !important; padding: 5px 16px !important; border-radius: 6px !important; line-height: 1.3 !important; }
-            #resilientPrintContent .doc-badge-en { font-family: 'Sarabun', sans-serif !important; font-size: 11px !important; font-weight: 600 !important; letter-spacing: 0.8px !important; margin-top: 4px !important; }
-            #resilientPrintContent .info-box { border: 1px solid #cbd5e1 !important; border-radius: 6px !important; background-color: #f8fafc !important; padding: 10px 14px !important; margin-bottom: 16px !important; }
-            #resilientPrintContent .info-grid { display: flex !important; justify-content: space-between !important; gap: 16px !important; font-size: 13px !important; line-height: 1.55 !important; }
+            #resilientPrintContent, #resilientPrintContent .container, #resilientPrintContent .header-wrapper, #resilientPrintContent .info-box, #resilientPrintContent .signatures, #resilientPrintContent .sig-section, #resilientPrintContent .sig-box, #resilientPrintContent .sign-box, #resilientPrintContent table, #resilientPrintContent th, #resilientPrintContent td, body.finlight-bill-std { font-family: 'Sarabun', sans-serif !important; box-sizing: border-box; }
+            #resilientPrintContent .ice-doc-logo-img, body.finlight-bill-std .ice-doc-logo-img { width: 42px !important; height: 42px !important; border-radius: 50% !important; object-fit: cover !important; flex-shrink: 0 !important; border: 1.5px solid #cbd5e1 !important; background: #000000 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; display: block !important; }
+            #resilientPrintContent .ice-company-flex, body.finlight-bill-std .ice-company-flex { display: flex !important; align-items: center !important; gap: 10px !important; min-width: 0 !important; }
+            #resilientPrintContent .ice-doc-master-footer, body.finlight-bill-std .ice-doc-master-footer { margin-top: 12px !important; padding-top: 5px !important; border-top: 1px solid #cbd5e1 !important; display: flex !important; justify-content: space-between !important; align-items: center !important; gap: 10px !important; font-family: 'Sarabun', sans-serif !important; font-size: 10px !important; color: #334155 !important; width: 100% !important; page-break-inside: avoid !important; }
+            #resilientPrintContent .ice-doc-footer-right, body.finlight-bill-std .ice-doc-footer-right { text-align: right !important; white-space: nowrap !important; font-weight: 600 !important; color: #1e293b !important; margin-left: auto !important; }
+            @media print { #resilientPrintContent .ice-doc-master-footer, body.finlight-bill-std .ice-doc-master-footer { display: none !important; } }
+            #resilientPrintContent .header-wrapper, #resilientPrintContent .header { display: flex !important; justify-content: space-between !important; align-items: flex-start !important; flex-wrap: nowrap !important; gap: 8px !important; padding-bottom: 10px !important; margin-bottom: 12px !important; width: 100% !important; }
+            #resilientPrintContent .company-block, body.finlight-bill-std .company-block { display: flex !important; align-items: center !important; gap: 8px !important; min-width: 0 !important; flex: 1 1 auto !important; }
+            #resilientPrintContent .company-name, #resilientPrintContent .header .title, body.finlight-bill-std .company-name { font-family: 'Sarabun', sans-serif !important; font-size: 16.5px !important; font-weight: 800 !important; color: #0f172a !important; margin: 0 !important; line-height: 1.25 !important; letter-spacing: 0 !important; white-space: nowrap !important; }
+            #resilientPrintContent .company-subtitle, #resilientPrintContent .header .subtitle, body.finlight-bill-std .company-subtitle { font-family: 'Sarabun', sans-serif !important; font-size: 10px !important; font-weight: 500 !important; color: #475569 !important; margin-top: 2px !important; }
+            #resilientPrintContent .doc-block, body.finlight-bill-std .doc-block { flex-shrink: 0 !important; text-align: right !important; white-space: nowrap !important; }
+            #resilientPrintContent .doc-badge, body.finlight-bill-std .doc-badge { font-family: 'Sarabun', sans-serif !important; font-size: 13px !important; font-weight: 700 !important; padding: 4px 10px !important; border-radius: 6px !important; line-height: 1.3 !important; white-space: nowrap !important; display: inline-block !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            #resilientPrintContent .doc-badge-en, body.finlight-bill-std .doc-badge-en { font-family: 'Sarabun', sans-serif !important; font-size: 9.5px !important; font-weight: 600 !important; letter-spacing: 0.5px !important; margin-top: 3px !important; white-space: nowrap !important; }
+            #resilientPrintContent table thead th, body.finlight-bill-std table thead th { white-space: nowrap !important; }
+            #resilientPrintContent .info-box { border: 1px solid #cbd5e1 !important; border-radius: 6px !important; background-color: #f8fafc !important; padding: 10px 14px !important; margin-bottom: 14px !important; }
+            #resilientPrintContent .info-grid { display: flex !important; justify-content: space-between !important; gap: 14px !important; font-size: 13px !important; line-height: 1.5 !important; }
             #resilientPrintContent .info-col-left { width: 48% !important; text-align: left !important; }
             #resilientPrintContent .info-col-right { width: 52% !important; text-align: left !important; }
             #resilientPrintContent .info-row { display: flex !important; align-items: flex-start !important; margin-bottom: 3px !important; }
-            #resilientPrintContent .info-label { font-family: 'Sarabun', sans-serif !important; font-size: 13px !important; font-weight: 700 !important; width: 138px !important; min-width: 138px !important; flex-shrink: 0 !important; white-space: nowrap !important; color: #1e293b !important; }
+            #resilientPrintContent .info-label { font-family: 'Sarabun', sans-serif !important; font-size: 13px !important; font-weight: 700 !important; width: 114px !important; min-width: 114px !important; flex-shrink: 0 !important; white-space: nowrap !important; color: #1e293b !important; }
             #resilientPrintContent .info-val { font-family: 'Sarabun', sans-serif !important; font-size: 13px !important; font-weight: 500 !important; color: #0f172a !important; flex-grow: 1 !important; word-break: break-word !important; padding-left: 6px !important; }
             #resilientPrintContent .signatures, #resilientPrintContent .sig-section { display: flex !important; grid-template-columns: none !important; justify-content: space-between !important; align-items: stretch !important; gap: 14px !important; margin-top: 22px !important; text-align: center !important; page-break-inside: avoid !important; width: 100% !important; }
             #resilientPrintContent .sig-box, #resilientPrintContent .sign-box { flex: 1 1 0% !important; width: auto !important; min-width: 0 !important; border: 1px solid #cbd5e1 !important; border-radius: 8px !important; padding: 12px 10px !important; background-color: #f8fafc !important; text-align: center !important; display: flex !important; flex-direction: column !important; justify-content: flex-end !important; }
@@ -8135,12 +8991,256 @@ function printMaintenanceA4(data, items, existingWindow = null) {
             #resilientPrintContent .sig-date { font-family: 'Sarabun', sans-serif !important; font-size: 11.5px !important; font-weight: 500 !important; color: #475569 !important; margin: 4px 0 0 0 !important; white-space: nowrap !important; }
         `;
 
+        function buildIceMasterLogoImgNode(docRef, sizePx = 48) {
+            const img = docRef.createElement('img');
+            img.src = 'assets/ice-logo-new.jpg';
+            img.alt = 'ICE Prosound Logo';
+            img.className = 'ice-doc-logo-img';
+            img.style.cssText = `width:${sizePx}px;height:${sizePx}px;border-radius:50%;object-fit:cover;flex-shrink:0;border:1.5px solid #cbd5e1;background:#000000;-webkit-print-color-adjust:exact;print-color-adjust:exact;display:block;`;
+            img.setAttribute('onerror', "if(!this.dataset.fb){this.dataset.fb='1';this.src=(typeof ICE_MASTER_LOGO_DATA_URI!=='undefined'?ICE_MASTER_LOGO_DATA_URI:'');}");
+            return img;
+        }
+
+        function getIceActiveOperatorName() {
+            try {
+                const key = (typeof INDEX_AUTH_KEY !== 'undefined') ? INDEX_AUTH_KEY : 'icepro_auth_user';
+                const raw = localStorage.getItem(key) || sessionStorage.getItem(key);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && parsed.name && String(parsed.name).trim()) return String(parsed.name).trim();
+                }
+                const badgeEl = document.getElementById('idxUserSessionText');
+                if (badgeEl) {
+                    const tTitle = (badgeEl.title || '').trim();
+                    if (tTitle && !tTitle.includes('รอเข้าสู่ระบบ')) {
+                        const cleanTitle = tTitle.split('(')[0].trim();
+                        if (cleanTitle) return cleanTitle;
+                    }
+                    const txt = (badgeEl.innerText || badgeEl.textContent || '').replace(/^ผู้ใช้งาน:\s*/i, '').trim();
+                    if (txt && txt !== '-' && !txt.includes('รอเข้าสู่ระบบ')) return txt;
+                }
+            } catch (e) {}
+            return 'ผู้ใช้งานระบบ (รอเข้าสู่ระบบ)';
+        }
+
+        function formatIceAuditTimestamp(d = new Date()) {
+            const pad = n => String(n).padStart(2, '0');
+            return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())} น. • ${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear() + 543}`;
+        }
+
+        function isIceReportDoc(docTitle, root) {
+            const titleStr = String(docTitle || '');
+            const hdrEl = root ? (root.querySelector('.header-wrapper, .header') || root.firstElementChild) : null;
+            const combined = `${titleStr} ${hdrEl ? (hdrEl.textContent || '') : ''}`;
+            return /รายงาน|Stock Card|Inventory|Master List|Summary Report|สรุปภาพรวม|สรุปยอด|ฐานข้อมูลพนักงาน|ฐานข้อมูลลูกค้า/i.test(combined);
+        }
+
+        function updateIcePagePrintFooterRule(leftText, rightText) {
+            try {
+                let st = document.getElementById('iceDynamicPagePrintFooterStyle');
+                if (!st) {
+                    st = document.createElement('style');
+                    st.id = 'iceDynamicPagePrintFooterStyle';
+                    document.head.appendChild(st);
+                }
+                const escCss = s => String(s || '').replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\r?\n/g, ' ');
+                st.textContent = `@media print {
+                    @page {
+                        margin-bottom: 11.5mm !important;
+                        @bottom-left {
+                            content: "${escCss(leftText)}";
+                            font-family: 'Sarabun', sans-serif;
+                            font-size: 8.5pt;
+                            color: #475569;
+                            vertical-align: top;
+                            padding-top: 2.5pt;
+                            border-top: 0.5pt solid #cbd5e1;
+                        }
+                        @bottom-right {
+                            content: "${escCss(rightText)}";
+                            font-family: 'Sarabun', sans-serif;
+                            font-size: 8.5pt;
+                            font-weight: 600;
+                            color: #1e293b;
+                            vertical-align: top;
+                            padding-top: 2.5pt;
+                            border-top: 0.5pt solid #cbd5e1;
+                        }
+                    }
+                    #resilientPrintContent .ice-doc-master-footer { display: none !important; }
+                }`;
+            } catch (e) {}
+        }
+
+        function applyIceMasterDocBranding(root, docTitle = '') {
+            if (!root || root.querySelector('.sticker-sheet')) return;
+            const docRef = root.ownerDocument || document;
+            try {
+                const walker = docRef.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+                let tNode;
+                while ((tNode = walker.nextNode())) {
+                    if (tNode.nodeValue && /081-000-0000|081-xxx-xxxx/i.test(tNode.nodeValue)) {
+                        tNode.nodeValue = tNode.nodeValue.replace(/081-000-0000|081-xxx-xxxx/gi, ICE_MASTER_PHONE_DISPLAY);
+                    }
+                }
+            } catch (e) {}
+
+            root.querySelectorAll('[style*="Allerta Stencil"]').forEach(el => {
+                if ((el.textContent || '').trim().toUpperCase() === 'ICE') {
+                    const sz = (el.style.fontSize && parseInt(el.style.fontSize, 10) <= 24) ? 42 : 48;
+                    el.replaceWith(buildIceMasterLogoImgNode(docRef, sz));
+                }
+            });
+
+            root.querySelectorAll('.company-name').forEach(el => {
+                if (el.textContent && el.textContent.includes('💡')) {
+                    el.textContent = el.textContent.replace(/💡\s*/g, '');
+                }
+            });
+
+            let hdr = root.querySelector('.header-wrapper') || root.querySelector('.header') || Array.from(root.querySelectorAll('div')).find(d => (d.style.borderBottom || '').includes('solid') && d.querySelector('h1, h2, .company-name'));
+            if (!hdr) {
+                const bareH1 = root.querySelector('h1, h2, .title');
+                if (bareH1 && bareH1.parentElement) {
+                    const bareSub = (bareH1.nextElementSibling && bareH1.nextElementSibling.matches('.subtitle, .company-subtitle, p')) ? bareH1.nextElementSibling : null;
+                    hdr = docRef.createElement('div');
+                    hdr.className = 'header ice-company-flex';
+                    hdr.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:14px;padding-bottom:10px;margin-bottom:14px;border-bottom:2px solid #0f172a;';
+                    const textCol = docRef.createElement('div');
+                    textCol.style.cssText = 'text-align:left;min-width:0;';
+                    bareH1.parentElement.insertBefore(hdr, bareH1);
+                    textCol.appendChild(bareH1);
+                    if (bareSub) textCol.appendChild(bareSub);
+                    hdr.appendChild(buildIceMasterLogoImgNode(docRef, 48));
+                    hdr.appendChild(textCol);
+                } else {
+                    return;
+                }
+            }
+
+            if (!(hdr.textContent || '').includes(ICE_MASTER_PHONE_DISPLAY)) {
+                const subEl = hdr.querySelector('.company-subtitle, .subtitle');
+                if (subEl) {
+                    subEl.textContent = (subEl.textContent || '').trim() + ` | โทร: ${ICE_MASTER_PHONE_DISPLAY}`;
+                } else {
+                    const titleEl = hdr.querySelector('.doc-title, h1, h2, .company-name');
+                    if (titleEl && titleEl.parentElement) {
+                        const subDiv = docRef.createElement('div');
+                        subDiv.className = 'company-subtitle';
+                        subDiv.style.cssText = 'font-size:11.5px;color:#475569;margin-top:2px;';
+                        subDiv.textContent = `ศูนย์บริการและจำหน่ายระบบเสียง แสง สี เวที จอ LED และอุปกรณ์อีเวนต์ครบวงจร | โทร: ${ICE_MASTER_PHONE_DISPLAY}`;
+                        if (titleEl.classList.contains('company-name')) {
+                            titleEl.insertAdjacentElement('afterend', subDiv);
+                        } else {
+                            titleEl.parentElement.appendChild(subDiv);
+                        }
+                    }
+                }
+            }
+
+            if (!hdr.querySelector('.ice-doc-logo-img')) {
+                const isHalfSheet = !!root.querySelector('[style*="max-width:192mm"][style*="padding:5mm"]');
+                const logoImg = buildIceMasterLogoImgNode(docRef, isHalfSheet ? 42 : 48);
+                const cb = hdr.querySelector('.company-block');
+                if (cb) {
+                    const textWrap = docRef.createElement('div');
+                    textWrap.style.cssText = 'min-width:0;';
+                    while (cb.firstChild) textWrap.appendChild(cb.firstChild);
+                    cb.style.display = 'flex';
+                    cb.style.alignItems = 'center';
+                    cb.style.gap = '12px';
+                    cb.appendChild(logoImg);
+                    cb.appendChild(textWrap);
+                } else if (hdr.classList.contains('header-wrapper') && hdr.firstElementChild) {
+                    const leftEl = hdr.firstElementChild;
+                    const flexWrap = docRef.createElement('div');
+                    flexWrap.className = 'ice-company-flex';
+                    flexWrap.style.cssText = 'display:flex;align-items:center;gap:12px;min-width:0;';
+                    hdr.insertBefore(flexWrap, leftEl);
+                    flexWrap.appendChild(logoImg);
+                    flexWrap.appendChild(leftEl);
+                } else if (hdr.classList.contains('header')) {
+                    const metaEl = hdr.querySelector('.meta');
+                    const nonMetaChildren = Array.from(hdr.children).filter(c => c !== metaEl);
+                    if (!metaEl && nonMetaChildren.length >= 2 && nonMetaChildren[0].tagName === 'DIV' && nonMetaChildren[1].tagName === 'DIV') {
+                        const flexWrap = docRef.createElement('div');
+                        flexWrap.className = 'ice-company-flex';
+                        flexWrap.style.cssText = 'display:flex;align-items:center;gap:12px;min-width:0;';
+                        hdr.insertBefore(flexWrap, nonMetaChildren[0]);
+                        flexWrap.appendChild(logoImg);
+                        flexWrap.appendChild(nonMetaChildren[0]);
+                    } else {
+                        const textCol = docRef.createElement('div');
+                        textCol.style.cssText = 'text-align:left;min-width:0;';
+                        nonMetaChildren.forEach(c => textCol.appendChild(c));
+                        const flexRow = docRef.createElement('div');
+                        flexRow.className = 'ice-company-flex';
+                        flexRow.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:4px;';
+                        flexRow.appendChild(logoImg);
+                        flexRow.appendChild(textCol);
+                        if (metaEl) hdr.insertBefore(flexRow, metaEl);
+                        else hdr.appendChild(flexRow);
+                    }
+                } else if (hdr.firstElementChild) {
+                    const firstEl = hdr.firstElementChild;
+                    const flexWrap = docRef.createElement('div');
+                    flexWrap.className = 'ice-company-flex';
+                    flexWrap.style.cssText = 'display:flex;align-items:center;gap:12px;min-width:0;';
+                    hdr.insertBefore(flexWrap, firstEl);
+                    flexWrap.appendChild(logoImg);
+                    flexWrap.appendChild(firstEl);
+                }
+            }
+
+            // 🛡️ Standardize Bottom-Right Operator Audit Footer (Document vs Report + Time/Day/Month/Year)
+            const opName = getIceActiveOperatorName();
+            const tsStr = formatIceAuditTimestamp();
+            const isRep = isIceReportDoc(docTitle, root);
+            const auditVerb = isRep ? 'พิมพ์รายงานโดย' : 'จัดทำเอกสารโดย';
+            const leftFooterText = 'พิมพ์จากระบบ ICE Finlight & ICE Prosound';
+            const rightFooterText = `${auditVerb} ${opName} | ${tsStr}`;
+
+            let footerEl = root.querySelector('.ice-doc-master-footer');
+            if (!footerEl) {
+                const legacyFooter = root.querySelector('.footer');
+                if (legacyFooter && /ออกรายงานโดยระบบ/i.test(legacyFooter.textContent || '')) {
+                    legacyFooter.remove();
+                }
+                const targetWrap = root.querySelector('.container') || root;
+                footerEl = docRef.createElement('div');
+                footerEl.className = 'ice-doc-master-footer';
+                footerEl.style.cssText = 'margin-top:12px;padding-top:5px;border-top:1px solid #cbd5e1;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:10px;color:#334155;width:100%;';
+                const leftSpan = docRef.createElement('span');
+                leftSpan.className = 'ice-doc-footer-left';
+                leftSpan.textContent = leftFooterText;
+                const rightSpan = docRef.createElement('span');
+                rightSpan.className = 'ice-doc-footer-right';
+                rightSpan.style.cssText = 'text-align:right;white-space:nowrap;font-weight:600;color:#1e293b;margin-left:auto;';
+                rightSpan.textContent = rightFooterText;
+                footerEl.appendChild(leftSpan);
+                footerEl.appendChild(rightSpan);
+                targetWrap.appendChild(footerEl);
+            } else {
+                const rSpan = footerEl.querySelector('.ice-doc-footer-right');
+                if (rSpan) rSpan.textContent = rightFooterText;
+            }
+            if (docRef === document) {
+                updateIcePagePrintFooterRule(leftFooterText, rightFooterText);
+            }
+        }
+
         function renderResilientPrintDocument(htmlContent, docTitle = 'เอกสารระบบ ICE Finlight & ICE Prosound', targetWindow = null) {
+            if (typeof requireIdxPermission === 'function' && !requireIdxPermission('canPrint', 'พิมพ์เอกสาร / บันทึก PDF')) {
+                return false;
+            }
             const modal = document.getElementById('resilientPrintModal');
             const container = document.getElementById('resilientPrintContent');
             const titleElem = document.getElementById('resilientPrintDocTitle');
             const normalizedHtml = typeof htmlContent === 'string'
-                ? htmlContent.replace(/F[e]nlight/g, 'Finlight').replace(/f[e]nlight/g, 'finlight')
+                ? htmlContent
+                    .replace(/F[e]nlight/g, 'Finlight')
+                    .replace(/f[e]nlight/g, 'finlight')
+                    .replace(/081-000-0000|081-xxx-xxxx/gi, ICE_MASTER_PHONE_DISPLAY)
                 : htmlContent;
 
             if (modal && container) {
@@ -8156,11 +9256,8 @@ function printMaintenanceA4(data, items, existingWindow = null) {
                     }
 
                     const bodyMatch = normalizedHtml.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
-                    if (bodyMatch && bodyMatch[1]) {
-                        bodyInner = extractedStyles + `<style id="finlightUnifiedBillMasterStd">${FINLIGHT_MASTER_BILL_STD_CSS}</style>` + bodyMatch[1];
-                    } else {
-                        bodyInner = extractedStyles + `<style id="finlightUnifiedBillMasterStd">${FINLIGHT_MASTER_BILL_STD_CSS}</style>` + bodyInner;
-                    }
+                    const masterBillStyleTag = `<style id="finlightUnifiedBillMasterStd">${FINLIGHT_MASTER_BILL_STD_CSS}</style>`;
+                    bodyInner = extractedStyles + masterBillStyleTag + ((bodyMatch && bodyMatch[1]) ? bodyMatch[1] : bodyInner);
 
                     // 🛡️ Scope all body selectors within any <style> tags so they apply strictly to the print studio container
                     bodyInner = bodyInner.replace(/(<style[^>]*>)([\s\S]*?)(<\/style>)/gi, (m, open, css, close) => {
@@ -8170,6 +9267,7 @@ function printMaintenanceA4(data, items, existingWindow = null) {
                 }
 
                 container.innerHTML = bodyInner;
+                applyIceMasterDocBranding(container, docTitle);
                 modal.classList.remove('hidden');
                 modal.classList.add('flex');
                 modal.scrollTop = 0;
@@ -8184,8 +9282,15 @@ function printMaintenanceA4(data, items, existingWindow = null) {
             try {
                 const win = targetWindow || window.open('', '_blank', 'width=950,height=1200');
                 if (win) {
+                    let finalPopupHtml = normalizedHtml;
+                    if (typeof normalizedHtml === 'string') {
+                        const tmp = document.createElement('div');
+                        tmp.innerHTML = normalizedHtml;
+                        applyIceMasterDocBranding(tmp, docTitle);
+                        finalPopupHtml = normalizedHtml.replace(/<body([^>]*)>[\s\S]*?<\/body>/i, `<body$1>${tmp.innerHTML}</body>`);
+                    }
                     win.document.open();
-                    win.document.write(normalizedHtml);
+                    win.document.write(finalPopupHtml);
                     win.document.close();
                     win.focus();
                     setTimeout(() => { win.print(); }, 500);
@@ -8328,6 +9433,62 @@ function printMaintenanceA4(data, items, existingWindow = null) {
         </div>
     </div>
     <script>
+        const FINLIGHT_AUDIT_CACHE_KEY = 'finlight_audit_logs_cache_v1';
+        window.FinlightAuditKernel = {
+            _getTodayYmd() {
+                const d = new Date();
+                return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            },
+            _getTimeText() {
+                const d = new Date();
+                return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}:${String(d.getSeconds()).padStart(2, '0')}`;
+            },
+            _getOperator(fallback) {
+                try {
+                    const s = localStorage.getItem('finlight_auth_user_v1') || sessionStorage.getItem('finlight_auth_user_v1');
+                    if (s) {
+                        const p = JSON.parse(s);
+                        if (p && p.name) return String(p.name).trim();
+                    }
+                } catch (e) {}
+                return String(fallback || 'หน้าร้าน (Index)').trim();
+            },
+            async record(meta = {}) {
+                const ymd = meta.docDate || this._getTodayYmd();
+                const timeText = this._getTimeText();
+                const auditNo = `AUD-${ymd.replace(/-/g, '')}-${String(Date.now()).slice(-4)}${Math.floor(Math.random() * 90 + 10)}`;
+                const entry = {
+                    auditNo, docDate: ymd, timeText,
+                    sourceFile: String(meta.sourceFile || 'index.html'),
+                    menu: String(meta.menu || '-'),
+                    windowName: String(meta.windowName || '-'),
+                    buttonName: String(meta.buttonName || '-'),
+                    actionType: String(meta.actionType || 'UPDATE'),
+                    collectionName: String(meta.collectionName || '-'),
+                    docId: String(meta.docId || ''),
+                    docNo: String(meta.docNo || auditNo),
+                    operator: this._getOperator(meta.operator),
+                    summary: String(meta.summary || '-'),
+                    beforeText: meta.beforeData !== undefined ? JSON.stringify(meta.beforeData).slice(0, 1200) : '',
+                    afterText: meta.afterData !== undefined ? JSON.stringify(meta.afterData).slice(0, 1200) : '',
+                    localTs: Date.now()
+                };
+                try {
+                    const prev = JSON.parse(localStorage.getItem(FINLIGHT_AUDIT_CACHE_KEY) || '[]');
+                    localStorage.setItem(FINLIGHT_AUDIT_CACHE_KEY, JSON.stringify([entry, ...(Array.isArray(prev) ? prev : [])].slice(0, 250)));
+                } catch (e) {}
+                try {
+                    if (typeof db !== 'undefined' && db) {
+                        await db.collection('audit_logs').doc(auditNo).set({
+                            ...entry,
+                            createdAt: (typeof firebase !== 'undefined' && firebase.firestore) ? firebase.firestore.FieldValue.serverTimestamp() : new Date().toISOString()
+                        });
+                    }
+                } catch (e) {}
+                return entry;
+            }
+        };
+
         (function initFinlightLineHelper() {
             try {
                 const ua = navigator.userAgent || '';
@@ -8345,6 +9506,9 @@ function printMaintenanceA4(data, items, existingWindow = null) {
                 if (banner) banner.classList.remove('hidden');
             } catch (e) {}
         })();
+        if (typeof initJobOrderPickingHandoff === 'function') {
+            initJobOrderPickingHandoff();
+        }
     </script>
 
 </body>

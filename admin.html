@@ -675,6 +675,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                     </div>
                     <span id="ddProdCheckStockcard" class="hidden text-xs font-bold text-cyan-300 whitespace-nowrap">✓</span>
                 </button>
+                <button type="button" id="ddProdItemNoReqIn" onclick="closeAllNavDropdowns(); openNoReqStockInModal('report');" class="w-full text-left px-3 py-2 rounded-lg transition flex items-center justify-between gap-2 bg-slate-900/80 border border-transparent text-slate-200 hover:bg-indigo-600/25 hover:border-indigo-500/45 hover:text-white">
+                    <div class="min-w-0">
+                        <div class="text-[14px] font-bold whitespace-nowrap flex items-center gap-2"><span>📥</span><span>รายงานรับเข้าไม่มีใบเบิก</span></div>
+                        <div class="text-[11px] text-indigo-300/90 whitespace-nowrap mt-0.5">แยกชื่อลูกค้า/ไซต์งาน • ตาม ว/ด/ป • พิมพ์ A4</div>
+                    </div>
+                </button>
                 <button type="button" onclick="closeAllNavDropdowns(); openExecutiveErpReports('lowstock','all');" class="w-full text-left px-3 py-2 rounded-lg transition flex items-center justify-between gap-2 bg-slate-900/80 border border-transparent text-slate-200 hover:bg-blue-600/20 hover:border-blue-500/40 hover:text-white">
                     <div class="min-w-0">
                         <div class="text-[14px] font-bold whitespace-nowrap flex items-center gap-2"><span>📊</span><span>จำนวนสินค้าคงเหลือจริงในคลัง</span></div>
@@ -1919,11 +1925,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 </div>
                 <div class="grid grid-cols-2 sm:flex sm:flex-wrap lg:flex-nowrap sm:items-center sm:justify-between gap-2 w-full bg-slate-900/65 p-2 rounded-xl border border-slate-700/80 shadow-inner">
                     <div class="contents sm:flex sm:flex-wrap lg:flex-nowrap sm:items-center sm:gap-2">
-                        <button id="btnStockCardAdjustIn" onclick="openStockInModal('single')" class="whitespace-nowrap text-xs sm:text-sm bg-blue-600 hover:bg-blue-500 px-3.5 py-2 rounded-lg text-white font-bold transition flex items-center justify-center gap-1.5 shadow ice-glow min-h-[38px]" title="ปรับปรุงสต๊อก เพิ่ม (+) / ลด (-) / ยกยอดรายตัว และยกยอดทั้งก้อน ในหน้าต่างเดียว">
+                        <button id="btnStockCardAdjustIn" onclick="openStockInModal('single')" class="col-span-2 sm:col-span-1 whitespace-nowrap text-xs sm:text-sm bg-blue-600 hover:bg-blue-500 px-3.5 py-2 rounded-lg text-white font-bold transition flex items-center justify-center gap-1.5 shadow ice-glow min-h-[38px]" title="ปรับปรุงสต๊อก เพิ่ม (+) / ลด (-) / ยกยอดรายตัว และยกยอดทั้งก้อน ในหน้าต่างเดียว">
                             📦 ปรับปรุงสต๊อก (เพิ่ม + / ลด - / ยกยอด)
                         </button>
-                        <button onclick="openReturnModal()" class="whitespace-nowrap text-xs sm:text-sm bg-emerald-600 hover:bg-emerald-500 px-3.5 py-2 rounded-lg text-white font-bold transition flex items-center justify-center gap-1.5 shadow ice-glow min-h-[38px]">
+                        <button onclick="openReturnModal()" class="col-span-2 sm:col-span-1 whitespace-nowrap text-xs sm:text-sm bg-emerald-600 hover:bg-emerald-500 px-3.5 py-2 rounded-lg text-white font-bold transition flex items-center justify-center gap-1.5 shadow ice-glow min-h-[38px]">
                             🔄 รับคืนอุปกรณ์เข้าคลัง
+                        </button>
+                        <button id="btnStockCardNoReqIn" onclick="openNoReqStockInModal('entry')" class="col-span-2 sm:col-span-1 whitespace-nowrap text-xs sm:text-sm bg-indigo-600 hover:bg-indigo-500 px-3.5 py-2 rounded-lg text-white font-bold transition flex items-center justify-center gap-1.5 shadow ice-glow min-h-[38px]" title="รับสินค้าเข้าคลังโดยไม่มีใบเบิกจ่าย ระบุชื่อลูกค้า/ไซต์งาน พร้อมรายงาน พิมพ์ A4 และส่งออก Excel">
+                            📥 รับสินค้าเข้าคลังไม่มีใบเบิก
                         </button>
                     </div>
                     <div class="contents sm:flex sm:flex-wrap lg:flex-nowrap sm:items-center sm:gap-2">
@@ -2105,6 +2114,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                             <option value="ยกยอด">📦 ยกยอดเข้าคลัง</option>
                             <option value="ซื้อ">🛒 ซื้อสินค้าเข้า (ตามบิล)</option>
                             <option value="รับเข้า">📥 รับเข้าคลังทั่วไป</option>
+                            <option value="รับสินค้าเข้าคลังไม่มีใบเบิก">📥 รับสินค้าเข้าคลังไม่มีใบเบิก</option>
                             <option value="เบิกใช้งาน">📤 เบิกใช้งาน</option>
                             <option value="ขาย">💰 ขายออก (เงินสด / เงินเชื่อ)</option>
                             <option value="รับคืน">🔄 รับคืนจากงาน</option>
@@ -3875,6 +3885,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                             <option value="purchase_credit">🧾 ซื้อเชื่อ (ตามบิล RR)</option>
                             <option value="bulk_opening">📦 คีย์ยกยอดเข้าเป็นก้อน / Excel</option>
                             <option value="single_stockin">➕ คีย์รับเข้า / เพิ่มสต๊อกทีละตัว</option>
+                            <option value="no_req_stockin">📥 รับสินค้าเข้าคลังไม่มีใบเบิก</option>
                             <option value="return">↩️ รับคืนสินค้า (ดูแยกเฉพาะรับคืน)</option>
                         </select>
                     </div>
@@ -5258,6 +5269,322 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                     <button type="button" onclick="saveBulkStockIn()" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 rounded-lg text-white font-bold transition text-xs shadow ice-glow flex items-center gap-1.5">
                         <span>💾</span> <span>บันทึกยอดยกเข้าทั้งก้อนทั้งหมด</span>
                     </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+            <!-- ======================================================== -->
+    <!-- 📥 MODAL: NO-REQUISITION STOCK IN (รับสินค้าเข้าคลังไม่มีใบเบิก + รายงาน + พิมพ์/ส่งออก) -->
+    <!-- ======================================================== -->
+    <div id="noReqStockInModal" class="fixed inset-0 z-[108] bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-2.5 sm:p-4">
+        <div class="glass-panel w-full max-w-6xl rounded-2xl border border-indigo-500/50 overflow-hidden shadow-2xl animate-fade-in bg-slate-900/95 flex flex-col max-h-[94vh]">
+            <!-- Header -->
+            <div class="px-4 sm:px-5 py-3.5 border-b border-gray-700/70 flex flex-wrap justify-between items-center gap-2 bg-gradient-to-r from-indigo-950/90 to-slate-800/90">
+                <h3 class="text-sm sm:text-lg font-bold text-white flex items-center gap-2 min-w-0">
+                    <span class="text-indigo-400 shrink-0">📥</span>
+                    <span id="nrModalHeaderTitle" class="truncate">รับสินค้าเข้าคลังไม่มีใบเบิก</span>
+                    <span class="hidden sm:inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/40 whitespace-nowrap">ระบุลูกค้า / ไซต์งาน</span>
+                </h3>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="navigateBack()" title="ถอยหลัง / ย้อนกลับ" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs border border-slate-600 transition flex items-center gap-1">
+                        <span>◀</span> <span class="hidden sm:inline">ถอยหลัง</span>
+                    </button>
+                    <button type="button" onclick="navigateHome()" title="กลับหน้าหลัก Dashboard" class="px-2.5 py-1 rounded-lg bg-blue-600/30 hover:bg-blue-600 text-blue-300 hover:text-white text-xs border border-blue-500/40 transition flex items-center gap-1">
+                        <span>🏠</span> <span>Home</span>
+                    </button>
+                    <button type="button" onclick="navigateForward()" title="เดินหน้า" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs border border-slate-600 transition flex items-center gap-1 font-semibold">
+                        <span class="hidden sm:inline">เดินหน้า</span> <span>▶</span>
+                    </button>
+                    <button type="button" onclick="closeNoReqStockInModal()" class="text-gray-400 hover:text-white p-1 rounded-lg text-lg ml-1" title="ปิดหน้าต่าง">✕</button>
+                </div>
+            </div>
+
+            <!-- Tabs Switcher: [1] บันทึกรับเข้า  |  [2] รายงานรับเข้าไม่มีใบเบิก -->
+            <div class="px-4 sm:px-5 pt-2.5 pb-2 bg-slate-900 border-b border-slate-700/80 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap gap-1.5">
+                    <button type="button" id="btnNrTabEntry" onclick="switchNoReqStockInTab('entry')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white border border-indigo-400 shadow transition whitespace-nowrap">
+                        📝 บันทึกรับสินค้าเข้า (ไม่มีใบเบิก)
+                    </button>
+                    <button type="button" id="btnNrTabReport" onclick="switchNoReqStockInTab('report')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-600 transition whitespace-nowrap flex items-center gap-1.5">
+                        <span>📊 รายงานรับเข้าไม่มีใบเบิก (ลูกค้า / ว-ด-ป)</span>
+                        <span id="nrReportCountBadge" class="px-1.5 py-0.5 rounded-full text-[10px] bg-indigo-500/30 text-indigo-200 border border-indigo-400/40 font-mono">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- TAB 1: บันทึกรับสินค้าเข้าไม่มีใบเบิก (ต้นแบบภาพที่ 3 + เลือกลูกค้า/ไซต์งาน + พิมพ์/ส่งออก) -->
+            <form id="noReqStockInForm" onsubmit="saveNoReqStockIn(event)" class="p-4 sm:p-5 overflow-y-auto space-y-3.5 text-xs custom-scrollbar">
+                <!-- แถว 1: วันที่ + ประเภทการรับเข้า -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-indigo-950/25 border border-indigo-500/35 rounded-xl p-3">
+                    <div>
+                        <label class="block text-cyan-300 font-bold mb-1">📅 วัน/เดือน/ปี ที่รับเข้าคลัง <span class="text-red-400">*</span></label>
+                        <input type="date" id="nrDocDate" required class="w-full bg-slate-800 border border-cyan-500/60 rounded-lg px-3 py-2 text-white text-sm focus:border-cyan-400 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-cyan-300 font-bold mb-1">📌 ประเภทการรับเข้าคลัง <span class="text-red-400">*</span></label>
+                        <select id="nrMoveSubType" class="w-full bg-slate-800 border border-cyan-500/60 rounded-lg px-3 py-2 text-white text-sm focus:border-cyan-400 outline-none">
+                            <option value="รับสินค้าเข้าคลังไม่มีใบเบิก">📥 รับสินค้าเข้าคลังไม่มีใบเบิก (+)</option>
+                            <option value="รับสินค้าเข้าคลังไม่มีใบเบิก (คืนจากไซต์งานเก่า)">🔄 รับสินค้าเข้าคลังไม่มีใบเบิก (คืนจากไซต์งานเก่า +)</option>
+                            <option value="รับสินค้าเข้าคลังไม่มีใบเบิก (รับฝาก/โอนพิเศษ)">📦 รับสินค้าเข้าคลังไม่มีใบเบิก (รับฝาก/โอนพิเศษ +)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- แถว 2: เลือกชื่อลูกค้า / ไซต์งาน (ช่องเดียว: เลือกจากฐานลูกค้าหรือพิมพ์ระบุเองได้ทันที) -->
+                <div class="bg-emerald-950/20 border border-emerald-500/35 rounded-xl p-3 space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <label for="nrCustomerSiteInput" class="block text-emerald-300 font-bold">👥 เลือกหรือพิมพ์ชื่อลูกค้า / ไซต์งาน <span class="text-red-400">*</span> <span id="nrCustomerCountHint" class="text-[11px] text-slate-400 font-normal"></span></label>
+                        <button type="button" onclick="toggleNrQuickAddCustomerBox()" class="px-2.5 py-1 rounded-lg bg-emerald-600/25 hover:bg-emerald-600 text-emerald-200 hover:text-white border border-emerald-500/40 text-[11px] font-bold transition whitespace-nowrap">
+                            ➕ เพิ่มลูกค้า / ไซต์งานใหม่ทันที
+                        </button>
+                    </div>
+                    <div class="relative">
+                        <input type="text" id="nrCustomerSiteInput" list="nrCustomerDatalist" required autocomplete="off" placeholder="คลิกเลือกจากฐานข้อมูลลูกค้า / ไซต์งาน หรือพิมพ์ระบุเองได้ทันที..." class="w-full bg-slate-800 border border-emerald-500/60 rounded-lg pl-3 pr-9 py-2 text-white text-sm focus:border-emerald-400 outline-none placeholder:text-slate-500">
+                        <datalist id="nrCustomerDatalist"></datalist>
+                        <button type="button" onclick="const el=document.getElementById('nrCustomerSiteInput'); if(el){el.value=''; el.focus();}" title="ล้างชื่อลูกค้า/ไซต์งาน" class="absolute inset-y-0 right-0 px-2.5 text-slate-400 hover:text-white text-xs transition">✕</button>
+                    </div>
+                    <!-- กล่องเพิ่มลูกค้า/ไซต์งานด่วนโดยไม่ต้องปิดหน้าต่าง -->
+                    <div id="nrQuickAddCustomerBox" class="hidden p-3 rounded-lg bg-slate-900/90 border border-emerald-500/40 grid grid-cols-1 sm:grid-cols-3 gap-2 items-end">
+                        <div>
+                            <label class="block text-[11px] text-slate-300 mb-1">ชื่อลูกค้า / บริษัท *</label>
+                            <input type="text" id="nrQuickCustName" placeholder="เช่น คุณวิชัย / บจก.อีเวนต์ไทย" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-2.5 py-1.5 text-white text-xs outline-none focus:border-emerald-400">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-slate-300 mb-1">ชื่อไซต์งาน / สถานที่ *</label>
+                            <input type="text" id="nrQuickCustSite" placeholder="เช่น คอนเสิร์ตเมืองทอง" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-2.5 py-1.5 text-white text-xs outline-none focus:border-emerald-400">
+                        </div>
+                        <div class="flex gap-1.5">
+                            <button type="button" onclick="saveNrQuickAddCustomer()" class="flex-1 py-1.5 px-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-bold text-xs transition">💾 บันทึก &amp; เลือก</button>
+                            <button type="button" onclick="toggleNrQuickAddCustomerBox(false)" class="py-1.5 px-2.5 bg-slate-700 hover:bg-slate-600 text-slate-200 rounded-lg text-xs transition">ปิด</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- แถว 3: ค้นหาเลือกสินค้า / อุปกรณ์ (เหมือนภาพที่ 3) -->
+                <div class="relative">
+                    <div class="flex items-center justify-between mb-1">
+                        <label class="block text-gray-300 font-medium">📦 เลือกสินค้า / อุปกรณ์ <span class="text-red-400">*</span></label>
+                        <span class="text-[11px] text-indigo-300 bg-indigo-950/60 border border-indigo-700/50 px-2 py-0.5 rounded-full flex items-center gap-1">
+                            <span>⚡</span> กรองทันทีตั้งแต่ตัวแรก • กด Enter เพื่อเลือก
+                        </span>
+                    </div>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400 text-sm">🔍</span>
+                        <input type="text" id="nrProductSearchInput" autocomplete="off" placeholder="พิมพ์ค้นหา ชื่อสินค้า หรือ รหัส SKU (เช่น ไมค์, แอมป์, NEXO, 001)..." oninput="filterNoReqProducts(this.value)" onkeydown="handleNoReqSearchKeydown(event)" onfocus="showNoReqDropdown()" class="w-full bg-slate-800 border border-blue-500/60 rounded-lg pl-9 pr-20 py-2.5 text-white text-sm focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-400 outline-none transition placeholder:text-slate-500 shadow-inner">
+                        <div class="absolute inset-y-0 right-0 flex items-center pr-2 gap-1">
+                            <button type="button" id="nrClearSearchBtn" onclick="clearNoReqProductSearch(true)" title="ล้างคำค้นหา" class="hidden p-1 text-slate-400 hover:text-white rounded hover:bg-slate-700 transition text-xs">✕</button>
+                            <button type="button" onclick="toggleNoReqDropdown()" title="ดูรายการสินค้าทั้งหมด" class="p-1.5 text-slate-400 hover:text-indigo-400 rounded hover:bg-slate-700 transition text-xs">▼</button>
+                        </div>
+                    </div>
+                    <div id="nrSelectedProductBadge" class="hidden mt-1.5 p-2 rounded-lg bg-emerald-950/40 border border-emerald-500/40 text-xs flex items-center justify-between animate-fade-in">
+                        <div class="flex items-center gap-2 overflow-hidden">
+                            <span class="text-emerald-400 font-bold shrink-0">✓ เลือกแล้ว:</span>
+                            <span id="nrSelectedProductName" class="text-white font-medium truncate"></span>
+                            <span id="nrSelectedProductStock" class="text-slate-400 text-[11px] shrink-0"></span>
+                        </div>
+                        <button type="button" onclick="clearNoReqProductSearch(true)" class="text-slate-400 hover:text-rose-400 text-xs ml-2 px-1 shrink-0 font-medium">เปลี่ยน</button>
+                    </div>
+                    <div id="nrProductSearchResults" style="background-color: #0b1220; opacity: 1;" class="hidden absolute z-50 left-0 right-0 mt-1 max-h-60 overflow-y-auto bg-slate-900 border-2 border-indigo-500/80 rounded-xl shadow-2xl divide-y divide-slate-800 custom-scrollbar"></div>
+                    <select id="nrProductId" onchange="onNoReqProductSelected()" class="hidden">
+                        <option value="">-- กรุณาเลือกสินค้า --</option>
+                    </select>
+                </div>
+
+                <!-- แถว 4: คลังสินค้า + จำนวนรับเข้า -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-gray-300 font-medium mb-1">🏢 คลังสินค้าปลายทาง <span class="text-red-400">*</span></label>
+                        <select id="nrWarehouse" required class="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-white text-sm focus:border-indigo-400 outline-none">
+                            <option value="ICE Finlight & ICE Prosound Warehouse 01 (สำนักงานใหญ่)">ICE Finlight &amp; ICE Prosound Warehouse 01 (สำนักงานใหญ่)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-300 font-medium mb-1">🔢 จำนวนที่รับเข้า / เพิ่ม (+) <span class="text-red-400">*</span></label>
+                        <input type="number" id="nrQty" min="0.01" step="any" placeholder="ระบุจำนวน" oninput="updateNoReqUnitHint()" onfocus="if(this.value==='0') this.value='';" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-white text-sm focus:border-indigo-400 outline-none font-bold text-emerald-400">
+                    </div>
+                </div>
+
+                <!-- แถว 5: หน่วยนับ + เลขที่เอกสาร -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <div class="flex items-center justify-between mb-1 gap-1">
+                            <label class="block text-gray-300 font-medium">🏷️ หน่วยนับ (เลือก Auto / คีย์เองได้)</label>
+                            <span id="nrUnitConversionBadge" class="text-[10px] text-purple-300 font-mono"></span>
+                        </div>
+                        <div class="flex gap-1.5">
+                            <select id="nrUnitSelect" onchange="handleNrUnitSelectChange()" class="w-1/2 bg-slate-800 border border-purple-500/50 rounded-lg px-2 py-2 text-white text-xs outline-none focus:border-purple-400">
+                                <option value="ชิ้น" data-ratio="1">ชิ้น (หลัก x1)</option>
+                            </select>
+                            <input type="text" id="nrUnit" list="invAllUnitsDatalist" value="ชิ้น" oninput="updateNoReqUnitHint()" placeholder="หรือคีย์หน่วยเอง" class="w-1/2 bg-slate-800 border border-slate-600 rounded-lg px-2.5 py-2 text-white text-sm outline-none focus:border-cyan-400">
+                        </div>
+                        <input type="hidden" id="nrUnitRatio" value="1">
+                    </div>
+                    <div>
+                        <label class="block text-gray-300 font-medium mb-1">📄 เลขที่เอกสาร / บิลอ้างอิง</label>
+                        <input type="text" id="nrDocNo" placeholder="เช่น RCV-NR-20261208-001" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-white text-sm focus:border-indigo-400 outline-none font-mono">
+                    </div>
+                </div>
+
+                <!-- แถว 6: ต้นทุน + หมายเหตุ -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <div class="flex items-center justify-between mb-1 gap-1">
+                            <label class="block text-gray-300 font-medium">💰 ต้นทุนต่อหน่วย (บาท) <span class="text-[11px] text-slate-400 font-normal">(ใส่หรือไม่ใส่ก็ได้)</span></label>
+                            <span id="nrCurrentCostHint" class="text-[10px] text-cyan-300 font-mono"></span>
+                        </div>
+                        <input type="number" id="nrCost" min="0" step="any" placeholder="เว้นว่างได้ = ไม่ระบุต้นทุน" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-white text-sm focus:border-cyan-400 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-gray-300 font-medium mb-1">📝 หมายเหตุการรับสินค้าเข้า</label>
+                        <input type="text" id="nrNote" placeholder="เช่น รับของเข้าจากหน้างาน, รับคืนไม่มีใบเบิก, รับฝากอุปกรณ์..." class="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-white text-sm focus:border-indigo-400 outline-none">
+                    </div>
+                </div>
+
+                <!-- แถวเสริม: เพิ่มหลายรายการในใบเดียวได้ -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <button type="button" onclick="addNoReqDraftItem()" class="px-3.5 py-2 rounded-lg bg-cyan-600/25 hover:bg-cyan-600 text-cyan-200 hover:text-white border border-cyan-500/45 text-xs font-bold transition flex items-center gap-1.5">
+                        <span>➕</span> <span>เพิ่มรายการนี้เข้าตารางใบรับ (กรณีรับหลายรายการในใบเดียว)</span>
+                    </button>
+                    <span class="text-[11px] text-slate-400">* หรือกดปุ่มเขียวด้านล่างเพื่อบันทึกรายการเดียวได้ทันที</span>
+                </div>
+
+                <!-- ตารางรายการในใบรับนี้ (แสดงอัตโนมัติเมื่อมีการกดเพิ่มหลายรายการ) -->
+                <div id="nrDraftItemsWrap" class="hidden rounded-xl border border-indigo-500/40 bg-slate-950/80 overflow-hidden">
+                    <div class="px-3 py-2 bg-indigo-950/60 border-b border-indigo-500/30 flex items-center justify-between">
+                        <span class="text-xs font-bold text-indigo-200">📋 รายการสินค้าในเอกสารใบรับนี้ (<span id="nrDraftCount">0</span> รายการ • รวม <span id="nrDraftTotalQty">0</span> ชิ้น)</span>
+                        <button type="button" onclick="clearNoReqDraftItems()" class="text-[11px] text-rose-300 hover:text-rose-200 font-semibold">🗑️ ล้างตาราง</button>
+                    </div>
+                    <div class="overflow-x-auto max-h-44 overflow-y-auto custom-scrollbar">
+                        <table class="w-full text-left text-xs text-gray-200">
+                            <thead class="bg-slate-800 text-[11px] text-cyan-300 border-b border-slate-700 sticky top-0">
+                                <tr>
+                                    <th class="px-2.5 py-2 text-center w-10">#</th>
+                                    <th class="px-2.5 py-2">รหัส SKU</th>
+                                    <th class="px-2.5 py-2">ชื่อสินค้า / อุปกรณ์</th>
+                                    <th class="px-2.5 py-2 text-right">จำนวนรับเข้า</th>
+                                    <th class="px-2.5 py-2 text-right">ทุน/หน่วย</th>
+                                    <th class="px-2.5 py-2 text-center w-14">ลบ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="nrDraftTableBody" class="divide-y divide-slate-800"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- แถบแจ้งผลการบันทึกล่าสุด พร้อมปุ่มพิมพ์/ส่งออกทันที -->
+                <div id="nrLastSavedBanner" class="hidden p-3 rounded-xl bg-emerald-950/50 border border-emerald-500/50 flex flex-wrap items-center justify-between gap-2">
+                    <div class="text-xs text-emerald-200 font-semibold" id="nrLastSavedText">✅ บันทึกสำเร็จแล้ว!</div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button type="button" onclick="printNoReqStockInCurrentDoc()" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow transition">🖨️ พิมพ์ใบรับเข้าที่เพิ่งบันทึก</button>
+                        <button type="button" onclick="exportNoReqStockInCurrentCsv()" class="px-3 py-1.5 rounded-lg bg-green-600 hover:bg-green-500 text-white text-xs font-bold shadow transition">📊 ส่งออก Excel</button>
+                        <button type="button" onclick="switchNoReqStockInTab('report')" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow transition">📊 ดูในรายงาน</button>
+                    </div>
+                </div>
+
+                <!-- Footer Actions -->
+                <div class="pt-3.5 border-t border-gray-700/70 flex flex-wrap justify-between items-center gap-2">
+                    <div class="flex flex-wrap gap-1.5">
+                        <button type="button" onclick="printNoReqStockInCurrentDoc()" class="px-3.5 py-2 bg-blue-600 hover:bg-blue-500 rounded-lg text-white font-bold transition text-xs shadow flex items-center gap-1.5">
+                            <span>🖨️</span> <span>พิมพ์เอกสาร / PDF</span>
+                        </button>
+                        <button type="button" onclick="exportNoReqStockInCurrentCsv()" class="px-3.5 py-2 bg-green-600 hover:bg-green-500 rounded-lg text-white font-bold transition text-xs shadow flex items-center gap-1.5">
+                            <span>📊</span> <span>ส่งออก Excel</span>
+                        </button>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="closeNoReqStockInModal()" class="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg text-white transition text-xs font-medium">
+                            ยกเลิก
+                        </button>
+                        <button type="submit" id="nrSubmitBtn" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 rounded-lg text-white font-bold transition text-xs shadow ice-glow flex items-center gap-1.5">
+                            <span>💾</span> <span>ยืนยันบันทึกรับสินค้าเข้าคลัง</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- TAB 2: รายงานรับสินค้าเข้าคลังแบบไม่มีใบเบิก (กรองลูกค้า/ไซต์งาน + วัน/เดือน/ปี + พิมพ์ A4 + ส่งออก + Admin แก้/ลบ) -->
+            <div id="noReqStockInReportSection" class="hidden p-4 sm:p-5 overflow-y-auto flex-grow space-y-4 text-xs custom-scrollbar">
+                <!-- KPI Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="p-3 rounded-xl border border-indigo-500/35 bg-indigo-500/10 text-center">
+                        <p class="text-[11px] text-indigo-300 font-semibold uppercase">🧾 จำนวนรายการรับเข้า (กรองแล้ว)</p>
+                        <h4 class="text-2xl font-bold text-white mt-0.5" id="nrRepKpiCount">0</h4>
+                    </div>
+                    <div class="p-3 rounded-xl border border-emerald-500/35 bg-emerald-500/10 text-center">
+                        <p class="text-[11px] text-emerald-300 font-semibold uppercase">📥 ยอดรวมรับเข้าไม่มีใบเบิก</p>
+                        <h4 class="text-2xl font-bold text-emerald-400 mt-0.5">+<span id="nrRepKpiQty">0</span> <span class="text-xs font-normal text-slate-400">ชิ้น</span></h4>
+                    </div>
+                    <div class="p-3 rounded-xl border border-green-500/35 bg-green-500/10 text-center">
+                        <p class="text-[11px] text-green-300 font-semibold uppercase">💰 มูลค่ารับเข้ารวม (ราคาทุน)</p>
+                        <h4 class="text-2xl font-bold text-green-400 mt-0.5"><span id="nrRepKpiVal">0.00</span> <span class="text-xs font-normal text-slate-400">฿</span></h4>
+                    </div>
+                </div>
+
+                <!-- Filter Bar (ชื่อลูกค้า/ไซต์งาน + วัน/เดือน/ปี + ปุ่มลัด) -->
+                <div class="p-3 rounded-xl border border-slate-700 bg-slate-800/60 space-y-2.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                        <div>
+                            <label class="block text-[11px] text-emerald-300 font-bold mb-1">👥 กรองตามชื่อลูกค้า / ไซต์งาน</label>
+                            <select id="nrRepCustomerFilter" onchange="renderNoReqStockInReport()" class="w-full bg-slate-900/90 border border-emerald-500/50 rounded-lg px-2.5 py-1.5 text-xs text-white focus:border-emerald-400 outline-none">
+                                <option value="">-- ทุกชื่อลูกค้า / ทุกไซต์งาน --</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-slate-300 font-bold mb-1">🔍 ค้นหา (ลูกค้า/ไซต์/เลขที่/SKU/สินค้า)</label>
+                            <input type="text" id="nrRepSearchInput" oninput="renderNoReqStockInReport()" placeholder="พิมพ์คำค้นหา..." class="w-full bg-slate-900/90 border border-slate-600 rounded-lg px-2.5 py-1.5 text-xs text-white focus:border-indigo-400 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-cyan-300 font-bold mb-1">📅 ตั้งแต่วัน/เดือน/ปี</label>
+                            <input type="date" id="nrRepDateFrom" onchange="renderNoReqStockInReport()" class="w-full bg-slate-900/90 border border-cyan-500/50 rounded-lg px-2.5 py-1.5 text-xs text-white focus:border-cyan-400 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-cyan-300 font-bold mb-1">📅 ถึงวัน/เดือน/ปี</label>
+                            <input type="date" id="nrRepDateTo" onchange="renderNoReqStockInReport()" class="w-full bg-slate-900/90 border border-cyan-500/50 rounded-lg px-2.5 py-1.5 text-xs text-white focus:border-cyan-400 outline-none">
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-700/70">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="text-[11px] text-slate-400 font-semibold">⏱️ เลือกช่วงเวลาด่วน:</span>
+                            <button type="button" onclick="setNoReqReportQuickRange('today')" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-cyan-600/30 text-cyan-300 border border-cyan-500/40 text-[11px] font-bold transition">วันนี้</button>
+                            <button type="button" onclick="setNoReqReportQuickRange('month')" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/40 text-[11px] font-bold transition">ประจำเดือนนี้</button>
+                            <button type="button" onclick="setNoReqReportQuickRange('year')" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold transition">ประจำปีนี้</button>
+                            <button type="button" onclick="setNoReqReportQuickRange('all')" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-700 text-slate-200 border border-slate-600 text-[11px] font-semibold transition">ทั้งหมด</button>
+                        </div>
+                        <button type="button" onclick="resetNoReqReportFilters()" class="px-3 py-1 bg-slate-700 hover:bg-slate-600 text-gray-200 rounded-lg text-xs transition font-medium">🔄 ล้างตัวกรอง</button>
+                    </div>
+                </div>
+
+                <!-- Report Table -->
+                <div id="nrReportTableScrollContainer" data-uni-scroll="true" class="overflow-x-auto overflow-y-auto max-h-[44vh] rounded-xl border border-gray-700 bg-slate-900/50 custom-scrollbar">
+                    <table class="w-full text-left text-xs text-gray-300">
+                        <thead class="bg-slate-800 text-[11px] uppercase text-gray-300 border-b border-gray-700 sticky top-0 z-10">
+                            <tr>
+                                <th class="px-2.5 py-2.5 text-center w-10">#</th>
+                                <th class="px-3 py-2.5 whitespace-nowrap">วัน/เดือน/ปี</th>
+                                <th class="px-3 py-2.5 whitespace-nowrap">เลขที่เอกสาร</th>
+                                <th class="px-3 py-2.5 whitespace-nowrap text-emerald-300">ลูกค้า / ไซต์งาน</th>
+                                <th class="px-3 py-2.5 whitespace-nowrap">รหัส SKU</th>
+                                <th class="px-3 py-2.5 min-w-[180px]">ชื่อสินค้า / อุปกรณ์</th>
+                                <th class="px-3 py-2.5 whitespace-nowrap">คลังสินค้า</th>
+                                <th class="px-3 py-2.5 text-right whitespace-nowrap text-emerald-400">จำนวนรับเข้า</th>
+                                <th class="px-3 py-2.5 text-right whitespace-nowrap">มูลค่า (ทุน)</th>
+                                <th class="px-3 py-2.5 whitespace-nowrap">ผู้บันทึก / หมายเหตุ</th>
+                                <th class="px-3 py-2.5 text-center whitespace-nowrap">จัดการ (Admin)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="nrReportTableBody" class="divide-y divide-gray-700/50"></tbody>
+                    </table>
+                </div>
+
+                <!-- Report Footer -->
+                <div class="pt-3 border-t border-gray-700/70 flex flex-wrap justify-between items-center gap-2">
+                    <div class="text-xs text-slate-400">* ตรวจสอบย้อนหลังตาม วัน/เดือน/ปี และ ชื่อลูกค้า/ไซต์งาน • Admin แก้ไขหรือลบและคืนยอดสต๊อกได้ทันที</div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="printNoReqStockInReportA4()" class="px-3.5 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs transition font-bold flex items-center gap-1.5 shadow">🖨️ พิมพ์รายงาน A4 / PDF</button>
+                        <button type="button" onclick="exportNoReqStockInReportCsv()" class="px-3.5 py-2 bg-green-600 hover:bg-green-500 text-white rounded-lg text-xs transition font-bold flex items-center gap-1.5 shadow">📊 ส่งออก Excel</button>
+                        <button type="button" onclick="closeNoReqStockInModal()" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg text-xs transition font-medium">ปิดหน้าต่าง</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -7288,7 +7615,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
             closeAllModals() {
                 const modalIds = [
-                    'stockInModal', 'purchaseBillModal', 'purchaseHistoryModal', 'returnRequisitionModal', 'inventoryModal',
+                    'stockInModal', 'noReqStockInModal', 'purchaseBillModal', 'purchaseHistoryModal', 'returnRequisitionModal', 'inventoryModal',
                     'skuListModal', 'stockBalanceModal', 'stockReceivedModal', 'stockIssuedModal',
                     'warehouseModal', 'categoryModal',
                     'unitModal', 'locationModal', 'staffPermissionModal'
@@ -7302,7 +7629,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             getOpenModal() {
                 const modalIds = [
                     'stockBalanceModal', 'stockReceivedModal', 'stockIssuedModal',
-                    'stockInModal', 'purchaseBillModal', 'purchaseHistoryModal', 'returnRequisitionModal', 'inventoryModal',
+                    'stockInModal', 'noReqStockInModal', 'purchaseBillModal', 'purchaseHistoryModal', 'returnRequisitionModal', 'inventoryModal',
                     'skuListModal', 'warehouseModal', 'categoryModal',
                     'unitModal', 'locationModal', 'staffPermissionModal'
                 ];
@@ -7363,6 +7690,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
             openModalById(modalId) {
                 if (modalId === 'stockInModal' && typeof openStockInModal === 'function') openStockInModal();
+                else if (modalId === 'noReqStockInModal' && typeof openNoReqStockInModal === 'function') openNoReqStockInModal('entry');
                 else if (modalId === 'purchaseBillModal' && typeof openPurchaseBillModal === 'function') openPurchaseBillModal();
                 else if (modalId === 'purchaseHistoryModal' && typeof openPurchaseHistoryModal === 'function') openPurchaseHistoryModal();
                 else if (modalId === 'returnRequisitionModal' && typeof openReturnModal === 'function') openReturnModal();
@@ -14627,7 +14955,7 @@ function printMaintenanceA4(data, items, existingWindow = null) {
                     ? `<div class="text-[10px] text-purple-300 font-normal">(${item.displayQty} ${item.unit})</div>`
                     : (item.unit ? `<span class="text-[10px] text-slate-400 font-normal ml-0.5">${item.unit}</span>` : '');
 
-                if (typeStr.includes('รับเข้า') || typeStr.includes('ยกยอด') || typeStr.includes('เพิ่มสต๊อก') || typeStr.includes('ซื้อ')) {
+                if (typeStr.includes('รับเข้า') || typeStr.includes('ไม่มีใบเบิก') || typeStr.includes('ยกยอด') || typeStr.includes('เพิ่มสต๊อก') || typeStr.includes('ซื้อ')) {
                     sumStockIn += absQty;
                     valStockIn += rowValuation;
                     stockInDisplay = `<span class="text-emerald-400 font-bold">+${absQty.toLocaleString()}</span>${uSub}`;
@@ -15096,7 +15424,7 @@ function printMaintenanceA4(data, items, existingWindow = null) {
                 if (typeFilter) {
                     const t = (item.type || '').trim();
                     if (typeFilter === 'ALL_IN') {
-                        if (!(t.includes('รับเข้า') || t.includes('ยกยอด') || t.includes('เพิ่มสต๊อก') || t.includes('ซื้อ'))) return false;
+                        if (!(t.includes('รับเข้า') || t.includes('ไม่มีใบเบิก') || t.includes('ยกยอด') || t.includes('เพิ่มสต๊อก') || t.includes('ซื้อ'))) return false;
                     } else if (!t.includes(typeFilter)) {
                         return false;
                     }
@@ -15165,7 +15493,7 @@ function printMaintenanceA4(data, items, existingWindow = null) {
 
                     let stockIn = '', issue = '', ret = '', transfer = '', repair = '', lost = '', scrap = '';
 
-                    if (typeStr.includes('รับเข้า') || typeStr.includes('ยกยอด') || typeStr.includes('เพิ่มสต๊อก') || typeStr.includes('ซื้อ')) { stockIn = absQty; totIn += absQty; }
+                    if (typeStr.includes('รับเข้า') || typeStr.includes('ไม่มีใบเบิก') || typeStr.includes('ยกยอด') || typeStr.includes('เพิ่มสต๊อก') || typeStr.includes('ซื้อ')) { stockIn = absQty; totIn += absQty; }
 
                     else if (typeStr.includes('เบิกใช้งาน') || typeStr.includes('เบิกออก') || typeStr.includes('ปรับลด') || typeStr.includes('ขาย')) { issue = absQty; totIssue += absQty; }
 
@@ -17064,6 +17392,9 @@ function printMaintenanceA4(data, items, existingWindow = null) {
         function classifyStockCardDirection(typeStr, docNoStr = '') {
             const t = (typeStr || '').trim();
             const doc = String(docNoStr || '').trim().toUpperCase();
+            if (t.includes('ไม่มีใบเบิก') || doc.startsWith('RCV-NR')) {
+                return { dir: 'in', subType: 'no_req_stockin', label: t || 'รับสินค้าเข้าคลังไม่มีใบเบิก' };
+            }
             if (t.includes('รับคืน') || t.includes('คืนเข้าคลัง') || t.includes('คืนสินค้า')) {
                 let returnSubType = 'return_other';
                 let retLabel = t || 'รับคืนสินค้า';
@@ -19069,6 +19400,7 @@ function printMaintenanceA4(data, items, existingWindow = null) {
                 if (!document.getElementById('stockReceivedModal')?.classList.contains('hidden')) filterStockReceivedModal();
                 if (!document.getElementById('stockIssuedModal')?.classList.contains('hidden')) filterStockIssuedModal();
                 if (!document.getElementById('stockReturnModal')?.classList.contains('hidden')) filterStockReturnModal();
+                if (!document.getElementById('noReqStockInModal')?.classList.contains('hidden') && typeof renderNoReqStockInReport === 'function') renderNoReqStockInReport();
                 alert('✅ แก้ไขเอกสาร Stock Card และปรับปรุงยอดคลังเรียบร้อยแล้วค่ะ');
             } catch (err) {
                 alert('❌ แก้ไขไม่สำเร็จ: ' + err.message);
@@ -19096,6 +19428,7 @@ function printMaintenanceA4(data, items, existingWindow = null) {
                 if (!document.getElementById('stockReceivedModal')?.classList.contains('hidden')) filterStockReceivedModal();
                 if (!document.getElementById('stockIssuedModal')?.classList.contains('hidden')) filterStockIssuedModal();
                 if (!document.getElementById('stockReturnModal')?.classList.contains('hidden')) filterStockReturnModal();
+                if (!document.getElementById('noReqStockInModal')?.classList.contains('hidden') && typeof renderNoReqStockInReport === 'function') renderNoReqStockInReport();
                 alert('✅ ลบเอกสารและปรับคืนยอดคลังเรียบร้อยแล้วค่ะ');
             } catch (err) {
                 alert('❌ ลบเอกสารไม่สำเร็จ: ' + err.message);
@@ -20176,7 +20509,7 @@ function printMaintenanceA4(data, items, existingWindow = null) {
                     whList = [{ name: 'ICE Finlight & ICE Prosound Warehouse 01 (สำนักงานใหญ่)', isMain: true }];
                 }
 
-                ['invWarehouse', 'siWarehouse', 'siBulkWarehouse', 'pbWarehouse', 'purFilterWarehouse', 'saleWarehouseSelect', 'salesFilterWarehouse', 'saleRepFilterWarehouse'].forEach(selId => {
+                ['invWarehouse', 'siWarehouse', 'siBulkWarehouse', 'nrWarehouse', 'pbWarehouse', 'purFilterWarehouse', 'saleWarehouseSelect', 'salesFilterWarehouse', 'saleRepFilterWarehouse'].forEach(selId => {
                     const sel = document.getElementById(selId);
                     if (!sel) return;
                     const prevVal = preserveValue ? sel.value : '';
@@ -30142,6 +30475,990 @@ function printMaintenanceA4(data, items, existingWindow = null) {
             const a = document.createElement('a');
             a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
             a.download = `Finlight_MaterialRequests_${MaterialRequestReaKernel.todayYmd()}.csv`;
+            a.click();
+        }
+
+        // ==============================================================================
+        // 📥 NO-REQUISITION STOCK-IN MODULE (รับสินค้าเข้าคลังไม่มีใบเบิก + ลูกค้า/ไซต์งาน + รายงาน + พิมพ์ A4 / Excel)
+        // ==============================================================================
+        const NoReqStockInState = {
+            draftItems: [],
+            lastSavedDoc: null,
+            filteredReportRows: [],
+            searchActiveIdx: -1
+        };
+
+        function escNrHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function getNrTodayYmd() {
+            if (typeof getTodayLocalYmd === 'function') return getTodayLocalYmd();
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        async function openNoReqStockInModal(initialTab = 'entry') {
+            if (typeof AppNavigator !== 'undefined') {
+                AppNavigator.pushState({ type: 'modal', id: 'noReqStockInModal', title: 'รับสินค้าเข้าคลังไม่มีใบเบิก' });
+            }
+            const modal = document.getElementById('noReqStockInModal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+
+            const todayYmd = getNrTodayYmd();
+            const dateEl = document.getElementById('nrDocDate');
+            if (dateEl && !dateEl.value) dateEl.value = todayYmd;
+            const docNoEl = document.getElementById('nrDocNo');
+            if (docNoEl && !docNoEl.value) {
+                docNoEl.value = 'RCV-NR-' + todayYmd.replace(/-/g, '') + '-' + Date.now().toString().slice(-3);
+            }
+
+            if (typeof populateWarehouseDropdowns === 'function') populateWarehouseDropdowns(true);
+            await ensureNoReqDependenciesLoaded();
+            populateNoReqCustomersDropdown();
+            populateNoReqProductHiddenSelect();
+            switchNoReqStockInTab(initialTab);
+            renderNoReqStockInReport();
+        }
+
+        function closeNoReqStockInModal(force = false) {
+            hideNoReqDropdown();
+            if (typeof AppNavigator !== 'undefined') AppNavigator.updateUI();
+            const modal = document.getElementById('noReqStockInModal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function switchNoReqStockInTab(tab = 'entry') {
+            const formEl = document.getElementById('noReqStockInForm');
+            const repEl = document.getElementById('noReqStockInReportSection');
+            const btnEntry = document.getElementById('btnNrTabEntry');
+            const btnRep = document.getElementById('btnNrTabReport');
+            const titleEl = document.getElementById('nrModalHeaderTitle');
+            const isRep = (tab === 'report');
+
+            if (formEl) formEl.classList.toggle('hidden', isRep);
+            if (repEl) repEl.classList.toggle('hidden', !isRep);
+            if (btnEntry) {
+                btnEntry.className = isRep
+                    ? 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600 transition whitespace-nowrap'
+                    : 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white border border-indigo-400 shadow transition whitespace-nowrap';
+            }
+            if (btnRep) {
+                btnRep.className = isRep
+                    ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-cyan-600 text-white border border-cyan-400 shadow transition whitespace-nowrap flex items-center gap-1.5'
+                    : 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-600 transition whitespace-nowrap flex items-center gap-1.5';
+            }
+            if (titleEl) {
+                titleEl.textContent = isRep ? 'รายงานรับสินค้าเข้าคลังไม่มีใบเบิก' : 'รับสินค้าเข้าคลังไม่มีใบเบิก';
+            }
+            if (isRep) {
+                renderNoReqStockInReport();
+            } else {
+                setTimeout(() => {
+                    const inp = document.getElementById('nrProductSearchInput');
+                    if (inp && !document.getElementById('nrProductId')?.value) inp.focus();
+                }, 80);
+            }
+        }
+
+        async function ensureNoReqDependenciesLoaded() {
+            try {
+                if (typeof db !== 'undefined' && db) {
+                    if (!Array.isArray(cachedInventory) || cachedInventory.length === 0) {
+                        const invSnap = await db.collection('inventory').get();
+                        cachedInventory = [];
+                        invSnap.forEach(doc => cachedInventory.push({ _id: doc.id, ...doc.data() }));
+                    }
+                    if (!Array.isArray(cachedCustomers) || cachedCustomers.length === 0) {
+                        const custSnap = await db.collection('customers').get();
+                        cachedCustomers = [];
+                        custSnap.forEach(doc => cachedCustomers.push({ _id: doc.id, ...doc.data() }));
+                    }
+                    if ((!Array.isArray(cachedStockCard) || cachedStockCard.length === 0) && (!Array.isArray(cachedFullStockCardAll) || cachedFullStockCardAll.length === 0)) {
+                        const scSnap = await db.collection('stock_card').orderBy('timestamp', 'desc').limit(500).get();
+                        cachedStockCard = [];
+                        scSnap.forEach(doc => cachedStockCard.push({ _id: doc.id, ...doc.data() }));
+                    }
+                }
+            } catch (err) {
+                console.warn('ensureNoReqDependenciesLoaded warning:', err);
+            }
+        }
+
+        function formatNrCustomerLabel(c) {
+            if (!c) return '';
+            const n = String(c.name || '').trim();
+            const s = String(c.site || '').trim();
+            if (n && s && n.toLowerCase() !== s.toLowerCase()) return `${n} — ${s}`;
+            return n || s || '';
+        }
+
+        function populateNoReqCustomersDropdown() {
+            const dl = document.getElementById('nrCustomerDatalist');
+            const hint = document.getElementById('nrCustomerCountHint');
+            const list = Array.isArray(cachedCustomers) ? [...cachedCustomers] : [];
+            list.sort((a, b) => formatNrCustomerLabel(a).localeCompare(formatNrCustomerLabel(b), 'th'));
+            const seen = new Set();
+            let html = '';
+            list.forEach(c => {
+                const label = formatNrCustomerLabel(c);
+                if (!label || seen.has(label.toLowerCase())) return;
+                seen.add(label.toLowerCase());
+                html += `<option value="${escNrHtml(label)}"></option>`;
+            });
+            if (dl) dl.innerHTML = html;
+            if (hint) hint.textContent = `(มีในฐานข้อมูล ${seen.size} รายการ)`;
+        }
+
+        function onNoReqCustomerSelected() {
+            // Unified single-field combobox (#nrCustomerSiteInput + #nrCustomerDatalist)
+        }
+
+        function toggleNrQuickAddCustomerBox(forceState) {
+            const box = document.getElementById('nrQuickAddCustomerBox');
+            if (!box) return;
+            const show = (typeof forceState === 'boolean') ? forceState : box.classList.contains('hidden');
+            box.classList.toggle('hidden', !show);
+            if (show) {
+                setTimeout(() => document.getElementById('nrQuickCustName')?.focus(), 50);
+            }
+        }
+
+        async function saveNrQuickAddCustomer() {
+            const name = (document.getElementById('nrQuickCustName')?.value || '').trim();
+            const site = (document.getElementById('nrQuickCustSite')?.value || '').trim();
+            if (!name && !site) {
+                alert('⚠️ กรุณาระบุชื่อลูกค้า หรือ ชื่อไซต์งาน อย่างน้อย 1 ช่องค่ะ');
+                return;
+            }
+            const finalName = name || site;
+            const finalSite = site || name;
+            const label = (finalName !== finalSite) ? `${finalName} — ${finalSite}` : finalName;
+            try {
+                let newId = 'local_' + Date.now();
+                if (typeof db !== 'undefined' && db) {
+                    const ref = await db.collection('customers').add({
+                        name: finalName,
+                        site: finalSite,
+                        phone: '',
+                        lineId: '',
+                        address: '',
+                        gps: '',
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+                    newId = ref.id;
+                }
+                if (!Array.isArray(cachedCustomers)) cachedCustomers = [];
+                cachedCustomers.push({ _id: newId, name: finalName, site: finalSite });
+                populateNoReqCustomersDropdown();
+                const inp = document.getElementById('nrCustomerSiteInput');
+                if (inp) inp.value = label;
+                if (document.getElementById('nrQuickCustName')) document.getElementById('nrQuickCustName').value = '';
+                if (document.getElementById('nrQuickCustSite')) document.getElementById('nrQuickCustSite').value = '';
+                toggleNrQuickAddCustomerBox(false);
+                if (typeof renderCustomerTable === 'function') renderCustomerTable(cachedCustomers);
+                alert(`✅ เพิ่มลูกค้า / ไซต์งาน "${label}" ลงฐานข้อมูลเรียบร้อยแล้วค่ะ`);
+            } catch (err) {
+                alert('❌ เพิ่มลูกค้าไม่สำเร็จ: ' + (err?.message || err));
+            }
+        }
+
+        function populateNoReqProductHiddenSelect() {
+            const sel = document.getElementById('nrProductId');
+            if (!sel) return;
+            const inv = Array.isArray(cachedInventory) ? cachedInventory : [];
+            sel.innerHTML = '<option value="">-- กรุณาเลือกสินค้า --</option>' + inv.map(p =>
+                `<option value="${escNrHtml(p._id)}">${escNrHtml(p.sku || '-')} : ${escNrHtml(p.name || '')} (คงเหลือ: ${p.stock || 0} ${escNrHtml(p.unit || 'ชิ้น')})</option>`
+            ).join('');
+        }
+
+        function filterNoReqProducts(query = '') {
+            const q = String(query || '').toLowerCase().trim();
+            const resBox = document.getElementById('nrProductSearchResults');
+            const clrBtn = document.getElementById('nrClearSearchBtn');
+            if (clrBtn) clrBtn.classList.toggle('hidden', !q);
+            if (!resBox) return;
+
+            const inv = Array.isArray(cachedInventory) ? cachedInventory : [];
+            const matched = inv.filter(p => {
+                if (!q) return true;
+                return String(p.name || '').toLowerCase().includes(q) ||
+                       String(p.sku || '').toLowerCase().includes(q) ||
+                       String(p.category || '').toLowerCase().includes(q);
+            }).slice(0, 60);
+
+            NoReqStockInState.searchActiveIdx = -1;
+            if (matched.length === 0) {
+                resBox.innerHTML = '<div class="p-3 text-center text-slate-400 text-xs">ไม่พบสินค้าที่ตรงกับคำค้นหา</div>';
+            } else {
+                resBox.innerHTML = matched.map((p, idx) => `
+                    <div data-nr-idx="${idx}" onclick="selectNoReqProduct('${escNrHtml(p._id)}')" class="px-3 py-2 hover:bg-indigo-600/30 cursor-pointer flex items-center justify-between gap-2 transition">
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold text-white truncate">${escNrHtml(p.name || '-')}</div>
+                            <div class="text-[11px] text-slate-400 font-mono truncate">SKU: ${escNrHtml(p.sku || '-')} • หมวด: ${escNrHtml(p.category || 'ทั่วไป')}</div>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <span class="text-xs font-bold text-emerald-400 font-mono">${Number(p.stock || 0).toLocaleString()}</span>
+                            <span class="text-[10px] text-slate-400">${escNrHtml(p.unit || 'ชิ้น')}</span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            resBox.classList.remove('hidden');
+        }
+
+        function showNoReqDropdown() {
+            const val = document.getElementById('nrProductSearchInput')?.value || '';
+            filterNoReqProducts(val);
+        }
+
+        function hideNoReqDropdown() {
+            const resBox = document.getElementById('nrProductSearchResults');
+            if (resBox) resBox.classList.add('hidden');
+        }
+
+        function toggleNoReqDropdown() {
+            const resBox = document.getElementById('nrProductSearchResults');
+            if (!resBox) return;
+            if (resBox.classList.contains('hidden')) showNoReqDropdown();
+            else hideNoReqDropdown();
+        }
+
+        function handleNoReqSearchKeydown(event) {
+            const resBox = document.getElementById('nrProductSearchResults');
+            if (!resBox || resBox.classList.contains('hidden')) return;
+            const items = resBox.querySelectorAll('[data-nr-idx]');
+            if (!items.length) return;
+            if (event.key === 'ArrowDown') {
+                event.preventDefault();
+                NoReqStockInState.searchActiveIdx = Math.min(items.length - 1, NoReqStockInState.searchActiveIdx + 1);
+                items.forEach((el, i) => el.classList.toggle('bg-indigo-600/40', i === NoReqStockInState.searchActiveIdx));
+            } else if (event.key === 'ArrowUp') {
+                event.preventDefault();
+                NoReqStockInState.searchActiveIdx = Math.max(0, NoReqStockInState.searchActiveIdx - 1);
+                items.forEach((el, i) => el.classList.toggle('bg-indigo-600/40', i === NoReqStockInState.searchActiveIdx));
+            } else if (event.key === 'Enter') {
+                event.preventDefault();
+                const targetIdx = NoReqStockInState.searchActiveIdx >= 0 ? NoReqStockInState.searchActiveIdx : 0;
+                items[targetIdx]?.click();
+            } else if (event.key === 'Escape') {
+                hideNoReqDropdown();
+            }
+        }
+
+        function selectNoReqProduct(prodId) {
+            const inv = Array.isArray(cachedInventory) ? cachedInventory : [];
+            const prod = inv.find(p => p._id === prodId);
+            if (!prod) return;
+            const sel = document.getElementById('nrProductId');
+            if (sel) sel.value = prod._id;
+            const inp = document.getElementById('nrProductSearchInput');
+            if (inp) inp.value = `${prod.sku ? prod.sku + ' — ' : ''}${prod.name || ''}`;
+            const badge = document.getElementById('nrSelectedProductBadge');
+            if (badge) badge.classList.remove('hidden');
+            if (document.getElementById('nrSelectedProductName')) {
+                document.getElementById('nrSelectedProductName').textContent = `${prod.sku ? '[' + prod.sku + '] ' : ''}${prod.name || ''}`;
+            }
+            if (document.getElementById('nrSelectedProductStock')) {
+                document.getElementById('nrSelectedProductStock').textContent = `(คงเหลือปัจจุบัน: ${Number(prod.stock || 0).toLocaleString()} ${prod.unit || 'ชิ้น'})`;
+            }
+            const clrBtn = document.getElementById('nrClearSearchBtn');
+            if (clrBtn) clrBtn.classList.remove('hidden');
+            hideNoReqDropdown();
+            onNoReqProductSelected();
+            setTimeout(() => document.getElementById('nrQty')?.focus(), 50);
+        }
+
+        function clearNoReqProductSearch(focusInput = false) {
+            if (document.getElementById('nrProductId')) document.getElementById('nrProductId').value = '';
+            if (document.getElementById('nrProductSearchInput')) document.getElementById('nrProductSearchInput').value = '';
+            if (document.getElementById('nrSelectedProductBadge')) document.getElementById('nrSelectedProductBadge').classList.add('hidden');
+            if (document.getElementById('nrClearSearchBtn')) document.getElementById('nrClearSearchBtn').classList.add('hidden');
+            if (document.getElementById('nrCurrentCostHint')) document.getElementById('nrCurrentCostHint').textContent = '';
+            if (document.getElementById('nrUnitConversionBadge')) document.getElementById('nrUnitConversionBadge').textContent = '';
+            hideNoReqDropdown();
+            if (focusInput) document.getElementById('nrProductSearchInput')?.focus();
+        }
+
+        function onNoReqProductSelected() {
+            const prodId = document.getElementById('nrProductId')?.value || '';
+            const prod = (Array.isArray(cachedInventory) ? cachedInventory : []).find(p => p._id === prodId);
+            if (!prod) return;
+
+            const uSel = document.getElementById('nrUnitSelect');
+            const uInp = document.getElementById('nrUnit');
+            const uRatio = document.getElementById('nrUnitRatio');
+            const opts = (typeof getProductUnitOptions === 'function')
+                ? getProductUnitOptions(prod)
+                : [{ name: prod.unit || 'ชิ้น', ratio: 1, isBase: true }];
+
+            if (uSel) {
+                uSel.innerHTML = opts.map(o => `<option value="${escNrHtml(o.name)}" data-ratio="${o.ratio}">${escNrHtml(o.name)}${o.isBase ? ' (หลัก x1)' : (o.ratio > 1 ? ` (x${o.ratio})` : '')}</option>`).join('');
+                uSel.value = opts[0].name;
+            }
+            if (uInp) uInp.value = opts[0].name;
+            if (uRatio) uRatio.value = String(opts[0].ratio || 1);
+
+            const costHint = document.getElementById('nrCurrentCostHint');
+            if (costHint) {
+                const curCost = parseFloat(prod.cost) || 0;
+                costHint.textContent = curCost > 0 ? `ทุนเดิม: ${curCost.toLocaleString()} บ.` : '';
+            }
+            updateNoReqUnitHint();
+        }
+
+        function handleNrUnitSelectChange() {
+            const uSel = document.getElementById('nrUnitSelect');
+            const uInp = document.getElementById('nrUnit');
+            const uRatio = document.getElementById('nrUnitRatio');
+            if (!uSel) return;
+            const opt = uSel.options[uSel.selectedIndex];
+            if (uInp) uInp.value = uSel.value || 'ชิ้น';
+            if (uRatio) uRatio.value = opt?.getAttribute('data-ratio') || '1';
+            updateNoReqUnitHint();
+        }
+
+        function updateNoReqUnitHint() {
+            const badge = document.getElementById('nrUnitConversionBadge');
+            if (!badge) return;
+            const prodId = document.getElementById('nrProductId')?.value || '';
+            const prod = (Array.isArray(cachedInventory) ? cachedInventory : []).find(p => p._id === prodId);
+            const qty = parseFloat(document.getElementById('nrQty')?.value) || 0;
+            const unit = (document.getElementById('nrUnit')?.value || 'ชิ้น').trim();
+            const baseUnit = prod?.unit || 'ชิ้น';
+            const ratio = (prod && typeof getProductUnitRatio === 'function')
+                ? getProductUnitRatio(prod, unit)
+                : (parseFloat(document.getElementById('nrUnitRatio')?.value) || 1);
+            if (document.getElementById('nrUnitRatio')) document.getElementById('nrUnitRatio').value = String(ratio);
+            if (qty > 0 && ratio > 1 && unit !== baseUnit) {
+                badge.textContent = `= ${(qty * ratio).toLocaleString()} ${baseUnit}`;
+            } else {
+                badge.textContent = '';
+            }
+        }
+
+        function readCurrentNrFormItem() {
+            const prodId = document.getElementById('nrProductId')?.value || '';
+            const qty = parseFloat(document.getElementById('nrQty')?.value) || 0;
+            if (!prodId || qty <= 0) return null;
+            const prod = (Array.isArray(cachedInventory) ? cachedInventory : []).find(p => p._id === prodId);
+            if (!prod) return null;
+            const baseUnit = prod.unit || 'ชิ้น';
+            const chosenUnit = (document.getElementById('nrUnit')?.value || '').trim() || baseUnit;
+            const ratio = (typeof getProductUnitRatio === 'function')
+                ? getProductUnitRatio(prod, chosenUnit)
+                : (parseFloat(document.getElementById('nrUnitRatio')?.value) || 1);
+            const baseQty = qty * ratio;
+            const rawCostStr = (document.getElementById('nrCost')?.value ?? '').trim();
+            const hasCustomCost = rawCostStr !== '';
+            const cost = hasCustomCost ? Math.max(0, parseFloat(rawCostStr) || 0) : 0;
+            return {
+                productId: prod._id,
+                sku: prod.sku || '',
+                name: prod.name || '-',
+                category: prod.category || 'ทั่วไป',
+                qty,
+                baseQty,
+                unit: chosenUnit,
+                baseUnit,
+                unitRatio: ratio,
+                hasCustomCost,
+                cost,
+                existingCost: parseFloat(prod.cost) || 0,
+                priceRetail: parseFloat(prod.priceRetail) || 0
+            };
+        }
+
+        function addNoReqDraftItem() {
+            const item = readCurrentNrFormItem();
+            if (!item) {
+                alert('⚠️ กรุณาเลือกสินค้าและระบุจำนวนรับเข้ามากกว่า 0 ก่อนกดเพิ่มลงตารางค่ะ');
+                return;
+            }
+            NoReqStockInState.draftItems.push(item);
+            renderNoReqDraftTable();
+            clearNoReqProductSearch(true);
+            if (document.getElementById('nrQty')) document.getElementById('nrQty').value = '';
+            if (document.getElementById('nrCost')) document.getElementById('nrCost').value = '';
+        }
+
+        function removeNoReqDraftItem(idx) {
+            NoReqStockInState.draftItems.splice(idx, 1);
+            renderNoReqDraftTable();
+        }
+
+        function clearNoReqDraftItems() {
+            NoReqStockInState.draftItems = [];
+            renderNoReqDraftTable();
+        }
+
+        function renderNoReqDraftTable() {
+            const wrap = document.getElementById('nrDraftItemsWrap');
+            const tbody = document.getElementById('nrDraftTableBody');
+            const cntEl = document.getElementById('nrDraftCount');
+            const qtyEl = document.getElementById('nrDraftTotalQty');
+            const list = NoReqStockInState.draftItems || [];
+            if (!wrap || !tbody) return;
+            if (list.length === 0) {
+                wrap.classList.add('hidden');
+                tbody.innerHTML = '';
+                return;
+            }
+            wrap.classList.remove('hidden');
+            const sumBase = list.reduce((s, x) => s + (parseFloat(x.baseQty) || 0), 0);
+            if (cntEl) cntEl.textContent = list.length.toLocaleString();
+            if (qtyEl) qtyEl.textContent = sumBase.toLocaleString();
+            tbody.innerHTML = list.map((it, idx) => `
+                <tr class="hover:bg-slate-800/60">
+                    <td class="px-2.5 py-1.5 text-center font-mono text-slate-400">${idx + 1}</td>
+                    <td class="px-2.5 py-1.5 font-mono text-emerald-400">${escNrHtml(it.sku || '-')}</td>
+                    <td class="px-2.5 py-1.5 text-white font-medium">${escNrHtml(it.name)}</td>
+                    <td class="px-2.5 py-1.5 text-right font-mono font-bold text-emerald-400">+${it.qty.toLocaleString()} ${escNrHtml(it.unit)}${it.unit !== it.baseUnit && it.unitRatio > 1 ? ` <span class="text-[10px] text-purple-300">(${it.baseQty.toLocaleString()} ${escNrHtml(it.baseUnit)})</span>` : ''}</td>
+                    <td class="px-2.5 py-1.5 text-right font-mono text-cyan-300">${it.hasCustomCost ? it.cost.toLocaleString() : '-'}</td>
+                    <td class="px-2.5 py-1.5 text-center"><button type="button" onclick="removeNoReqDraftItem(${idx})" class="text-rose-400 hover:text-rose-300 font-bold">✕</button></td>
+                </tr>
+            `).join('');
+        }
+
+        function getNoReqHeaderPayload() {
+            const docDate = (document.getElementById('nrDocDate')?.value || '').trim() || getNrTodayYmd();
+            const moveSubType = (document.getElementById('nrMoveSubType')?.value || '').trim() || 'รับสินค้าเข้าคลังไม่มีใบเบิก';
+            const customerSiteLabel = (document.getElementById('nrCustomerSiteInput')?.value || '').trim();
+            const matchedCust = (Array.isArray(cachedCustomers) ? cachedCustomers : []).find(c => formatNrCustomerLabel(c).toLowerCase() === customerSiteLabel.toLowerCase());
+            const custName = matchedCust ? (matchedCust.name || customerSiteLabel) : (customerSiteLabel.includes('—') ? customerSiteLabel.split('—')[0].trim() : customerSiteLabel);
+            const siteName = matchedCust ? (matchedCust.site || customerSiteLabel) : (customerSiteLabel.includes('—') ? customerSiteLabel.split('—').slice(1).join('—').trim() : customerSiteLabel);
+            const warehouse = document.getElementById('nrWarehouse')?.value || 'ICE Finlight & ICE Prosound Warehouse 01 (สำนักงานใหญ่)';
+            const docNo = (document.getElementById('nrDocNo')?.value || '').trim() || ('RCV-NR-' + docDate.replace(/-/g, '') + '-' + Date.now().toString().slice(-3));
+            const note = (document.getElementById('nrNote')?.value || '').trim();
+            const operator = (typeof getStoredAuthUser === 'function' && getStoredAuthUser()?.name) || 'Admin';
+            return { docDate, moveSubType, customerSiteLabel, customerName: custName, siteName, warehouse, docNo, note, operator };
+        }
+
+        async function saveNoReqStockIn(event) {
+            event.preventDefault();
+            if (typeof requirePermission === 'function' && !requirePermission('canAdd', 'รับสินค้าเข้าคลังไม่มีใบเบิก')) return;
+
+            const hdr = getNoReqHeaderPayload();
+            if (!hdr.customerSiteLabel) {
+                alert('⚠️ กรุณาเลือก หรือ พิมพ์ระบุ ชื่อลูกค้า / ไซต์งาน ก่อนบันทึกค่ะ');
+                document.getElementById('nrCustomerSiteInput')?.focus();
+                return;
+            }
+
+            const itemsToSave = [...(NoReqStockInState.draftItems || [])];
+            const currentFormItem = readCurrentNrFormItem();
+            if (currentFormItem) itemsToSave.push(currentFormItem);
+
+            if (itemsToSave.length === 0) {
+                alert('⚠️ กรุณาเลือกสินค้าและระบุจำนวนที่รับเข้ามากกว่า 0 อย่างน้อย 1 รายการค่ะ');
+                document.getElementById('nrProductSearchInput')?.focus();
+                return;
+            }
+
+            const btn = document.getElementById('nrSubmitBtn');
+            if (btn) { btn.disabled = true; btn.classList.add('opacity-60'); }
+
+            try {
+                const ts = (typeof buildFirestoreTimestampFromYmd === 'function')
+                    ? buildFirestoreTimestampFromYmd(hdr.docDate)
+                    : firebase.firestore.FieldValue.serverTimestamp();
+                const savedRows = [];
+
+                for (const it of itemsToSave) {
+                    const prodRef = db.collection('inventory').doc(it.productId);
+                    const prodDoc = await prodRef.get();
+                    if (!prodDoc.exists) continue;
+                    const prod = prodDoc.data();
+                    const curStock = parseFloat(prod.stock) || 0;
+                    const newStock = curStock + it.baseQty;
+                    const existingCost = (typeof getItemCostValue === 'function') ? getItemCostValue(prod) : (parseFloat(prod.cost) || 0);
+                    const unitPrice = (typeof getItemRetailValue === 'function') ? getItemRetailValue(prod) : (parseFloat(prod.priceRetail) || 0);
+                    const txCost = it.hasCustomCost ? it.cost : 0;
+
+                    const invPatch = {
+                        stock: newStock,
+                        warehouse: hdr.warehouse,
+                        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                    };
+                    if (it.hasCustomCost && it.cost > 0) invPatch.cost = it.cost;
+                    await prodRef.update(invPatch);
+
+                    const composedNote = [
+                        hdr.note || hdr.moveSubType,
+                        `[ลูกค้า/ไซต์: ${hdr.customerSiteLabel}]`,
+                        it.unit !== it.baseUnit ? `(${it.qty} ${it.unit} = ${it.baseQty} ${it.baseUnit})` : '',
+                        it.hasCustomCost ? `[ทุน ${it.cost.toLocaleString()} บ.]` : '[ไม่ระบุต้นทุน]'
+                    ].filter(Boolean).join(' ');
+
+                    const scPayload = {
+                        timestamp: ts,
+                        docDate: hdr.docDate,
+                        docNo: hdr.docNo,
+                        sku: prod.sku || it.sku || '',
+                        name: prod.name || it.name,
+                        category: prod.category || it.category || 'ทั่วไป',
+                        price: unitPrice,
+                        cost: txCost,
+                        type: hdr.moveSubType,
+                        noReqFlag: true,
+                        changeQty: it.baseQty,
+                        displayQty: it.qty,
+                        unit: it.unit,
+                        baseUnit: it.baseUnit,
+                        unitRatio: it.unitRatio,
+                        baseQty: it.baseQty,
+                        balanceQty: newStock,
+                        balanceVal: newStock * ((it.hasCustomCost && it.cost > 0) ? it.cost : (existingCost || unitPrice || 0)),
+                        warehouse: hdr.warehouse,
+                        site: hdr.customerSiteLabel,
+                        customerName: hdr.customerName,
+                        siteName: hdr.siteName,
+                        customerSiteLabel: hdr.customerSiteLabel,
+                        supplier: hdr.customerSiteLabel,
+                        source: 'admin.html',
+                        operator: hdr.operator,
+                        note: composedNote
+                    };
+
+                    const scRef = await db.collection('stock_card').add(scPayload);
+                    savedRows.push({ _id: scRef.id, ...scPayload });
+
+                    if (typeof FinlightAuditKernel !== 'undefined') {
+                        FinlightAuditKernel.record({
+                            sourceFile: 'admin.html',
+                            menu: '📈 สต๊อกการ์ด -> 📥 รับสินค้าเข้าคลังไม่มีใบเบิก',
+                            windowName: 'รับสินค้าเข้าคลังไม่มีใบเบิก (#noReqStockInModal)',
+                            buttonName: '💾 ยืนยันบันทึกรับสินค้าเข้าคลัง',
+                            actionType: 'NO_REQ_STOCK_IN',
+                            collectionName: 'stock_card',
+                            docId: scRef.id,
+                            docNo: hdr.docNo,
+                            docDate: hdr.docDate,
+                            summary: `${hdr.moveSubType} | ลูกค้า/ไซต์: ${hdr.customerSiteLabel} | ${scPayload.name} (+${it.baseQty} ${it.baseUnit}, คงเหลือ ${curStock} -> ${newStock})`,
+                            beforeData: { sku: scPayload.sku, stock: curStock },
+                            afterData: { sku: scPayload.sku, stock: newStock, docNo: hdr.docNo, customerSiteLabel: hdr.customerSiteLabel }
+                        });
+                    }
+                }
+
+                NoReqStockInState.lastSavedDoc = {
+                    ...hdr,
+                    items: itemsToSave,
+                    savedCount: savedRows.length
+                };
+                NoReqStockInState.draftItems = [];
+                renderNoReqDraftTable();
+                clearNoReqProductSearch(false);
+                if (document.getElementById('nrQty')) document.getElementById('nrQty').value = '';
+                if (document.getElementById('nrCost')) document.getElementById('nrCost').value = '';
+
+                const banner = document.getElementById('nrLastSavedBanner');
+                const bTxt = document.getElementById('nrLastSavedText');
+                const totalBase = itemsToSave.reduce((s, x) => s + (parseFloat(x.baseQty) || 0), 0);
+                if (banner && bTxt) {
+                    bTxt.textContent = `✅ บันทึกใบรับเลขที่ ${hdr.docNo} (${savedRows.length} รายการ / +${totalBase.toLocaleString()} ชิ้น | ลูกค้า/ไซต์: ${hdr.customerSiteLabel}) เรียบร้อยแล้ว!`;
+                    banner.classList.remove('hidden');
+                }
+
+                // เตรียมเลขที่เอกสารใหม่สำหรับใบถัดไป
+                if (document.getElementById('nrDocNo')) {
+                    document.getElementById('nrDocNo').value = 'RCV-NR-' + hdr.docDate.replace(/-/g, '') + '-' + Date.now().toString().slice(-3);
+                }
+
+                if (typeof loadInventoryData === 'function') loadInventoryData();
+                if (typeof loadStockCardData === 'function') await loadStockCardData();
+                if (typeof refreshThreeTotalsSummary === 'function') await refreshThreeTotalsSummary(true);
+                if (typeof initDashboard === 'function') initDashboard();
+                renderNoReqStockInReport();
+                alert(`✅ บันทึกรับสินค้าเข้าคลังไม่มีใบเบิกสำเร็จ!\n- เลขที่เอกสาร: ${hdr.docNo}\n- วันที่: ${hdr.docDate}\n- ลูกค้า / ไซต์งาน: ${hdr.customerSiteLabel}\n- จำนวนที่รับเข้า: ${savedRows.length} รายการ (+${totalBase.toLocaleString()} ชิ้น)\n* สามารถกดปุ่ม [🖨️ พิมพ์เอกสาร] หรือ [📊 ส่งออก Excel] ได้ทันทีค่ะ`);
+            } catch (err) {
+                console.error('saveNoReqStockIn error:', err);
+                alert('❌ บันทึกไม่สำเร็จ: ' + (err?.message || err));
+            } finally {
+                if (btn) { btn.disabled = false; btn.classList.remove('opacity-60'); }
+            }
+        }
+
+        function getNoReqStockInRecords() {
+            const source = (Array.isArray(cachedFullStockCardAll) && cachedFullStockCardAll.length > 0)
+                ? cachedFullStockCardAll
+                : (Array.isArray(cachedStockCard) ? cachedStockCard : []);
+            return source.filter(it => {
+                const t = String(it.type || '').trim();
+                const doc = String(it.docNo || '').trim().toUpperCase();
+                return Boolean(it.noReqFlag) || t.includes('ไม่มีใบเบิก') || doc.startsWith('RCV-NR');
+            });
+        }
+
+        function extractNrRecordCustomerSite(it) {
+            if (!it) return '-';
+            if (it.customerSiteLabel) return String(it.customerSiteLabel).trim();
+            const c = String(it.customerName || '').trim();
+            const s = String(it.siteName || '').trim();
+            if (c && s && c.toLowerCase() !== s.toLowerCase()) return `${c} — ${s}`;
+            if (c || s) return c || s;
+            if (it.supplier && String(it.supplier).trim()) return String(it.supplier).trim();
+            if (it.site && String(it.site).trim() && String(it.site).trim() !== String(it.warehouse || '').trim()) {
+                return String(it.site).trim();
+            }
+            const m = String(it.note || '').match(/\[ลูกค้า\/ไซต์:\s*([^\]]+)\]/);
+            if (m && m[1]) return m[1].trim();
+            return '-';
+        }
+
+        function populateNoReqReportCustomerFilter(allRecords) {
+            const sel = document.getElementById('nrRepCustomerFilter');
+            if (!sel) return;
+            const prev = sel.value;
+            const set = new Set();
+            (allRecords || []).forEach(r => {
+                const lbl = extractNrRecordCustomerSite(r);
+                if (lbl && lbl !== '-') set.add(lbl);
+            });
+            (Array.isArray(cachedCustomers) ? cachedCustomers : []).forEach(c => {
+                const lbl = formatNrCustomerLabel(c);
+                if (lbl) set.add(lbl);
+            });
+            const opts = Array.from(set).sort((a, b) => a.localeCompare(b, 'th'));
+            sel.innerHTML = `<option value="">-- ทุกชื่อลูกค้า / ทุกไซต์งาน (${opts.length}) --</option>` +
+                opts.map(v => `<option value="${escNrHtml(v)}">${escNrHtml(v)}</option>`).join('');
+            if (prev && opts.includes(prev)) sel.value = prev;
+        }
+
+        function setNoReqReportQuickRange(mode = 'all') {
+            const fromEl = document.getElementById('nrRepDateFrom');
+            const toEl = document.getElementById('nrRepDateTo');
+            if (!fromEl || !toEl) return;
+            const today = getNrTodayYmd();
+            const [y, m] = today.split('-');
+            if (mode === 'today') {
+                fromEl.value = today;
+                toEl.value = today;
+            } else if (mode === 'month') {
+                const lastDay = new Date(parseInt(y, 10), parseInt(m, 10), 0).getDate();
+                fromEl.value = `${y}-${m}-01`;
+                toEl.value = `${y}-${m}-${String(lastDay).padStart(2, '0')}`;
+            } else if (mode === 'year') {
+                fromEl.value = `${y}-01-01`;
+                toEl.value = `${y}-12-31`;
+            } else {
+                fromEl.value = '';
+                toEl.value = '';
+            }
+            renderNoReqStockInReport();
+        }
+
+        function resetNoReqReportFilters() {
+            if (document.getElementById('nrRepCustomerFilter')) document.getElementById('nrRepCustomerFilter').value = '';
+            if (document.getElementById('nrRepSearchInput')) document.getElementById('nrRepSearchInput').value = '';
+            if (document.getElementById('nrRepDateFrom')) document.getElementById('nrRepDateFrom').value = '';
+            if (document.getElementById('nrRepDateTo')) document.getElementById('nrRepDateTo').value = '';
+            renderNoReqStockInReport();
+        }
+
+        function renderNoReqStockInReport() {
+            const allRecords = getNoReqStockInRecords();
+            const badgeEl = document.getElementById('nrReportCountBadge');
+            if (badgeEl) badgeEl.textContent = allRecords.length.toLocaleString();
+            populateNoReqReportCustomerFilter(allRecords);
+
+            const custFilter = (document.getElementById('nrRepCustomerFilter')?.value || '').trim().toLowerCase();
+            const q = (document.getElementById('nrRepSearchInput')?.value || '').trim().toLowerCase();
+            const dFrom = (document.getElementById('nrRepDateFrom')?.value || '').trim();
+            const dTo = (document.getElementById('nrRepDateTo')?.value || '').trim();
+
+            const filtered = allRecords.filter(it => {
+                const custSite = extractNrRecordCustomerSite(it);
+                const ymd = (typeof getStockCardLocalDateStr === 'function') ? getStockCardLocalDateStr(it) : (it.docDate || '');
+                if (custFilter && custSite.toLowerCase() !== custFilter && !custSite.toLowerCase().includes(custFilter)) return false;
+                if (dFrom && (!ymd || ymd < dFrom)) return false;
+                if (dTo && (!ymd || ymd > dTo)) return false;
+                if (q) {
+                    const hay = `${custSite} ${it.docNo || ''} ${it.sku || ''} ${it.name || ''} ${it.warehouse || ''} ${it.note || ''} ${it.operator || ''}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+
+            NoReqStockInState.filteredReportRows = filtered;
+
+            let sumQty = 0;
+            let sumVal = 0;
+            const tbody = document.getElementById('nrReportTableBody');
+            const canEditSc = typeof hasPermission === 'function' ? hasPermission('canEdit') : true;
+            const canDelSc = typeof hasPermission === 'function' ? hasPermission('canDelete') : true;
+
+            if (tbody) {
+                if (filtered.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="11" class="text-center py-8 text-slate-400">ไม่พบรายการรับสินค้าเข้าคลังไม่มีใบเบิกตามเงื่อนไขที่เลือก</td></tr>';
+                } else {
+                    tbody.innerHTML = filtered.map((it, idx) => {
+                        const absQty = Math.abs(parseFloat(it.changeQty) || 0);
+                        const uPrice = (typeof getItemUnitPrice === 'function') ? getItemUnitPrice(it) : (parseFloat(it.cost) || 0);
+                        const val = absQty * uPrice;
+                        sumQty += absQty;
+                        sumVal += val;
+                        const dateStr = (typeof formatStockCardDateDisplay === 'function') ? formatStockCardDateDisplay(it) : (it.docDate || '-');
+                        const custSite = extractNrRecordCustomerSite(it);
+                        const docNo = it.docNo || (it._id ? it._id.slice(0, 8) : '-');
+                        return `<tr class="hover:bg-slate-800/60 transition">
+                            <td class="px-2.5 py-2 text-center font-mono text-slate-400">${idx + 1}</td>
+                            <td class="px-3 py-2 font-mono text-slate-300 whitespace-nowrap">${escNrHtml(dateStr)}</td>
+                            <td class="px-3 py-2 font-mono text-indigo-300 font-bold whitespace-nowrap">${escNrHtml(docNo)}</td>
+                            <td class="px-3 py-2 text-emerald-300 font-semibold">${escNrHtml(custSite)}</td>
+                            <td class="px-3 py-2 font-mono text-cyan-300 whitespace-nowrap">${escNrHtml(it.sku || '-')}</td>
+                            <td class="px-3 py-2 text-white font-medium">${escNrHtml(it.name || '-')}</td>
+                            <td class="px-3 py-2 text-slate-300 whitespace-nowrap">${escNrHtml(it.warehouse || '-')}</td>
+                            <td class="px-3 py-2 text-right font-mono font-bold text-emerald-400 whitespace-nowrap">+${absQty.toLocaleString()} <span class="text-[10px] text-slate-400">${escNrHtml(it.baseUnit || it.unit || 'ชิ้น')}</span></td>
+                            <td class="px-3 py-2 text-right font-mono text-green-400 whitespace-nowrap">${val.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                            <td class="px-3 py-2 text-slate-300 max-w-[220px] truncate" title="${escNrHtml((it.operator ? it.operator + ': ' : '') + (it.note || ''))}">${escNrHtml(it.operator || 'Admin')} • ${escNrHtml(it.note || '-')}</td>
+                            <td class="px-3 py-2 text-center whitespace-nowrap">
+                                <div class="inline-flex items-center gap-1">
+                                    <button type="button" onclick="printNoReqStockInByDocNo('${escNrHtml(docNo)}')" class="px-1.5 py-0.5 bg-blue-500/20 hover:bg-blue-500/40 text-blue-300 rounded border border-blue-500/40 text-[10px]" title="พิมพ์ใบรับสินค้าเข้า A4">🖨️</button>
+                                    ${canEditSc && it._id ? `<button type="button" onclick="openEditStockCardModal('${escNrHtml(it._id)}')" class="px-1.5 py-0.5 bg-amber-500/20 hover:bg-amber-500/40 text-amber-300 rounded border border-amber-500/40 text-[10px]" title="แก้ไข">✏️</button>` : ''}
+                                    ${canDelSc && it._id ? `<button type="button" onclick="deleteStockCardRecord('${escNrHtml(it._id)}')" class="px-1.5 py-0.5 bg-rose-500/20 hover:bg-rose-500/40 text-rose-300 rounded border border-rose-500/40 text-[10px]" title="ลบและคืนสต๊อก">🗑️</button>` : ''}
+                                </div>
+                            </td>
+                        </tr>`;
+                    }).join('');
+                }
+            }
+
+            if (document.getElementById('nrRepKpiCount')) document.getElementById('nrRepKpiCount').textContent = filtered.length.toLocaleString();
+            if (document.getElementById('nrRepKpiQty')) document.getElementById('nrRepKpiQty').textContent = sumQty.toLocaleString();
+            if (document.getElementById('nrRepKpiVal')) document.getElementById('nrRepKpiVal').textContent = sumVal.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function buildCurrentOrLastNoReqDocForOutput() {
+            const hdr = getNoReqHeaderPayload();
+            const liveItems = [...(NoReqStockInState.draftItems || [])];
+            const cur = readCurrentNrFormItem();
+            if (cur) liveItems.push(cur);
+            if (liveItems.length > 0) {
+                return { ...hdr, items: liveItems };
+            }
+            if (NoReqStockInState.lastSavedDoc && Array.isArray(NoReqStockInState.lastSavedDoc.items) && NoReqStockInState.lastSavedDoc.items.length > 0) {
+                return NoReqStockInState.lastSavedDoc;
+            }
+            return null;
+        }
+
+        function printNoReqStockInCurrentDoc() {
+            if (typeof requirePermission === 'function' && !requirePermission('canPrint', 'พิมพ์ใบรับสินค้าเข้าคลังไม่มีใบเบิก A4')) return;
+            const doc = buildCurrentOrLastNoReqDocForOutput();
+            if (!doc) {
+                alert('⚠️ ยังไม่มีรายการสินค้าสำหรับพิมพ์ กรุณาเลือกสินค้าและจำนวน (หรือบันทึกรายการก่อน) ค่ะ');
+                return;
+            }
+            renderNoReqDocPrintA4(doc);
+        }
+
+        function printNoReqStockInByDocNo(docNo) {
+            if (typeof requirePermission === 'function' && !requirePermission('canPrint', 'พิมพ์ใบรับสินค้าเข้าคลังไม่มีใบเบิก A4')) return;
+            const rows = getNoReqStockInRecords().filter(r => String(r.docNo || '') === String(docNo || ''));
+            if (rows.length === 0) {
+                alert('⚠️ ไม่พบข้อมูลเอกสารเลขที่ ' + docNo);
+                return;
+            }
+            const first = rows[0];
+            const doc = {
+                docNo: first.docNo || docNo,
+                docDate: first.docDate || ((typeof getStockCardLocalDateStr === 'function') ? getStockCardLocalDateStr(first) : '-'),
+                moveSubType: first.type || 'รับสินค้าเข้าคลังไม่มีใบเบิก',
+                customerSiteLabel: extractNrRecordCustomerSite(first),
+                warehouse: first.warehouse || '-',
+                operator: first.operator || 'Admin',
+                note: first.note || '-',
+                items: rows.map(r => ({
+                    sku: r.sku || '-',
+                    name: r.name || '-',
+                    qty: r.displayQty !== undefined ? parseFloat(r.displayQty) : Math.abs(parseFloat(r.changeQty) || 0),
+                    baseQty: Math.abs(parseFloat(r.changeQty) || 0),
+                    unit: r.unit || r.baseUnit || 'ชิ้น',
+                    baseUnit: r.baseUnit || r.unit || 'ชิ้น',
+                    cost: parseFloat(r.cost) || 0
+                }))
+            };
+            renderNoReqDocPrintA4(doc);
+        }
+
+        function renderNoReqDocPrintA4(doc) {
+            const items = doc.items || [];
+            let sumQty = 0;
+            let sumVal = 0;
+            const rowsHtml = items.map((it, i) => {
+                const q = parseFloat(it.baseQty ?? it.qty) || 0;
+                const c = parseFloat(it.cost) || 0;
+                const lineVal = q * c;
+                sumQty += q;
+                sumVal += lineVal;
+                return `<tr>
+                    <td style="text-align:center;">${i + 1}</td>
+                    <td style="font-family:monospace;">${escNrHtml(it.sku || '-')}</td>
+                    <td>${escNrHtml(it.name || '-')}</td>
+                    <td style="text-align:right;font-weight:700;color:#047857;">+${q.toLocaleString()}</td>
+                    <td style="text-align:center;">${escNrHtml(it.baseUnit || it.unit || 'ชิ้น')}</td>
+                    <td style="text-align:right;">${c > 0 ? c.toLocaleString(undefined, { minimumFractionDigits: 2 }) : '-'}</td>
+                    <td style="text-align:right;">${lineVal > 0 ? lineVal.toLocaleString(undefined, { minimumFractionDigits: 2 }) : '-'}</td>
+                </tr>`;
+            }).join('');
+
+            const html = `<html><head><title>ใบรับสินค้าเข้าคลังไม่มีใบเบิก ${escNrHtml(doc.docNo)}</title><style>
+                #resilientPrintContent { font-family:'Sarabun',sans-serif; padding:18px; color:#0f172a !important; background:#f8fafc !important; }
+                #resilientPrintContent h1 { font-size:20px; font-weight:800; margin:0 0 4px 0; color:#3730a3 !important; }
+                #resilientPrintContent .sub { font-size:12px; color:#475569 !important; margin-bottom:10px; }
+                #resilientPrintContent .meta { font-size:13px; line-height:1.7; background:#eef2ff !important; border:1px solid #c7d2fe !important; border-radius:8px; padding:10px 12px; margin-bottom:12px; color:#0f172a !important; }
+                #resilientPrintContent table { width:100%; border-collapse:collapse; font-size:13px; background:#ffffff !important; }
+                #resilientPrintContent th { background:#e0e7ff !important; border:1px solid #334155 !important; padding:7px; color:#0f172a !important; }
+                #resilientPrintContent td { border:1px solid #64748b !important; padding:6px 8px; color:#0f172a !important; }
+                #resilientPrintContent .sig-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-top:28px; text-align:center; font-size:12px; }
+                #resilientPrintContent .sig-line { border-top:1px dashed #475569; margin-top:34px; padding-top:6px; }
+                @media print { @page { size: A4 portrait; margin: 10mm; } #resilientPrintContent, #resilientPrintContent td { background:#ffffff !important; color:#000000 !important; } }
+            </style></head><body>
+                <h1>ใบรับสินค้าเข้าคลัง (ไม่มีใบเบิกจ่าย)</h1>
+                <div class="sub">ระบบบริหารคลังอุปกรณ์ ICE Finlight &amp; ICE Prosound — เอกสารรับเข้าคลังโดยตรง (Direct Inbound without Requisition)</div>
+                <div class="meta">
+                    <strong>เลขที่เอกสาร:</strong> ${escNrHtml(doc.docNo || '-')} &nbsp;|&nbsp; <strong>วัน/เดือน/ปี ที่รับเข้า:</strong> ${escNrHtml(doc.docDate || '-')} &nbsp;|&nbsp; <strong>ประเภท:</strong> ${escNrHtml(doc.moveSubType || 'รับสินค้าเข้าคลังไม่มีใบเบิก')}<br>
+                    <strong>ชื่อลูกค้า / ไซต์งาน:</strong> ${escNrHtml(doc.customerSiteLabel || '-')} &nbsp;|&nbsp; <strong>คลังปลายทาง:</strong> ${escNrHtml(doc.warehouse || '-')}<br>
+                    <strong>ผู้บันทึก:</strong> ${escNrHtml(doc.operator || 'Admin')} &nbsp;|&nbsp; <strong>หมายเหตุ:</strong> ${escNrHtml(doc.note || '-')}
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width:7%;">ที่</th>
+                            <th style="width:16%;">รหัส SKU</th>
+                            <th style="width:35%;">รายการสินค้า / อุปกรณ์</th>
+                            <th style="width:11%;text-align:right;">จำนวนรับเข้า</th>
+                            <th style="width:9%;">หน่วย</th>
+                            <th style="width:11%;text-align:right;">ทุน/หน่วย</th>
+                            <th style="width:11%;text-align:right;">มูลค่ารวม</th>
+                        </tr>
+                    </thead>
+                    <tbody>${rowsHtml}</tbody>
+                    <tfoot>
+                        <tr style="background:#f1f5f9;font-weight:800;">
+                            <td colspan="3" style="text-align:right;">รวมทั้งสิ้น (${items.length} รายการ)</td>
+                            <td style="text-align:right;color:#047857;">+${sumQty.toLocaleString()}</td>
+                            <td style="text-align:center;">ชิ้น</td>
+                            <td></td>
+                            <td style="text-align:right;">${sumVal.toLocaleString(undefined, { minimumFractionDigits: 2 })}</td>
+                        </tr>
+                    </tfoot>
+                </table>
+                <div class="sig-grid">
+                    <div><div class="sig-line">ผู้ส่งมอบสินค้า / ตัวแทนลูกค้า-ไซต์งาน<br>(วันที่ ........../........../..........)</div></div>
+                    <div><div class="sig-line">ผู้ตรวจรับสินค้าเข้าคลัง (${escNrHtml(doc.operator || 'Admin')})<br>(วันที่ ........../........../..........)</div></div>
+                    <div><div class="sig-line">ผู้อนุมัติ / หัวหน้าคลัง<br>(วันที่ ........../........../..........)</div></div>
+                </div>
+            </body></html>`;
+            renderResilientPrintDocument(html, `ใบรับสินค้าเข้าคลังไม่มีใบเบิก_${doc.docNo || getNrTodayYmd()}`);
+        }
+
+        function exportNoReqStockInCurrentCsv() {
+            const doc = buildCurrentOrLastNoReqDocForOutput();
+            if (!doc) {
+                alert('⚠️ ยังไม่มีรายการสินค้าสำหรับส่งออก กรุณาเลือกสินค้าและจำนวน (หรือบันทึกรายการก่อน) ค่ะ');
+                return;
+            }
+            const headers = ['เลขที่เอกสาร', 'วัน/เดือน/ปี', 'ประเภท', 'ชื่อลูกค้า/ไซต์งาน', 'คลังสินค้า', 'รหัส SKU', 'ชื่อสินค้า', 'จำนวนรับเข้า', 'หน่วยนับ', 'ทุนต่อหน่วย', 'มูลค่ารวม', 'ผู้บันทึก', 'หมายเหตุ'];
+            const body = (doc.items || []).map(it => {
+                const q = parseFloat(it.baseQty ?? it.qty) || 0;
+                const c = parseFloat(it.cost) || 0;
+                return [doc.docNo, doc.docDate, doc.moveSubType, doc.customerSiteLabel, doc.warehouse, it.sku || '', it.name || '', q, it.baseUnit || it.unit || 'ชิ้น', c, q * c, doc.operator || 'Admin', doc.note || ''];
+            });
+            const csv = '\uFEFF' + [headers, ...body].map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+            a.download = `Finlight_NoReqStockIn_${doc.docNo || getNrTodayYmd()}.csv`;
+            a.click();
+        }
+
+        function printNoReqStockInReportA4() {
+            if (typeof requirePermission === 'function' && !requirePermission('canPrint', 'พิมพ์รายงานรับสินค้าเข้าคลังไม่มีใบเบิก A4')) return;
+            const rows = NoReqStockInState.filteredReportRows || [];
+            if (rows.length === 0) {
+                alert('⚠️ ไม่มีรายการในรายงานสำหรับพิมพ์ค่ะ');
+                return;
+            }
+            const custTxt = document.getElementById('nrRepCustomerFilter')?.value || 'ทุกชื่อลูกค้า / ทุกไซต์งาน';
+            const dFrom = document.getElementById('nrRepDateFrom')?.value || 'ทั้งหมด';
+            const dTo = document.getElementById('nrRepDateTo')?.value || 'ทั้งหมด';
+            let sumQty = 0;
+            let sumVal = 0;
+            const trs = rows.map((it, i) => {
+                const q = Math.abs(parseFloat(it.changeQty) || 0);
+                const uPrice = (typeof getItemUnitPrice === 'function') ? getItemUnitPrice(it) : (parseFloat(it.cost) || 0);
+                const val = q * uPrice;
+                sumQty += q;
+                sumVal += val;
+                const dateStr = (typeof formatStockCardDateDisplay === 'function') ? formatStockCardDateDisplay(it) : (it.docDate || '-');
+                return `<tr>
+                    <td style="text-align:center;">${i + 1}</td>
+                    <td style="white-space:nowrap;">${escNrHtml(dateStr)}</td>
+                    <td style="font-family:monospace;">${escNrHtml(it.docNo || '-')}</td>
+                    <td>${escNrHtml(extractNrRecordCustomerSite(it))}</td>
+                    <td style="font-family:monospace;">${escNrHtml(it.sku || '-')}</td>
+                    <td>${escNrHtml(it.name || '-')}</td>
+                    <td style="text-align:right;font-weight:700;color:#047857;">+${q.toLocaleString()} ${escNrHtml(it.baseUnit || it.unit || 'ชิ้น')}</td>
+                    <td style="text-align:right;">${val.toLocaleString(undefined, { minimumFractionDigits: 2 })}</td>
+                    <td>${escNrHtml(it.note || '-')}</td>
+                </tr>`;
+            }).join('');
+
+            const html = `<html><head><title>รายงานรับสินค้าเข้าคลังไม่มีใบเบิก</title><style>
+                #resilientPrintContent { font-family:'Sarabun',sans-serif; padding:16px; color:#0f172a !important; background:#f8fafc !important; }
+                #resilientPrintContent h1 { font-size:19px; font-weight:800; margin:0 0 4px 0; color:#3730a3 !important; }
+                #resilientPrintContent .meta { font-size:12.5px; margin-bottom:10px; color:#1e293b !important; }
+                #resilientPrintContent table { width:100%; border-collapse:collapse; font-size:12px; background:#ffffff !important; }
+                #resilientPrintContent th { background:#e0e7ff !important; border:1px solid #334155 !important; padding:6px; color:#0f172a !important; }
+                #resilientPrintContent td { border:1px solid #64748b !important; padding:5px 6px; color:#0f172a !important; }
+                @media print { @page { size: A4 landscape; margin: 10mm; } #resilientPrintContent, #resilientPrintContent td { background:#ffffff !important; color:#000000 !important; } }
+            </style></head><body>
+                <h1>รายงานรับสินค้าเข้าคลังแบบไม่มีใบเบิก</h1>
+                <div class="meta"><strong>ลูกค้า / ไซต์งาน:</strong> ${escNrHtml(custTxt)} &nbsp;|&nbsp; <strong>ช่วงวัน/เดือน/ปี:</strong> ${escNrHtml(dFrom)} ถึง ${escNrHtml(dTo)} &nbsp;|&nbsp; <strong>จำนวนรายการ:</strong> ${rows.length.toLocaleString()} รายการ &nbsp;|&nbsp; <strong>รวมรับเข้า:</strong> +${sumQty.toLocaleString()} ชิ้น &nbsp;|&nbsp; <strong>มูลค่ารวม:</strong> ${sumVal.toLocaleString(undefined, { minimumFractionDigits: 2 })} บาท</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width:4%;">ที่</th>
+                            <th style="width:11%;">วัน/เดือน/ปี</th>
+                            <th style="width:13%;">เลขที่เอกสาร</th>
+                            <th style="width:16%;">ลูกค้า / ไซต์งาน</th>
+                            <th style="width:10%;">SKU</th>
+                            <th style="width:19%;">ชื่อสินค้า / อุปกรณ์</th>
+                            <th style="width:9%;text-align:right;">รับเข้า</th>
+                            <th style="width:8%;text-align:right;">มูลค่า</th>
+                            <th style="width:10%;">หมายเหตุ</th>
+                        </tr>
+                    </thead>
+                    <tbody>${trs}</tbody>
+                </table>
+            </body></html>`;
+            renderResilientPrintDocument(html, `รายงานรับสินค้าเข้าไม่มีใบเบิก_${getNrTodayYmd()}`);
+        }
+
+        function exportNoReqStockInReportCsv() {
+            const rows = NoReqStockInState.filteredReportRows || [];
+            if (rows.length === 0) {
+                alert('⚠️ ไม่มีรายการในรายงานสำหรับส่งออกค่ะ');
+                return;
+            }
+            const headers = ['ลำดับ', 'วัน/เดือน/ปี', 'เลขที่เอกสาร', 'ลูกค้า/ไซต์งาน', 'รหัส SKU', 'ชื่อสินค้า', 'คลังสินค้า', 'จำนวนรับเข้า', 'หน่วยนับ', 'มูลค่า(ทุน)', 'ผู้บันทึก', 'หมายเหตุ'];
+            const body = rows.map((it, idx) => {
+                const q = Math.abs(parseFloat(it.changeQty) || 0);
+                const uPrice = (typeof getItemUnitPrice === 'function') ? getItemUnitPrice(it) : (parseFloat(it.cost) || 0);
+                const dateStr = (typeof formatStockCardDateDisplay === 'function') ? formatStockCardDateDisplay(it) : (it.docDate || '-');
+                return [idx + 1, dateStr, it.docNo || '', extractNrRecordCustomerSite(it), it.sku || '', it.name || '', it.warehouse || '', q, it.baseUnit || it.unit || 'ชิ้น', q * uPrice, it.operator || 'Admin', it.note || ''];
+            });
+            const csv = '\uFEFF' + [headers, ...body].map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+            a.download = `Finlight_NoReqStockIn_Report_${getNrTodayYmd()}.csv`;
             a.click();
         }
     </script>

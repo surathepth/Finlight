@@ -2,7 +2,9 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>ICE Finlight — ชุดนำเสนอทางเดินเอกสาร 9 ชนิด (14 สไลด์ตัวอักษรใหญ่พิเศษ)</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="ICE Finlight — ชุดนำเสนอทางเดินเอกสาร 9 ชนิด (14 สไลด์)">
@@ -55,6 +57,7 @@
   .cbtn-fs { background: #0284c7; color: #ffffff; border-color: #7dd3fc; }
   .cbtn-fs.active { background: #ef4444; color: #ffffff; border-color: #fca5a5; }
   .cbtn-share { background: #7c3aed; color: #ffffff; border-color: #c4b5fd; }
+  .cbtn-viewmode { background: #0f766e; color: #ffffff; border-color: #5eead4; }
   .cbtn-mode { background: #e0f2fe; color: #075985; }
   .cbtn-edit { background: #fef08a; color: #713f12; }
   .cbtn-edit.on { background: #22c55e; color: #fff; }
@@ -84,12 +87,40 @@
   }
   .fs-float-btn:hover { opacity: 1; background: #0f172a; }
 
-  body.is-fullscreen .ctrl-bar { transform: translateY(-100%); opacity: 0; }
+  body.is-fullscreen .ctrl-bar { transform: translateY(-100%); opacity: 0; pointer-events: none; }
   body.is-fullscreen .ctrl-bar:hover,
-  body.is-fullscreen .ctrl-bar.bar-peek { transform: translateY(0); opacity: 1; }
+  body.is-fullscreen .ctrl-bar.bar-peek { transform: translateY(0); opacity: 1; pointer-events: auto; }
   body.is-fullscreen .fs-hover-zone { display: block; }
   body.is-fullscreen .fs-float-btn { display: inline-flex; align-items: center; gap: 5px; }
-  body.is-fullscreen .stage-viewport { top: 0; padding: 2px; }
+  body.is-fullscreen .stage-viewport { top: 0 !important; padding: 2px !important; }
+
+  /* Tap-to-start hint shown only when curStep === 0 */
+  .tap-start-hint {
+    position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%);
+    background: rgba(15, 23, 42, 0.9); color: #fef08a; border: 2px solid #4ade80;
+    border-radius: 16px; padding: 14px 22px; text-align: center;
+    font-size: 20px; font-weight: 800; box-shadow: 0 14px 36px rgba(0,0,0,0.35);
+    z-index: 5; pointer-events: none; max-width: 90%;
+  }
+  .tap-start-hint small { display: block; margin-top: 4px; font-size: 14px; color: #bbf7d0; font-weight: 700; }
+  body.step-started .tap-start-hint,
+  body.show-all .tap-start-hint,
+  body.overview-mode .tap-start-hint,
+  body.edit-mode .tap-start-hint { display: none !important; }
+
+  /* Mobile Bottom Thumb Dock (Hidden on Desktop, Visible on Mobile/Tablet <= 960px) */
+  .mob-bottom-dock {
+    display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 9998;
+    background: linear-gradient(90deg, #0f172a 0%, #1e293b 100%);
+    border-top: 1.5px solid #334155;
+    padding: 7px 8px calc(7px + env(safe-area-inset-bottom, 0px));
+    gap: 6px; align-items: center; justify-content: space-between;
+    box-shadow: 0 -8px 24px rgba(0,0,0,0.45);
+  }
+  .mob-bottom-dock .cbtn { flex: 1; justify-content: center; padding: 9px 6px; font-size: 13px; border-radius: 10px; }
+  .mob-bottom-dock .cbtn-next { flex: 1.45; font-size: 14px; }
+  .mob-table-hint { display: none; font-size: 12px; font-weight: 800; color: #0c4a6e; background: #e0f2fe; border: 1px solid #38bdf8; border-radius: 8px; padding: 4px 10px; text-align: center; margin-bottom: 6px; }
+  .rbac-scroll-wrap { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
 
   /* Viewport & Auto-Fit 1600x900 Stage */
   .stage-viewport {
@@ -315,10 +346,118 @@
   .a-list { font-size: 22px; line-height: 1.5; color: var(--ink-soft); font-weight: 700; }
   .a-who { background: rgba(255,255,255,0.95); border-radius: 14px; padding: 11px 14px; font-size: 20.5px; font-weight: 900; color: var(--ink); border: 2px solid rgba(15,23,42,0.14); text-align: center; }
 
+  @media (max-width: 960px) {
+    .ctrl-bar {
+      height: auto; flex-direction: column; align-items: stretch;
+      padding: 5px 6px; gap: 4px;
+    }
+    .ctrl-left { width: 100%; justify-content: space-between; font-size: 12px; }
+    .ctrl-btns {
+      width: 100%; flex-wrap: wrap; justify-content: center;
+      overflow-x: visible; gap: 3px;
+    }
+    .mob-hide-top { display: none !important; }
+    .cbtn { padding: 4px 6px; font-size: 11px; border-radius: 6px; }
+    .mob-bottom-dock { display: flex; }
+    .stage-viewport { bottom: 56px; }
+    body.is-fullscreen .mob-bottom-dock { background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(8px); }
+    body.is-fullscreen .stage-viewport { bottom: 56px !important; }
+    .tap-start-hint { font-size: 15px; padding: 12px 14px; }
+  }
+
+  /* MOBILE VERTICAL CARD MODE: Big Readable Cards, Zero Tiny Zoom! */
+  body.mobile-card-mode .stage-viewport {
+    display: block; overflow-y: auto; overflow-x: hidden;
+    -webkit-overflow-scrolling: touch; padding: 8px 8px 18px;
+  }
+  body.mobile-card-mode .slide-scaler {
+    width: 100% !important; height: auto !important;
+    transform: none !important; margin: 0 auto;
+  }
+  body.mobile-card-mode .slide {
+    width: 100% !important; height: auto !important; min-height: 70dvh;
+    padding: 12px 12px 14px; border-radius: 14px; gap: 10px;
+  }
+  body.mobile-card-mode .anim-step { transform: translateY(14px) scale(0.985); }
+  body.mobile-card-mode .anim-step.revealed { transform: translateY(0) scale(1); }
+  body.mobile-card-mode .slide-topbar { flex-wrap: wrap; gap: 6px; padding-bottom: 6px; }
+  body.mobile-card-mode .tb-brand { font-size: 13px; flex-wrap: wrap; gap: 6px; }
+  body.mobile-card-mode .brand-chip { font-size: 12px; padding: 2px 9px; }
+  body.mobile-card-mode .progress-track { flex-wrap: wrap; gap: 4px; }
+  body.mobile-card-mode .p-dot { min-width: 30px; height: 24px; font-size: 12px; padding: 0 5px; }
+  body.mobile-card-mode .slide-foot { flex-direction: column; align-items: flex-start; gap: 3px; font-size: 12px; }
+
+  /* Mobile Slide 1 Cover */
+  body.mobile-card-mode .cover-wrap { gap: 10px; padding: 4px 0; }
+  body.mobile-card-mode .cover-hero { flex-direction: column; text-align: center; padding: 14px 12px; gap: 10px; border-radius: 14px; }
+  body.mobile-card-mode .cover-logo { width: 72px; height: 72px; border-radius: 16px; font-size: 26px; }
+  body.mobile-card-mode .cover-logo small { font-size: 11px; }
+  body.mobile-card-mode .cover-h1 { font-size: 21px; line-height: 1.25; }
+  body.mobile-card-mode .cover-sub { font-size: 14px; line-height: 1.45; }
+  body.mobile-card-mode .cover-depts { grid-template-columns: 1fr; grid-template-rows: auto; gap: 10px; }
+  body.mobile-card-mode .cd-box { padding: 12px 14px; border-radius: 14px; gap: 6px; }
+  body.mobile-card-mode .cd-top { flex-wrap: wrap; gap: 6px; }
+  body.mobile-card-mode .cd-badge { font-size: 13.5px; padding: 3px 12px; }
+  body.mobile-card-mode .cd-docs { font-size: 13.5px; padding: 3px 11px; white-space: normal; }
+  body.mobile-card-mode .cd-title { font-size: 19px; white-space: normal; line-height: 1.25; }
+  body.mobile-card-mode .cd-desc { font-size: 14.5px; line-height: 1.45; }
+
+  /* Mobile Slide 2 Overview */
+  body.mobile-card-mode .ov-heading { font-size: 19px; line-height: 1.28; }
+  body.mobile-card-mode .ov-cols { grid-template-columns: 1fr; gap: 8px; margin: 4px 0; }
+  body.mobile-card-mode .ov-col { gap: 8px; }
+  body.mobile-card-mode .ov-row { gap: 8px; align-items: stretch; }
+  body.mobile-card-mode .ov-num { width: 52px; font-size: 22px; border-radius: 12px; }
+  body.mobile-card-mode .ov-card { padding: 9px 12px; border-radius: 12px; }
+  body.mobile-card-mode .ov-title { font-size: 16.5px; white-space: normal; line-height: 1.25; }
+  body.mobile-card-mode .ov-meta { flex-wrap: wrap; gap: 4px; }
+  body.mobile-card-mode .ov-dept { font-size: 13.5px; white-space: normal; }
+  body.mobile-card-mode .ov-tag { font-size: 12.5px; white-space: normal; }
+
+  /* Mobile Slides 3-12 Doc Detail */
+  body.mobile-card-mode .doc-hero { flex-direction: column; height: auto; gap: 8px; margin-top: 2px; }
+  body.mobile-card-mode .hero-num { width: 100%; padding: 6px 12px; font-size: 28px; border-radius: 12px; }
+  body.mobile-card-mode .hero-title-wrap { padding: 10px 14px; border-radius: 14px; }
+  body.mobile-card-mode .hero-title-row { flex-direction: column; align-items: flex-start; gap: 6px; }
+  body.mobile-card-mode .hero-title-wrap h2 { font-size: 20px; white-space: normal; line-height: 1.25; }
+  body.mobile-card-mode .hero-badge { font-size: 13.5px; white-space: normal; padding: 3px 12px; }
+  body.mobile-card-mode .hero-en { font-size: 13.5px; }
+  body.mobile-card-mode .doc-grid-4 { grid-template-columns: 1fr; grid-template-rows: auto; gap: 10px; margin: 6px 0; }
+  body.mobile-card-mode .info-card { padding: 12px 14px; border-radius: 14px; }
+  body.mobile-card-mode .ic-num { font-size: 13px; padding: 2px 8px; }
+  body.mobile-card-mode .ic-lbl { font-size: 16px; white-space: normal; line-height: 1.25; }
+  body.mobile-card-mode .ic-big { font-size: 18px; }
+  body.mobile-card-mode .ic-row,
+  body.mobile-card-mode .ic-pill-box,
+  body.mobile-card-mode .ic-path,
+  body.mobile-card-mode .ic-steps,
+  body.mobile-card-mode .ic-store,
+  body.mobile-card-mode .ic-rep-text,
+  body.mobile-card-mode .ic-audit-note { font-size: 14.5px; line-height: 1.42; }
+  body.mobile-card-mode .ic-sign-list { font-size: 15.5px; line-height: 1.45; }
+
+  /* Mobile Slide 13 RBAC & Slide 14 Audit */
+  body.mobile-card-mode .s13-title { font-size: 19px; line-height: 1.28; }
+  body.mobile-card-mode .s13-sub { font-size: 13.5px; }
+  body.mobile-card-mode .mob-table-hint { display: block; }
+  body.mobile-card-mode .rbac-scroll-wrap { overflow-x: auto; width: 100%; -webkit-overflow-scrolling: touch; border-radius: 12px; }
+  body.mobile-card-mode table.rbac-big { min-width: 780px; font-size: 14px; }
+  body.mobile-card-mode table.rbac-big thead th { font-size: 13.5px; padding: 7px 6px; }
+  body.mobile-card-mode .r-col { font-size: 14.5px; }
+  body.mobile-card-mode .r-sub { font-size: 12.5px; }
+  body.mobile-card-mode .m-cell { font-size: 17px; }
+  body.mobile-card-mode .s-col { font-size: 13.5px; }
+  body.mobile-card-mode .audit-cols { grid-template-columns: 1fr; gap: 10px; margin: 6px 0; }
+  body.mobile-card-mode .a-col { padding: 14px; border-radius: 14px; gap: 8px; }
+  body.mobile-card-mode .a-badge { font-size: 13.5px; padding: 3px 12px; }
+  body.mobile-card-mode .a-h { font-size: 19px; }
+  body.mobile-card-mode .a-list { font-size: 15px; line-height: 1.48; }
+  body.mobile-card-mode .a-who { font-size: 14.5px; padding: 8px 10px; }
+
   @media print {
     @page { size: 420mm 236.25mm; margin: 0; }
     html, body { background: #ffffff !important; overflow: visible !important; height: auto !important; }
-    .no-print, .ctrl-bar, .del-box-btn, .fs-hover-zone, .fs-float-btn, .share-toast { display: none !important; }
+    .no-print, .ctrl-bar, .mob-bottom-dock, .del-box-btn, .fs-hover-zone, .fs-float-btn, .share-toast, .tap-start-hint, .mob-table-hint { display: none !important; }
     .stage-viewport { position: static !important; display: block !important; background: #fff !important; overflow: visible !important; padding: 0 !important; }
     .slide-scaler { transform: none !important; width: auto !important; height: auto !important; }
     .slide { display: flex !important; border: none !important; border-radius: 0 !important; box-shadow: none !important; width: 420mm !important; height: 236.25mm !important; page-break-after: always; break-after: page; }
@@ -339,12 +478,13 @@
     <span class="ctrl-status" id="statusPill">หน้า 1 / 14 • คลิก 0 / 5</span>
   </div>
   <div class="ctrl-btns">
-    <button type="button" class="cbtn cbtn-nav" onclick="prevStep()">◀ ย้อน</button>
-    <button type="button" class="cbtn cbtn-next" onclick="nextStep()">คลิกถัดไป ▶</button>
-    <button type="button" class="cbtn cbtn-nav" onclick="prevSlide()">⏮ ก่อน</button>
-    <button type="button" class="cbtn cbtn-nav" onclick="nextSlide()">ถัดไป ⏭</button>
-    <button type="button" class="cbtn cbtn-fs" id="btnFullscreen" onclick="toggleFullscreen()" title="ขยายเต็มหน้าจอคอมพิวเตอร์ (ปุ่มลัด F)">⛶ เต็มหน้าจอ</button>
+    <button type="button" class="cbtn cbtn-nav mob-hide-top" onclick="prevStep()">◀ ย้อน</button>
+    <button type="button" class="cbtn cbtn-next mob-hide-top" onclick="nextStep()">คลิกถัดไป ▶</button>
+    <button type="button" class="cbtn cbtn-nav mob-hide-top" onclick="prevSlide()">⏮ ก่อน</button>
+    <button type="button" class="cbtn cbtn-nav mob-hide-top" onclick="nextSlide()">ถัดไป ⏭</button>
+    <button type="button" class="cbtn cbtn-fs" id="btnFullscreen" onclick="toggleFullscreen()" title="ขยายเต็มหน้าจอ (ปุ่มลัด F)">⛶ เต็มหน้าจอ</button>
     <button type="button" class="cbtn cbtn-share" id="btnShareLink" onclick="copyShareLink()" title="คัดลอกลิงก์ออนไลน์ GitHub ส่งใน LINE">🔗 ลิงก์</button>
+    <button type="button" class="cbtn cbtn-viewmode" id="btnMobileLayout" onclick="toggleMobileCardMode()" title="สลับมุมมองการ์ดมือถือ / เต็มแผ่น 16:9">📱 มุมมอง</button>
     <button type="button" class="cbtn cbtn-mode" id="btnShowAll" onclick="toggleShowAll()">👁️ ทั้งหน้า</button>
     <button type="button" class="cbtn cbtn-mode" id="btnOverview" onclick="toggleOverview()">📋 14 หน้า</button>
     <button type="button" class="cbtn cbtn-edit" id="btnEdit" onclick="toggleEdit()">✏️ แก้ไข</button>
@@ -356,8 +496,16 @@
   </div>
 </div>
 
+<div class="mob-bottom-dock no-print" id="mobBottomDock">
+  <button type="button" class="cbtn cbtn-nav" onclick="prevSlide()">⏮ ก่อน</button>
+  <button type="button" class="cbtn cbtn-nav" onclick="prevStep()">◀ ย้อน</button>
+  <button type="button" class="cbtn cbtn-next" onclick="nextStep()">คลิกถัดไป ▶</button>
+  <button type="button" class="cbtn cbtn-nav" onclick="nextSlide()">ถัดไป ⏭</button>
+</div>
+
 <div class="stage-viewport" id="stageViewport" onclick="onStageClick(event)">
   <div class="slide-scaler" id="slideScaler">
+    <div class="tap-start-hint no-print" id="tapStartHint">👆 แตะหน้าจอ หรือกดปุ่มเขียว [คลิกถัดไป ▶] เพื่อเริ่มแสดงทีละขั้น<small>รองรับทั้งคอมพิวเตอร์ • มือถือ iOS/Android • iPad/Tablet</small></div>
 
     <!-- ===================== SLIDE 1: 2x2 EXTRA-LARGE COVER (5 CLICKS!) ===================== -->
     <section class="slide current" data-slide="1" data-max-step="5">
@@ -1174,15 +1322,17 @@
         <div class="s13-sub">อ้างอิงตรงจาก admin.html L8914 • ✓ = ได้รับสิทธิ์ตามค่าเริ่มต้น • — = ล็อกสิทธิ์ (Admin ปรับรายคนได้)</div>
       </div>
 
-      <table class="rbac-big anim-step" data-step="2">
-        <thead>
-          <tr>
-            <th>ตำแหน่งเจ้าหน้าที่ (ระบบจริง)</th>
-            <th>เพิ่ม</th><th>แก้</th><th>ลบ</th><th>พิมพ์</th><th>เบิก</th><th>คืน</th><th>โอน</th><th>รายงาน</th>
-            <th>ขอบเขตเอกสารที่รับผิดชอบ (ประจำวัน / เดือน / ปี)</th>
-          </tr>
-        </thead>
-        <tbody>
+      <div class="mob-table-hint no-print">◀ แตะเลื่อนซ้าย-ขวาเพื่อดูตารางสิทธิ์ครบทุกช่อง ▶</div>
+      <div class="rbac-scroll-wrap">
+        <table class="rbac-big anim-step" data-step="2">
+          <thead>
+            <tr>
+              <th>ตำแหน่งเจ้าหน้าที่ (ระบบจริง)</th>
+              <th>เพิ่ม</th><th>แก้</th><th>ลบ</th><th>พิมพ์</th><th>เบิก</th><th>คืน</th><th>โอน</th><th>รายงาน</th>
+              <th>ขอบเขตเอกสารที่รับผิดชอบ (ประจำวัน / เดือน / ปี)</th>
+            </tr>
+          </thead>
+          <tbody>
     <tr>
       <td class="r-col"><strong>แอดมิน (Super Admin)</strong><div class="r-sub">ผู้ดูแลระบบสูงสุด</div></td>
       <td class="m-cell m-ok">✓</td><td class="m-cell m-ok">✓</td><td class="m-cell m-ok">✓</td><td class="m-cell m-ok">✓</td><td class="m-cell m-ok">✓</td><td class="m-cell m-ok">✓</td><td class="m-cell m-ok">✓</td><td class="m-cell m-ok">✓</td>
@@ -1218,7 +1368,8 @@
       <td class="m-cell m-ok">✓</td><td class="m-cell m-no">—</td><td class="m-cell m-no">—</td><td class="m-cell m-ok">✓</td><td class="m-cell m-ok">✓</td><td class="m-cell m-no">—</td><td class="m-cell m-ok">✓</td><td class="m-cell m-no">—</td>
       <td class="s-col">ช่วยบันทึกใบรับงาน JOB (1) + พิมพ์และประสานงานทั่วไป</td>
     </tr></tbody>
-      </table>
+        </table>
+      </div>
 
       <div class="slide-foot">
         <span>ระบบควบคุมสิทธิ์ 8 ข้อมาตรฐานสากล — ป้องกันการแก้ไขหรือลบเอกสารโดยไม่ได้รับอนุญาต 100%</span>
@@ -1285,21 +1436,60 @@
 <script>
   const slides = Array.from(document.querySelectorAll('.slide'));
   let curIdx = 0, curStep = 0, isEdit = false, isOverview = false, isShowAll = false;
+  let mobileViewPref = 'auto'; // 'auto' | 'card' | 'sheet'
+
+  function isMobileCardActive() {
+    if (isOverview) return false;
+    if (mobileViewPref === 'card') return true;
+    if (mobileViewPref === 'sheet') return false;
+    return window.innerWidth <= 960 && window.innerHeight >= window.innerWidth;
+  }
+
+  function syncViewportOffsets() {
+    const bar = document.getElementById('ctrlBar');
+    const vp = document.getElementById('stageViewport');
+    const dock = document.getElementById('mobBottomDock');
+    if (!vp) return;
+    const isFs = document.body.classList.contains('is-fullscreen');
+    const topH = (!isFs && bar) ? bar.offsetHeight : 0;
+    const dockH = (dock && getComputedStyle(dock).display !== 'none') ? dock.offsetHeight : 0;
+    vp.style.top = topH + 'px';
+    vp.style.bottom = dockH + 'px';
+  }
+
+  function toggleMobileCardMode() {
+    const active = isMobileCardActive();
+    mobileViewPref = active ? 'sheet' : 'card';
+    renderState();
+  }
 
   function fitSlideToViewport() {
     const scaler = document.getElementById('slideScaler');
     const vp = document.getElementById('stageViewport');
     if (!scaler || !vp) return;
+    const mobCard = isMobileCardActive();
+    document.body.classList.toggle('mobile-card-mode', mobCard);
+    const mvBtn = document.getElementById('btnMobileLayout');
+    if (mvBtn) {
+      mvBtn.textContent = mobCard ? '🖼️ เต็มแผ่น' : '📱 การ์ดมือถือ';
+    }
+    syncViewportOffsets();
     if (isOverview) {
-      const scale = Math.min(1, Math.max(320, window.innerWidth - 32) / 1600);
+      const scale = Math.min(1, Math.max(260, window.innerWidth - 20) / 1600);
       scaler.style.transform = `scale(${scale})`;
       scaler.style.transformOrigin = 'top center';
       scaler.style.height = 'auto';
       return;
     }
+    if (mobCard) {
+      scaler.style.transform = 'none';
+      scaler.style.transformOrigin = 'top left';
+      scaler.style.height = 'auto';
+      return;
+    }
     const padX = document.body.classList.contains('is-fullscreen') ? 4 : 14;
     const padY = document.body.classList.contains('is-fullscreen') ? 4 : 12;
-    const scale = Math.min(Math.max(300, vp.clientWidth - padX) / 1600, Math.max(200, vp.clientHeight - padY) / 900);
+    const scale = Math.min(Math.max(240, vp.clientWidth - padX) / 1600, Math.max(180, vp.clientHeight - padY) / 900);
     scaler.style.transformOrigin = 'center center';
     scaler.style.transform = `scale(${scale})`;
     scaler.style.height = '900px';
@@ -1408,10 +1598,15 @@
         });
       }
     });
+    document.body.classList.toggle('step-started', curStep > 0);
     const maxS = Number(slides[curIdx]?.dataset.maxStep || 0);
     const pill = document.getElementById('statusPill');
     if (pill) pill.textContent = isOverview ? 'ดูครบ 14 หน้า' : `หน้า ${curIdx + 1} / ${slides.length} • คลิก ${Math.min(curStep, maxS)} / ${maxS}`;
     fitSlideToViewport();
+    if (isMobileCardActive()) {
+      const vp = document.getElementById('stageViewport');
+      if (vp && curStep === 0) vp.scrollTop = 0;
+    }
   }
 
   function nextStep() {
